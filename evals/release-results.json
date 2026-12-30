@@ -1,0 +1,15 @@
+{
+  "checked_date": "2026-12-30",
+  "source_snapshot_revision": "97a1a3eb50e0c55a1b924124b3cdca663c37e470",
+  "source_archive_sha256": "fd38605f31446defc28b6321d1be4fa72ca4854a63cf8a0d3710906f53ec025e",
+  "clean_source_run": "passed",
+  "original_checkout_imported": false,
+  "dependency_installation": "new virtual environment; existing uv download cache; --offline",
+  "command": "uv run --locked --offline banking-agent demo 032 --mode deterministic --output runs/first",
+  "observed_developer_seconds": 15.728979942156002,
+  "expected_credit_metrics": "passed",
+  "source_validation": "100 IDs, 10 groups, 10 source packages",
+  "versioned_zip_integrity_checks": 12,
+  "non_engineer_first_use": "not-observed",
+  "public_publication": "none"
+}

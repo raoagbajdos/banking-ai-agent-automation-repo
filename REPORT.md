@@ -103,3 +103,28 @@ rather than the actual business-function names. Corrected the declarations, adde
 guard against nonexistent functions and a negative test. This changes package metadata, not
 financial formulas or independent expected metrics. Versioned preview assets are regenerated
 before being committed so they contain the corrected declarations.
+
+## Local preview assets and final checkpoint
+
+The corrected suite passed **123 tests**; manifest validation still covers all 100 identities
+and ten source packages, and all ten extracted skills passed the isolated runner again.
+`uv build` produced a source distribution and wheel. `scripts/build_release.py` built twelve
+versioned ZIPs under `exports/0.1.0`: source, static catalogue and ten separate personal skills.
+All twelve SHA-256 checksums and ZIP integrity checks passed.
+
+The source ZIP is a snapshot of local commit `97a1a3e`. It was extracted into a fresh
+directory; `uv run --locked --offline banking-agent demo 032 --mode deterministic --output runs/first`
+created a new virtual environment, used the existing uv package cache and produced all four
+independent expected credit metrics and the actual Word memo. Validation passed in that extracted
+checkout. `evals/release-results.json` records the source hash and observed developer duration.
+This is not a cold-cache download test or a non-engineer usability observation.
+
+The versioned catalogue was checked again in Chrome. Its generated personal-skill downloads
+remain labelled host-unverified. No tenant/account, paid model, cloud deployment or public
+publication was exercised. Git has no remote. The final unsafe-file/selected credential scan
+and diff-whitespace check are local engineering checks, not security certification.
+
+This checkpoint delivers the ten P0 deterministic demonstrations; it does not complete the
+100-workflow objective. Full Office layout/recalculation and human review remain pending;
+the next engineering milestone is the shared extension layer, followed by distinct batches
+for the 90 remaining catalogue entries. PLAN and STATUS retain those unfinished obligations.

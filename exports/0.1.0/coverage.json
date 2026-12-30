@@ -1,0 +1,10 @@
+{
+  "catalogue_specifications": 100,
+  "deterministic_p0_demos": 10,
+  "live_model_evaluations": 0,
+  "verified_host_integrations": 0,
+  "domain_review": "pending",
+  "full_artifact_layout_review": "pending",
+  "remaining_specifications": 90,
+  "public_publication": "not-authorised"
+}

@@ -33,9 +33,10 @@ The original 100-workflow objective remains the backlog. Catalogue coverage is n
 
 ## E — Release
 
-- [ ] Clean install and ZIP checks; artifact and licensing review; secret scan.
+- [x] Clean source install and ZIP checks; licence scope and selected secret/unsafe-file scan.
+- [ ] Full artifact layout/recalculation acceptance; domain review remains a separate human gate.
 - [x] Community files and offline CI definition (local checks exercised; no GitHub run yet).
-- [ ] Factual versioned release assets and clean source-archive run.
+- [x] Factual versioned local preview assets and clean source-archive run.
 - [ ] Public publication only for an authorised target (none supplied).
 
 ## Acceptance
