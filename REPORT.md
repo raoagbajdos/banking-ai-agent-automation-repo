@@ -38,6 +38,17 @@ checked 2026-12-30 and linked in [sources](docs/sources.md). Locked runtime vers
 python-pptx 1.0.2, XlsxWriter 3.3.7, python-docx 1.2.0 and openpyxl 3.1.5. No cloud API changed.
 Remaining gaps: human domain review, live model/host execution, full Office layout/recalculation,
 PDF converter, observed non-engineer onboarding and the remaining 86 distinct implementations.
+Validation: `make check` passed 232 Python and four Node tests, Ruff, 39 generated schemas,
+local documentation links and 104-ID/18-package validation. All 18 independent fixture evaluations
+and 22 isolated portable/branding executions passed. Actual offline private npx execution and a
+clean non-editable 0.3.0 wheel install passed. Eleven screenshots have current provenance. The
+selected credential/path scan passed. A difficult-fixture check exposed partial results absent
+from the separate checks register; source-linked warnings were added and the full suite rerun.
+Versioned 0.3.0 assets include source, catalogue and 18 standalone skills. All 20 ZIPs passed
+checksum/integrity/path checks. Clean extracted source produced independent default treasury
+and fictional-brand trading metrics in a fresh offline environment and passed catalogue/package
+validation, with no original checkout import. The release scan covers maintained tracked files;
+pre-existing untracked root design copies remain untouched and outside feature commits.
 The feature branch is for engineering review, not a claim of production approval.
 
 

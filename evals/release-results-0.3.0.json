@@ -1,0 +1,25 @@
+{
+  "checked_date": "2026-12-30",
+  "version": "0.3.0",
+  "source_archive_sha256": "d72f1b1729a53c4871980f0c273223f514fe526fde94a614c1808f9784e2bff3",
+  "versioned_zip_integrity_checks": 20,
+  "clean_source_run": "passed",
+  "dependency_installation": "new environment, uv --locked --offline with cached dependencies",
+  "original_checkout_imported": false,
+  "fixtures": [
+    {
+      "workflow_id": "081",
+      "branding": "default",
+      "independent_values": "projected 80, restricted 30"
+    },
+    {
+      "workflow_id": "101",
+      "branding": "fictional",
+      "independent_values": "components 120, residual 5"
+    }
+  ],
+  "source_validation": "104 IDs / 11 departments / 18 packages",
+  "observed_developer_seconds": 16.273,
+  "non_engineer_first_use": "not-observed",
+  "public_publication": "none"
+}

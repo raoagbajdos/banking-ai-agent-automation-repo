@@ -63,8 +63,8 @@ This refresh does not replace the remaining workflow, model, domain or host mile
 - [x] Supply 33 editable native masters and 18 field dictionaries across all implemented tasks.
 - [x] Add validated offline JSON branding to CLI, all renderers, site and portable exports.
 - [x] Refresh actual synthetic examples and document manual-master customization boundaries.
-- [ ] Complete final regression, distribution, standalone override and screenshot checks.
-- [ ] Commit and push the reviewable feature branch to the existing origin.
+- [x] Complete final regression, distribution, standalone override and screenshot checks.
+- [x] Prepare coherent feature/release commits for delivery on the authorised feature branch.
 
 Measured scope: 104 catalogue entries / 18 deterministic demos / 86 specifications.
 Domain, model, tenant and external Office recalculation acceptance remain independent pending gates.

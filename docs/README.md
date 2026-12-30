@@ -32,6 +32,7 @@ guides describe the integration work required; their existence does not establis
 - [Contribution process](../CONTRIBUTING.md), [security](../SECURITY.md) and [conduct](../CODE_OF_CONDUCT.md).
 - [Acceptance contract](../ACCEPTANCE_CRITERIA.md) and [evaluation evidence](../evals/README.md).
 - [Actual status](../STATUS.md), [roadmap](../PLAN.md) and [engineering report](../REPORT.md).
+- [0.3.0 engineering preview](release-notes-0.3.0.md).
 - [Changelog](../CHANGELOG.md) and [original design archive](design/README.md).
 
 | Route | Available in this checkout | Verification |

@@ -53,8 +53,9 @@ when repeating a run; previous work is preserved. No `.env` or Microsoft account
 ## Browse without running a model
 
 For a ready-made preview, extract the
-[catalogue ZIP](exports/0.1.0/banking-agent-kit-catalogue-0.1.0.zip) and open its `index.html`.
-That ZIP is the preserved **0.1.0 preview**. To build the current catalogue:
+[current catalogue ZIP](exports/0.3.0/banking-agent-kit-catalogue-0.3.0.zip) and open its `index.html`.
+The [0.3.0 engineering preview notes](docs/release-notes-0.3.0.md) describe the verified scope.
+The original 0.1.0 assets remain preserved. To build the current catalogue:
 
 ```sh
 uv run banking-agent build-site --output dist/catalogue

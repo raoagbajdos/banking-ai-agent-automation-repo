@@ -1,12 +1,12 @@
 {
   "checked_date": "2026-12-30",
-  "version": "0.2.0",
-  "wheel_sha256": "d554d21a366654be802dfa40b746cc6e7a12ebf5ab86a14862cfa0a007f3c68c",
+  "version": "0.3.0",
+  "wheel_sha256": "271b5da55800b44d47625e048a0aa15cfdfa88eeecee1b3f41f37bf6cfa9bdc3",
   "installation": "clean venv; wheel, no editable install; locked cached dependencies",
   "resources": "explicit --root points to checkout; resources are not bundled in wheel",
   "checks": [
     "python -I module entrypoint",
-    "10 implemented workflows",
+    "18 implemented workflows",
     "actual credit DOCX and expected metrics"
   ],
   "status": "passed"

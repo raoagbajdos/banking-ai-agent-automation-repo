@@ -2,7 +2,7 @@
 
 Started 2026-12-30. This is an implementation in progress, not a release of 100 runnable agents.
 Current source/package preview: **0.3.0**. Treasury/trading implementation is complete;
-final distribution checks and the authorised feature-branch push are in progress.
+local verification is complete. Delivery branch: `feat/treasury-trading-templates-branding`.
 
 | Dimension | Observed state |
 | --- | --- |
@@ -39,7 +39,18 @@ The [task guide](docs/guides/treasury-trading.md) contains input contracts, outp
   those two default ZIPs. Native masters, dictionaries, branding, LICENSE and NOTICE are present.
 - `scripts/check_npx.py`: private 0.3.0 tarball passed actual offline npx inventory and credit output
   checks outside the checkout, with an empty npm cache. Nothing was published to npm.
-- Source/wheel build and clean-wheel verification are the final pending distribution checks.
+- `uv build`: 0.3.0 source distribution and wheel built. `scripts/check_wheel.py` installed the
+  wheel non-editably in a new environment with locked cached dependencies; inventory showed 18
+  implementations and the credit fixture passed independent expected metrics. Resource root stays
+  explicit (`--root`); resources are not silently assumed to be bundled in the wheel.
+- Selected credential/unsafe-path scan passed on staged project files. Original user-provided
+  untracked root design copies remain untouched and outside the feature commits.
+
+- Built 20 versioned ZIPs under `exports/0.3.0`: source, catalogue and 18 standalone skills.
+  All checksums, ZIP integrity and safe entry paths passed. Extracted source installed offline
+  into a fresh environment, validated 104 IDs / 18 packages and independently produced liquidity
+  80 and P&L residual 5 with fictional branding. Original checkout imports were excluded.
+  See `evals/release-results-0.3.0.json`; this developer check is not a non-engineer timing study.
 
 Limits: credit memo 032 remains partial because requested PDF conversion is unavailable. Native
 files remain usable. No new Copilot, Foundry, AWS, Teams or MCP integration is claimed. Platform
