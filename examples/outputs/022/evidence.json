@@ -1,0 +1,34 @@
+[
+  {
+    "source_id": "INPUT:/current",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/current",
+    "sha256": "9750f58da835b6bf75cdcf2ae4ec512ddf2149c07ba6a8cb3042d4dca88dcb3c",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/prior",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/prior",
+    "sha256": "9750f58da835b6bf75cdcf2ae4ec512ddf2149c07ba6a8cb3042d4dca88dcb3c",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/objectives/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/objectives/0",
+    "sha256": "9750f58da835b6bf75cdcf2ae4ec512ddf2149c07ba6a8cb3042d4dca88dcb3c",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/objectives/1",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/objectives/1",
+    "sha256": "9750f58da835b6bf75cdcf2ae4ec512ddf2149c07ba6a8cb3042d4dca88dcb3c",
+    "kind": "observed"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "normal": "examples/input.json",
+  "expected": "examples/expected-metrics.json",
+  "difficult": "examples/difficult-input.json",
+  "difficult_case": "nonconsecutive annual periods",
+  "meaningful_checks": [
+    "zero prior revenue",
+    "nonconsecutive periods",
+    "currency mismatch",
+    "negative exposure",
+    "revenue growth arithmetic",
+    "incident change sign"
+  ],
+  "automated_suite": "tests/test_p0.py",
+  "domain_review": "pending"
+}

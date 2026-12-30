@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "027",
+  "status": "draft",
+  "mode": "deterministic",
+  "synthetic": true,
+  "subject": "Northbridge Components Ltd (fictional)",
+  "metrics": [
+    {
+      "name": "total_exposure",
+      "value": "60000000.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "sum(clients.exposure)",
+      "source_ids": [
+        "INPUT:/clients"
+      ],
+      "reason": null
+    },
+    {
+      "name": "service_incidents",
+      "value": "3.00",
+      "unit": "count",
+      "status": "computed",
+      "formula": "sum(clients.incidents)",
+      "source_ids": [
+        "INPUT:/clients"
+      ],
+      "reason": null
+    },
+    {
+      "name": "renewals_due",
+      "value": "1.00",
+      "unit": "count",
+      "status": "computed",
+      "formula": "count(renewal <= as_of + horizon_days); includes overdue",
+      "source_ids": [
+        "INPUT:/clients",
+        "INPUT:/as_of",
+        "INPUT:/horizon_days"
+      ],
+      "reason": null
+    }
+  ],
+  "checks": [],
+  "evidence": [
+    {
+      "source_id": "INPUT:/clients/0/renewal",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/clients/0/renewal",
+      "sha256": "40435a818f42b174069c5c5d2c449b82159b908b8794394b9ebe121fed7bf25b",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/as_of",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/as_of",
+      "sha256": "40435a818f42b174069c5c5d2c449b82159b908b8794394b9ebe121fed7bf25b",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/horizon_days",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/horizon_days",
+      "sha256": "40435a818f42b174069c5c5d2c449b82159b908b8794394b9ebe121fed7bf25b",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/clients/0/actions/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/clients/0/actions/0",
+      "sha256": "40435a818f42b174069c5c5d2c449b82159b908b8794394b9ebe121fed7bf25b",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/clients",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/clients",
+      "sha256": "40435a818f42b174069c5c5d2c449b82159b908b8794394b9ebe121fed7bf25b",
+      "kind": "observed"
+    }
+  ],
+  "limitations": [
+    "Original synthetic deterministic demonstration; no live model evaluation.",
+    "Draft for accountable human review; no external action or approval tools.",
+    "Domain review pending; no host integration has been exercised.",
+    "Input is a trusted local synthetic portfolio, not an entitlement system. Connected portfolio authorisation is not implemented."
+  ],
+  "entries": [
+    {
+      "category": "Renewal register",
+      "item": "Northbridge Components Ltd (fictional)",
+      "detail": "Renewal 2027-01-15: within horizon",
+      "source_ids": [
+        "INPUT:/clients/0/renewal",
+        "INPUT:/as_of",
+        "INPUT:/horizon_days"
+      ]
+    },
+    {
+      "category": "Action register",
+      "item": "C1 / A1",
+      "detail": "Obtain debt maturity profile — Fictional relationship manager, due 2027-01-03",
+      "source_ids": [
+        "INPUT:/clients/0/actions/0"
+      ]
+    }
+  ],
+  "review_required": true,
+  "artifacts": [
+    {
+      "name": "draft.pptx",
+      "format": "pptx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "sha256": "38efec797392f765bb34e7d826c656313b252202a13fd4a314738e0f06b61184"
+    },
+    {
+      "name": "draft.xlsx",
+      "format": "xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sha256": "582232903aa01eb5ba9b75099021a441d896fdf024041ee3e82815c7321a67e3"
+    }
+  ]
+}

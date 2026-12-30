@@ -1,0 +1,279 @@
+{
+  "checked_date": "2026-12-30",
+  "mode": "deterministic",
+  "scope": "normal fixture arithmetic, evidence and structurally reopened artifacts; difficult cases separately in pytest",
+  "code_sha256": {
+    "__init__.py": "0be10e5014b41b08d6731592ff02a33901fdeedc8c5f6aa7f8f152ca852f4237",
+    "artifacts.py": "702b0cf76c878e594699459cd929808d7e3eec225f95570b7644f362c9ecf452",
+    "cli.py": "cce896070bb302477b49c0bb9e838fb07e3dde3813292e079383a0bc0d0f0d04",
+    "common.py": "f8f30a23d2775c2a0a742f3f21fbdbb4b68ffb2b6d8c63940845d202c5b569f1",
+    "contracts.py": "2b5994d145ae4f8f9f8ce6ad986bf0458236cca24c131af51396d7a57040f64d",
+    "credit.py": "50839cf4551cb9de626d4b934b01e5217708e0915b2aa1070ed0381c0aeea225",
+    "exporter.py": "f6539d5c629a3dd1f00e17b159738227845c0a1b2f1ef6783982998b357d36bf",
+    "inputs.py": "84f47333d8840fd24e993ce74f07c6340cfb80a4f705a3f20b66e6d0053089a6",
+    "portable.py": "5a931ef02d72558cfa7dbe578ca3d124956060ad45932530a41af51ee412317c",
+    "registry.py": "01e80c0e7bb23e0d2b6c874e4b9a5528a6725540214baab32458c88ce2535f12",
+    "render.py": "4c3dc783c9c4ccd5e2a05df05b43a215d41c9dccf64202f5c800ff678595ccf0",
+    "runner.py": "2739e4ee3eb53c7b1430d03a3e559876c28a411967d83cea198e6d04b084d0bb",
+    "schema_subset.py": "5dd47029486c4346109493b53a4ae56230056e3ab04f77308cd3505f19e6b464",
+    "site.py": "32b34bb5df015d59d2c6d7d962a6acead32441313e0fab37b959f14d5824f256",
+    "validate.py": "b758c8a80b720ed0a7650d9bac8b42b81009e6053886c00cc164011501ece4b0",
+    "workflows.py": "e209c0d79ce01c55b31d75c5405e3c4f6662dd7f6a1d81b07d6bade9fa2da312"
+  },
+  "results": [
+    {
+      "workflow_id": "001",
+      "fixture_sha256": "b0d3581db3304d4a1f02bff581e6fa73281a080fbfe591febf95f0db1ce551a7",
+      "expected_metrics": {
+        "proposed_matches": "1.00",
+        "signed_balance_difference": "-5.00"
+      },
+      "observed_metrics": {
+        "proposed_matches": "1.00",
+        "signed_balance_difference": "-5.00"
+      },
+      "status": "passed",
+      "output_status": "draft",
+      "artifact_formats": [
+        "docx",
+        "xlsx"
+      ],
+      "duration_seconds": 0.161530083976686,
+      "provider": "none",
+      "model": "none",
+      "model_cost": null,
+      "domain_review": "pending",
+      "host_validation": "unverified"
+    },
+    {
+      "workflow_id": "008",
+      "fixture_sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+      "expected_metrics": {
+        "matching_permitted_procedures": "1.00"
+      },
+      "observed_metrics": {
+        "matching_permitted_procedures": "1.00"
+      },
+      "status": "passed",
+      "output_status": "draft",
+      "artifact_formats": [
+        "docx",
+        "html"
+      ],
+      "duration_seconds": 0.08400886901654303,
+      "provider": "none",
+      "model": "none",
+      "model_cost": null,
+      "domain_review": "pending",
+      "host_validation": "unverified"
+    },
+    {
+      "workflow_id": "012",
+      "fixture_sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+      "expected_metrics": {
+        "potential_discrepancies": "4.00"
+      },
+      "observed_metrics": {
+        "potential_discrepancies": "4.00"
+      },
+      "status": "passed",
+      "output_status": "draft",
+      "artifact_formats": [
+        "docx",
+        "xlsx"
+      ],
+      "duration_seconds": 0.15463555790483952,
+      "provider": "none",
+      "model": "none",
+      "model_cost": null,
+      "domain_review": "pending",
+      "host_validation": "unverified"
+    },
+    {
+      "workflow_id": "021",
+      "fixture_sha256": "4ede74ef97dabbd7223f1955973d167b76a9748b77c76f029b18c0f5d5f6ed00",
+      "expected_metrics": {
+        "open_actions": "2.00"
+      },
+      "observed_metrics": {
+        "open_actions": "2.00"
+      },
+      "status": "passed",
+      "output_status": "draft",
+      "artifact_formats": [
+        "pptx",
+        "docx"
+      ],
+      "duration_seconds": 0.21416960190981627,
+      "provider": "none",
+      "model": "none",
+      "model_cost": null,
+      "domain_review": "pending",
+      "host_validation": "unverified"
+    },
+    {
+      "workflow_id": "022",
+      "fixture_sha256": "9750f58da835b6bf75cdcf2ae4ec512ddf2149c07ba6a8cb3042d4dca88dcb3c",
+      "expected_metrics": {
+        "revenue_change": "500000.00",
+        "revenue_growth_percent": "25.00",
+        "exposure_change": "4000000.00",
+        "incident_change": "-2.00"
+      },
+      "observed_metrics": {
+        "revenue_change": "500000.00",
+        "revenue_growth_percent": "25.00",
+        "exposure_change": "4000000.00",
+        "incident_change": "-2.00"
+      },
+      "status": "passed",
+      "output_status": "draft",
+      "artifact_formats": [
+        "pptx",
+        "docx"
+      ],
+      "duration_seconds": 0.14164876891300082,
+      "provider": "none",
+      "model": "none",
+      "model_cost": null,
+      "domain_review": "pending",
+      "host_validation": "unverified"
+    },
+    {
+      "workflow_id": "027",
+      "fixture_sha256": "40435a818f42b174069c5c5d2c449b82159b908b8794394b9ebe121fed7bf25b",
+      "expected_metrics": {
+        "total_exposure": "60000000.00",
+        "service_incidents": "3.00",
+        "renewals_due": "1.00"
+      },
+      "observed_metrics": {
+        "total_exposure": "60000000.00",
+        "service_incidents": "3.00",
+        "renewals_due": "1.00"
+      },
+      "status": "passed",
+      "output_status": "draft",
+      "artifact_formats": [
+        "pptx",
+        "xlsx"
+      ],
+      "duration_seconds": 0.11326972581446171,
+      "provider": "none",
+      "model": "none",
+      "model_cost": null,
+      "domain_review": "pending",
+      "host_validation": "unverified"
+    },
+    {
+      "workflow_id": "031",
+      "fixture_sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+      "expected_metrics": {
+        "assets": "100000000.00",
+        "liabilities": "65000000.00",
+        "equity": "35000000.00",
+        "revenue": "120000000.00",
+        "expenses": "105000000.00",
+        "balance_difference": "0.00",
+        "reported_profit": "15000000.00"
+      },
+      "observed_metrics": {
+        "assets": "100000000.00",
+        "liabilities": "65000000.00",
+        "equity": "35000000.00",
+        "revenue": "120000000.00",
+        "expenses": "105000000.00",
+        "balance_difference": "0.00",
+        "reported_profit": "15000000.00"
+      },
+      "status": "passed",
+      "output_status": "draft",
+      "artifact_formats": [
+        "xlsx"
+      ],
+      "duration_seconds": 0.038797680055722594,
+      "provider": "none",
+      "model": "none",
+      "model_cost": null,
+      "domain_review": "pending",
+      "host_validation": "unverified"
+    },
+    {
+      "workflow_id": "032",
+      "fixture_sha256": "c67cceb88fe90fe2b58d337738e6060d401e424cae9b0e120fb75a26de9de240",
+      "expected_metrics": {
+        "net_debt": "45000000.00",
+        "net_leverage": "2.50",
+        "interest_coverage": "5.00",
+        "ratio_headroom": "0.50"
+      },
+      "observed_metrics": {
+        "net_debt": "45000000.00",
+        "net_leverage": "2.50",
+        "interest_coverage": "5.00",
+        "ratio_headroom": "0.50"
+      },
+      "status": "passed",
+      "output_status": "partial",
+      "artifact_formats": [
+        "docx"
+      ],
+      "duration_seconds": 0.11391079216264188,
+      "provider": "none",
+      "model": "none",
+      "model_cost": null,
+      "domain_review": "pending",
+      "host_validation": "unverified"
+    },
+    {
+      "workflow_id": "033",
+      "fixture_sha256": "cf9dae3682e201bdf1037bc2d236c7986a262c53df1961320ff641e9c7557114",
+      "expected_metrics": {
+        "permitted_cash": "5000000.00",
+        "covenant_ebitda": "20000000.00",
+        "covenant_net_leverage": "2.45",
+        "covenant_headroom": "0.55"
+      },
+      "observed_metrics": {
+        "permitted_cash": "5000000.00",
+        "covenant_ebitda": "20000000.00",
+        "covenant_net_leverage": "2.45",
+        "covenant_headroom": "0.55"
+      },
+      "status": "passed",
+      "output_status": "draft",
+      "artifact_formats": [
+        "docx",
+        "xlsx"
+      ],
+      "duration_seconds": 0.15802692621946335,
+      "provider": "none",
+      "model": "none",
+      "model_cost": null,
+      "domain_review": "pending",
+      "host_validation": "unverified"
+    },
+    {
+      "workflow_id": "091",
+      "fixture_sha256": "c4749894c22ec5c307cfc853462839cefc5f8e4c23f8a07b2fc94dd9ced0e9a1",
+      "expected_metrics": {
+        "incomplete_document_types": "2.00"
+      },
+      "observed_metrics": {
+        "incomplete_document_types": "2.00"
+      },
+      "status": "passed",
+      "output_status": "draft",
+      "artifact_formats": [
+        "docx",
+        "xlsx"
+      ],
+      "duration_seconds": 0.1028674328699708,
+      "provider": "none",
+      "model": "none",
+      "model_cost": null,
+      "domain_review": "pending",
+      "host_validation": "unverified"
+    }
+  ]
+}

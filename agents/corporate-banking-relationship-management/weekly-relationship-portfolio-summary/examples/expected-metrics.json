@@ -1,0 +1,8 @@
+{
+  "fixture_status": "independently-authored-original-synthetic-oracle",
+  "metrics": {
+    "total_exposure": "60000000.00",
+    "service_incidents": "3.00",
+    "renewals_due": "1.00"
+  }
+}

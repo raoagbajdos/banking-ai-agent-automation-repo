@@ -1,0 +1,16 @@
+{
+  "normal": "examples/input.json",
+  "expected": "examples/expected-metrics.json",
+  "difficult": "examples/difficult-input.json",
+  "difficult_case": "currency mismatch",
+  "meaningful_checks": [
+    "ambiguous duplicate reference",
+    "negative debit signs",
+    "amount outside tolerance",
+    "date-window mismatch",
+    "duplicate IDs",
+    "currency/account mismatch"
+  ],
+  "automated_suite": "tests/test_p0.py",
+  "domain_review": "pending"
+}

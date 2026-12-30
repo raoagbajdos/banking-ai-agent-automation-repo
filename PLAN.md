@@ -13,10 +13,11 @@ The original 100-workflow objective remains the backlog. Catalogue coverage is n
 
 ## B — Ten P0 reference demonstrations
 
-- [ ] Distinct business logic, fixtures and editable artifacts for 001, 008, 012, 021, 022, 027, 031, 032, 033, 091.
-- [ ] Searchable catalogue with format, department, task, maturity and host filters.
-- [ ] Standalone skill ZIP with all resources; clean-directory execution check.
-- [ ] Record tenant/runtime testing gaps and non-engineer first-use gap.
+- [x] Distinct business logic, fixtures and editable artifacts for 001, 008, 012, 021, 022, 027, 031, 032, 033, 091.
+- [x] Searchable catalogue with format, department, task, maturity and host filters.
+- [x] Standalone skill ZIP with all resources; clean-directory execution check.
+- [x] Record tenant/runtime testing gaps and non-engineer first-use gap.
+- [ ] Finish full document/slide visual acceptance and external workbook recalculation. Thumbnails/structural checks alone are insufficient.
 
 ## C — Reusable extension layer
 
@@ -33,7 +34,8 @@ The original 100-workflow objective remains the backlog. Catalogue coverage is n
 ## E — Release
 
 - [ ] Clean install and ZIP checks; artifact and licensing review; secret scan.
-- [ ] Community files, CI and factual versioned release assets.
+- [x] Community files and offline CI definition (local checks exercised; no GitHub run yet).
+- [ ] Factual versioned release assets and clean source-archive run.
 - [ ] Public publication only for an authorised target (none supplied).
 
 ## Acceptance

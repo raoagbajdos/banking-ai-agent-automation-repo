@@ -1,0 +1,106 @@
+[
+  {
+    "source_id": "INPUT:/presentation/amount",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/presentation/amount",
+    "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/terms/amount",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/terms/amount",
+    "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/presentation/beneficiary",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/presentation/beneficiary",
+    "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/terms/beneficiary",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/terms/beneficiary",
+    "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/presentation/shipment_date",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/presentation/shipment_date",
+    "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/terms/latest_shipment",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/terms/latest_shipment",
+    "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/presentation/presentation_date",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/presentation/presentation_date",
+    "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/terms/expiry",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/terms/expiry",
+    "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/presentation",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/presentation",
+    "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/terms/max_presentation_days",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/terms/max_presentation_days",
+    "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/terms/required_documents",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/terms/required_documents",
+    "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/presentation/documents",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/presentation/documents",
+    "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/terms",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/terms",
+    "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+    "kind": "observed"
+  }
+]

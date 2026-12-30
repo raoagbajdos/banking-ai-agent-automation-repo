@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "031",
+  "status": "draft",
+  "mode": "deterministic",
+  "synthetic": true,
+  "subject": "Northbridge Components Ltd (fictional)",
+  "metrics": [
+    {
+      "name": "assets",
+      "value": "100000000.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "sum(reported accounts mapped to assets)",
+      "source_ids": [
+        "INPUT:/lines",
+        "INPUT:/mapping"
+      ],
+      "reason": null
+    },
+    {
+      "name": "liabilities",
+      "value": "65000000.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "sum(reported accounts mapped to liabilities)",
+      "source_ids": [
+        "INPUT:/lines",
+        "INPUT:/mapping"
+      ],
+      "reason": null
+    },
+    {
+      "name": "equity",
+      "value": "35000000.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "sum(reported accounts mapped to equity)",
+      "source_ids": [
+        "INPUT:/lines",
+        "INPUT:/mapping"
+      ],
+      "reason": null
+    },
+    {
+      "name": "revenue",
+      "value": "120000000.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "sum(reported accounts mapped to revenue)",
+      "source_ids": [
+        "INPUT:/lines",
+        "INPUT:/mapping"
+      ],
+      "reason": null
+    },
+    {
+      "name": "expenses",
+      "value": "105000000.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "sum(reported accounts mapped to expenses)",
+      "source_ids": [
+        "INPUT:/lines",
+        "INPUT:/mapping"
+      ],
+      "reason": null
+    },
+    {
+      "name": "balance_difference",
+      "value": "0.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "assets - liabilities - equity",
+      "source_ids": [
+        "INPUT:/lines",
+        "INPUT:/mapping"
+      ],
+      "reason": null
+    },
+    {
+      "name": "reported_profit",
+      "value": "15000000.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "revenue - expenses",
+      "source_ids": [
+        "INPUT:/lines",
+        "INPUT:/mapping"
+      ],
+      "reason": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "balance_sheet_identity",
+      "status": "pass",
+      "detail": "Assets less liabilities and equity: 0.00 GBP; supplied tolerance 0.01",
+      "source_ids": [
+        "INPUT:/lines",
+        "INPUT:/mapping",
+        "INPUT:/balance_tolerance"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "source_id": "INPUT:/lines/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/lines/0",
+      "sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/mapping",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/mapping",
+      "sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/period",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/period",
+      "sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/lines/1",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/lines/1",
+      "sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/lines/2",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/lines/2",
+      "sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/lines/3",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/lines/3",
+      "sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/lines/4",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/lines/4",
+      "sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/lines",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/lines",
+      "sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/balance_tolerance",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/balance_tolerance",
+      "sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+      "kind": "observed"
+    }
+  ],
+  "limitations": [
+    "Original synthetic deterministic demonstration; no live model evaluation.",
+    "Draft for accountable human review; no external action or approval tools.",
+    "Domain review pending; no host integration has been exercised.",
+    "Structured source lines only; no OCR or model extraction. Positive reported balance convention; no adjustments or sector-specific bank/insurance metrics."
+  ],
+  "entries": [
+    {
+      "category": "Source mapping",
+      "item": "FS1",
+      "detail": "total assets → assets: 100000000.00 GBP (FY2026, reported)",
+      "source_ids": [
+        "INPUT:/lines/0",
+        "INPUT:/mapping",
+        "INPUT:/period"
+      ]
+    },
+    {
+      "category": "Source mapping",
+      "item": "FS2",
+      "detail": "total liabilities → liabilities: 65000000.00 GBP (FY2026, reported)",
+      "source_ids": [
+        "INPUT:/lines/1",
+        "INPUT:/mapping",
+        "INPUT:/period"
+      ]
+    },
+    {
+      "category": "Source mapping",
+      "item": "FS3",
+      "detail": "shareholders equity → equity: 35000000.00 GBP (FY2026, reported)",
+      "source_ids": [
+        "INPUT:/lines/2",
+        "INPUT:/mapping",
+        "INPUT:/period"
+      ]
+    },
+    {
+      "category": "Source mapping",
+      "item": "FS4",
+      "detail": "sales → revenue: 120000000.00 GBP (FY2026, reported)",
+      "source_ids": [
+        "INPUT:/lines/3",
+        "INPUT:/mapping",
+        "INPUT:/period"
+      ]
+    },
+    {
+      "category": "Source mapping",
+      "item": "FS5",
+      "detail": "operating costs → expenses: 105000000.00 GBP (FY2026, reported)",
+      "source_ids": [
+        "INPUT:/lines/4",
+        "INPUT:/mapping",
+        "INPUT:/period"
+      ]
+    }
+  ],
+  "review_required": true,
+  "artifacts": [
+    {
+      "name": "draft.xlsx",
+      "format": "xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sha256": "e53b75df31eea86530cc91bbcb4126ab188b4536df992b85a5be4cdedcedf641"
+    }
+  ]
+}

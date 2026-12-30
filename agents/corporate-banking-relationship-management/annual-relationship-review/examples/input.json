@@ -1,0 +1,29 @@
+{
+  "synthetic": true,
+  "entity": "Northbridge Components Ltd (fictional)",
+  "as_of": "2026-12-30",
+  "currency": "GBP",
+  "unit": "ones",
+  "prior": {
+    "entity": "Northbridge Components Ltd (fictional)",
+    "period": "FY2025",
+    "currency": "GBP",
+    "unit": "ones",
+    "revenue": "2000000.00",
+    "approved_exposure": "50000000.00",
+    "service_incidents": 4
+  },
+  "current": {
+    "entity": "Northbridge Components Ltd (fictional)",
+    "period": "FY2026",
+    "currency": "GBP",
+    "unit": "ones",
+    "revenue": "2500000.00",
+    "approved_exposure": "54000000.00",
+    "service_incidents": 2
+  },
+  "objectives": [
+    "Review service reliability against recorded incident history.",
+    "Confirm next-year commercial objectives with the relationship owner."
+  ]
+}

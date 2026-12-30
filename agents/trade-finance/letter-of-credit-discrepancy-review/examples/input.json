@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "entity": "Northbridge Components Ltd (fictional)",
+  "as_of": "2026-12-30",
+  "currency": "GBP",
+  "unit": "ones",
+  "rule_set": "fictional-explicit-terms-v1",
+  "terms": {
+    "id": "LC-SYNTH-01",
+    "beneficiary": "Northbridge Components Ltd (fictional)",
+    "amount": "100000.00",
+    "currency": "GBP",
+    "latest_shipment": "2026-12-15",
+    "expiry": "2026-12-31",
+    "max_presentation_days": 10,
+    "required_documents": [
+      "invoice",
+      "transport document"
+    ]
+  },
+  "presentation": {
+    "id": "PRESENT-01",
+    "beneficiary": "Northbridge Components Ltd (fictional)",
+    "amount": "101000.00",
+    "currency": "GBP",
+    "shipment_date": "2026-12-16",
+    "presentation_date": "2026-12-28",
+    "documents": [
+      "invoice"
+    ]
+  },
+  "amendments": []
+}

@@ -1,0 +1,1 @@
+Shared bounded business functions live in src/banking_agents/workflows.py. The package does not provide arbitrary execution or network tools. Standalone exports must bundle permitted runtime dependencies.

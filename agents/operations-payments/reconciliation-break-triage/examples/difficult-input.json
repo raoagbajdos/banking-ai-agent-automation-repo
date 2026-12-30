@@ -1,0 +1,47 @@
+{
+  "synthetic": true,
+  "entity": "Northbridge Components Ltd (fictional)",
+  "as_of": "2026-12-30",
+  "currency": "GBP",
+  "unit": "ones",
+  "account": "SYNTH-OPERATING-01",
+  "sign_convention": "credits-positive",
+  "tolerance": "0.01",
+  "max_days": 1,
+  "bank": [
+    {
+      "id": "B1",
+      "reference": "R001",
+      "account": "SYNTH-OPERATING-01",
+      "amount": "100.00",
+      "currency": "USD",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "B2",
+      "reference": "R002",
+      "account": "SYNTH-OPERATING-01",
+      "amount": "-50.00",
+      "currency": "GBP",
+      "date": "2026-12-28"
+    }
+  ],
+  "ledger": [
+    {
+      "id": "L1",
+      "reference": "R001",
+      "account": "SYNTH-OPERATING-01",
+      "amount": "100.00",
+      "currency": "GBP",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "L2",
+      "reference": "R003",
+      "account": "SYNTH-OPERATING-01",
+      "amount": "-45.00",
+      "currency": "GBP",
+      "date": "2026-12-28"
+    }
+  ]
+}

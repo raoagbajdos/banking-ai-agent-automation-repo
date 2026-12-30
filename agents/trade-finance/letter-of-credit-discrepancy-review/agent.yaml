@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "012",
+  "slug": "letter-of-credit-discrepancy-review",
+  "version": "0.1.0",
+  "business_definition_version": "fictional-letter-of-credit-discrepancy-review-v1",
+  "department": "Trade finance",
+  "status": {
+    "implementation": "implemented",
+    "offline_validation": "automated-checks-passed",
+    "live_model_validation": "not-tested",
+    "domain_review": "pending",
+    "host_validation": {}
+  },
+  "contracts": {
+    "input": "input.schema.json",
+    "output": "output.schema.json"
+  },
+  "instructions": "instruction.md",
+  "skill": "SKILL.md",
+  "template": "assets/document-template.md",
+  "required_tools": [
+    "letter_of_credit_discrepancy_review"
+  ],
+  "outputs": [
+    "xlsx",
+    "docx"
+  ],
+  "review": {
+    "required": true,
+    "owner": "A qualified checker confirms discrepancies and any refusal, waiver or payment decision.",
+    "external_action_tools_included": false
+  },
+  "supported_hosts": [],
+  "execution_mode": "read-only-and-draft"
+}

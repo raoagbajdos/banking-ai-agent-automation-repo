@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "001",
+  "slug": "reconciliation-break-triage",
+  "version": "0.1.0",
+  "business_definition_version": "fictional-reconciliation-break-triage-v1",
+  "department": "Operations & payments",
+  "status": {
+    "implementation": "implemented",
+    "offline_validation": "automated-checks-passed",
+    "live_model_validation": "not-tested",
+    "domain_review": "pending",
+    "host_validation": {}
+  },
+  "contracts": {
+    "input": "input.schema.json",
+    "output": "output.schema.json"
+  },
+  "instructions": "instruction.md",
+  "skill": "SKILL.md",
+  "template": "assets/document-template.md",
+  "required_tools": [
+    "reconciliation_break_triage"
+  ],
+  "outputs": [
+    "xlsx",
+    "docx"
+  ],
+  "review": {
+    "required": true,
+    "owner": "An operations reviewer approves adjustments; no posting or movement of funds.",
+    "external_action_tools_included": false
+  },
+  "supported_hosts": [],
+  "execution_mode": "read-only-and-draft"
+}

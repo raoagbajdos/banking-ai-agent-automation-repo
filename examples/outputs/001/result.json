@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "001",
+  "status": "draft",
+  "mode": "deterministic",
+  "synthetic": true,
+  "subject": "Northbridge Components Ltd (fictional)",
+  "metrics": [
+    {
+      "name": "proposed_matches",
+      "value": "1.00",
+      "unit": "count",
+      "status": "computed",
+      "formula": "unique mutually unambiguous candidates",
+      "source_ids": [
+        "INPUT:/bank",
+        "INPUT:/ledger",
+        "INPUT:/tolerance",
+        "INPUT:/max_days"
+      ],
+      "reason": null
+    },
+    {
+      "name": "signed_balance_difference",
+      "value": "-5.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "sum(bank.amount) - sum(ledger.amount)",
+      "source_ids": [
+        "INPUT:/bank",
+        "INPUT:/ledger"
+      ],
+      "reason": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "all_items_matched",
+      "status": "warning",
+      "detail": "Unmatched and ambiguous items require an operations reviewer",
+      "source_ids": [
+        "INPUT:/bank",
+        "INPUT:/ledger"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "source_id": "INPUT:/bank/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/bank/0",
+      "sha256": "b0d3581db3304d4a1f02bff581e6fa73281a080fbfe591febf95f0db1ce551a7",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/ledger/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/ledger/0",
+      "sha256": "b0d3581db3304d4a1f02bff581e6fa73281a080fbfe591febf95f0db1ce551a7",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/tolerance",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/tolerance",
+      "sha256": "b0d3581db3304d4a1f02bff581e6fa73281a080fbfe591febf95f0db1ce551a7",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/max_days",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/max_days",
+      "sha256": "b0d3581db3304d4a1f02bff581e6fa73281a080fbfe591febf95f0db1ce551a7",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/bank/1",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/bank/1",
+      "sha256": "b0d3581db3304d4a1f02bff581e6fa73281a080fbfe591febf95f0db1ce551a7",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/ledger/1",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/ledger/1",
+      "sha256": "b0d3581db3304d4a1f02bff581e6fa73281a080fbfe591febf95f0db1ce551a7",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/bank",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/bank",
+      "sha256": "b0d3581db3304d4a1f02bff581e6fa73281a080fbfe591febf95f0db1ce551a7",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/ledger",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/ledger",
+      "sha256": "b0d3581db3304d4a1f02bff581e6fa73281a080fbfe591febf95f0db1ce551a7",
+      "kind": "observed"
+    }
+  ],
+  "limitations": [
+    "Original synthetic deterministic demonstration; no live model evaluation.",
+    "Draft for accountable human review; no external action or approval tools.",
+    "Domain review pending; no host integration has been exercised."
+  ],
+  "entries": [
+    {
+      "category": "Proposed matches",
+      "item": "B1 / L1",
+      "detail": "Unique reference, signed amount within tolerance and date window. Proposal only; no ledger posting.",
+      "source_ids": [
+        "INPUT:/bank/0",
+        "INPUT:/ledger/0",
+        "INPUT:/tolerance",
+        "INPUT:/max_days"
+      ]
+    },
+    {
+      "category": "Break register",
+      "item": "B2",
+      "detail": "Unmatched or ambiguous bank item: -50.00 GBP; investigate reference R002.",
+      "source_ids": [
+        "INPUT:/bank/1"
+      ]
+    },
+    {
+      "category": "Break register",
+      "item": "L2",
+      "detail": "Unmatched or ambiguous ledger item: -45.00 GBP; investigate reference R003.",
+      "source_ids": [
+        "INPUT:/ledger/1"
+      ]
+    }
+  ],
+  "review_required": true,
+  "artifacts": [
+    {
+      "name": "draft.docx",
+      "format": "docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "2d92601d3345147cc47e00c86d41eb813a1de69b1a3b27c4e854b34a212398f8"
+    },
+    {
+      "name": "draft.xlsx",
+      "format": "xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sha256": "59398f49873c4bfea2f41e3e755f3201fd7d81fe89fc5a694f7e2ec4a15fc5d3"
+    }
+  ]
+}

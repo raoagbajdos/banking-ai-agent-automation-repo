@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "0d7ec159-1f11-4014-9ddd-670039a5f3e2",
+  "workflow_id": "027",
+  "mode": "deterministic",
+  "status": "draft",
+  "started_at": "2026-12-30T15:39:20.420393+00:00",
+  "duration_seconds": 0.26420352701097727,
+  "versions": {
+    "code": "0.1.0",
+    "workflow": "0.1.0",
+    "business_definition": "fictional-weekly-relationship-portfolio-summary-v1",
+    "python-docx": "1.2.0",
+    "pydantic": "2.14.4"
+  },
+  "input_sha256": "40435a818f42b174069c5c5d2c449b82159b908b8794394b9ebe121fed7bf25b",
+  "instruction_sha256": "d9e14d47131f6178dd1bdc513456e525a867297fabbf3620b213ac07093504a1",
+  "template_sha256": "f32192568326e8452b551994020b994b5b8e24e2f61c143d404ef1546ba2b0cf",
+  "source_sha256": {
+    "input.json": "40435a818f42b174069c5c5d2c449b82159b908b8794394b9ebe121fed7bf25b"
+  },
+  "events": [
+    {
+      "stage": "validate",
+      "status": "pass",
+      "detail": "Input schema and canonical instruction loaded"
+    },
+    {
+      "stage": "calculate",
+      "status": "pass",
+      "detail": "Source reconciliation and Decimal calculations complete"
+    },
+    {
+      "stage": "render",
+      "status": "pass",
+      "detail": "Editable artifact reopened and structured result validated; visual review separate"
+    },
+    {
+      "stage": "complete",
+      "status": "pass",
+      "detail": "Synthetic draft requires an accountable reviewer"
+    }
+  ],
+  "reviewer_decisions": [],
+  "provider": "none",
+  "model": "none",
+  "model_cost": null,
+  "error": null
+}

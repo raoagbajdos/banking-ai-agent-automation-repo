@@ -1,0 +1,123 @@
+{
+  "checked_date": "2026-12-30",
+  "mode": "deterministic",
+  "host_installation": "unverified",
+  "runtime_libraries": {
+    "python-docx": "1.2.0",
+    "python-pptx": "1.0.2",
+    "openpyxl": "3.1.5",
+    "xlsxwriter": "3.3.7"
+  },
+  "results": [
+    {
+      "workflow_id": "001",
+      "status": "passed",
+      "output_status": "draft",
+      "archive_sha256": "335541a4f219700c92be3be735595acdf79caa6a0d82ff524b30e0a9e2b327ab",
+      "fixture_sha256": "b0d3581db3304d4a1f02bff581e6fa73281a080fbfe591febf95f0db1ce551a7",
+      "host": "isolated-local-python",
+      "monorepo_available": false,
+      "pydantic_available": false,
+      "jsonschema_available": false
+    },
+    {
+      "workflow_id": "008",
+      "status": "passed",
+      "output_status": "draft",
+      "archive_sha256": "00fe531d1505437d5bec6c5063bab75b1507e23381d9757d66bf9f957d2554e5",
+      "fixture_sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+      "host": "isolated-local-python",
+      "monorepo_available": false,
+      "pydantic_available": false,
+      "jsonschema_available": false
+    },
+    {
+      "workflow_id": "012",
+      "status": "passed",
+      "output_status": "draft",
+      "archive_sha256": "baf407f804f8e1ca242c8b0c3fa13c2d3e112df034b74538268d70df73aa957f",
+      "fixture_sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+      "host": "isolated-local-python",
+      "monorepo_available": false,
+      "pydantic_available": false,
+      "jsonschema_available": false
+    },
+    {
+      "workflow_id": "021",
+      "status": "passed",
+      "output_status": "draft",
+      "archive_sha256": "6fe81af226ed9201e983c57469054294a654f014d213df683ee0f522848e3dc5",
+      "fixture_sha256": "4ede74ef97dabbd7223f1955973d167b76a9748b77c76f029b18c0f5d5f6ed00",
+      "host": "isolated-local-python",
+      "monorepo_available": false,
+      "pydantic_available": false,
+      "jsonschema_available": false
+    },
+    {
+      "workflow_id": "022",
+      "status": "passed",
+      "output_status": "draft",
+      "archive_sha256": "e5c249f541684f24a823081f803d1ab192f76c29035a182fdfcecec97f7d0d2f",
+      "fixture_sha256": "9750f58da835b6bf75cdcf2ae4ec512ddf2149c07ba6a8cb3042d4dca88dcb3c",
+      "host": "isolated-local-python",
+      "monorepo_available": false,
+      "pydantic_available": false,
+      "jsonschema_available": false
+    },
+    {
+      "workflow_id": "027",
+      "status": "passed",
+      "output_status": "draft",
+      "archive_sha256": "f87fe057d8a45339c30a7f8b70d867d54e3ce7e9a8e18c35956515d21c52edf8",
+      "fixture_sha256": "40435a818f42b174069c5c5d2c449b82159b908b8794394b9ebe121fed7bf25b",
+      "host": "isolated-local-python",
+      "monorepo_available": false,
+      "pydantic_available": false,
+      "jsonschema_available": false
+    },
+    {
+      "workflow_id": "031",
+      "status": "passed",
+      "output_status": "draft",
+      "archive_sha256": "aa78dd5f7fad5b86978e0f792c30649e3324410c165edb229c3e78c4108ee9dc",
+      "fixture_sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+      "host": "isolated-local-python",
+      "monorepo_available": false,
+      "pydantic_available": false,
+      "jsonschema_available": false
+    },
+    {
+      "workflow_id": "032",
+      "status": "passed",
+      "output_status": "partial",
+      "archive_sha256": "295ccab4cb52ffb31433a0aa8f9517b785e58cbd5e249e4694ec8602e8e38f6a",
+      "fixture_sha256": "c67cceb88fe90fe2b58d337738e6060d401e424cae9b0e120fb75a26de9de240",
+      "host": "isolated-local-python",
+      "monorepo_available": false,
+      "pydantic_available": false,
+      "jsonschema_available": false
+    },
+    {
+      "workflow_id": "033",
+      "status": "passed",
+      "output_status": "draft",
+      "archive_sha256": "1551d30c89fd4111363acf2472f486629df5d62d1b5c37ca796770d661614b71",
+      "fixture_sha256": "cf9dae3682e201bdf1037bc2d236c7986a262c53df1961320ff641e9c7557114",
+      "host": "isolated-local-python",
+      "monorepo_available": false,
+      "pydantic_available": false,
+      "jsonschema_available": false
+    },
+    {
+      "workflow_id": "091",
+      "status": "passed",
+      "output_status": "draft",
+      "archive_sha256": "1961508e28ee7bc8f6d1c149844bf2e155e5dc9e168e987c52b0bc37ec9620ef",
+      "fixture_sha256": "c4749894c22ec5c307cfc853462839cefc5f8e4c23f8a07b2fc94dd9ced0e9a1",
+      "host": "isolated-local-python",
+      "monorepo_available": false,
+      "pydantic_available": false,
+      "jsonschema_available": false
+    }
+  ]
+}

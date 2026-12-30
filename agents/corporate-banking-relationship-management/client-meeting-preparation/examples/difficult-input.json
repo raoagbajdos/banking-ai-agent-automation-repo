@@ -1,0 +1,39 @@
+{
+  "synthetic": true,
+  "entity": "Northbridge Components Ltd (fictional)",
+  "as_of": "2026-12-30",
+  "currency": "GBP",
+  "unit": "ones",
+  "profile": "Fictional industrial components borrower; profile supplied for meeting preparation only.",
+  "meeting_date": "2027-01-05",
+  "objectives": [
+    "Confirm delivery of the missing debt maturity profile.",
+    "Discuss the supplied service incidents and assign follow-up owners."
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "entity": "Other fictional client",
+      "task": "Obtain debt maturity profile",
+      "owner": "Fictional relationship manager",
+      "due": "2026-12-20",
+      "status": "open"
+    },
+    {
+      "id": "A2",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "task": "Confirm meeting agenda",
+      "owner": "Fictional relationship manager",
+      "due": "2027-01-03",
+      "status": "open"
+    },
+    {
+      "id": "A3",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "task": "Archive prior meeting notes",
+      "owner": "Fictional relationship manager",
+      "due": "2026-12-01",
+      "status": "closed"
+    }
+  ]
+}

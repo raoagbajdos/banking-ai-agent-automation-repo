@@ -1,0 +1,58 @@
+[
+  {
+    "source_id": "INPUT:/unrestricted_cash",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/unrestricted_cash",
+    "sha256": "cf9dae3682e201bdf1037bc2d236c7986a262c53df1961320ff641e9c7557114",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/definition",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/definition",
+    "sha256": "cf9dae3682e201bdf1037bc2d236c7986a262c53df1961320ff641e9c7557114",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/reported_ebitda",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/reported_ebitda",
+    "sha256": "cf9dae3682e201bdf1037bc2d236c7986a262c53df1961320ff641e9c7557114",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/adjustments",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/adjustments",
+    "sha256": "cf9dae3682e201bdf1037bc2d236c7986a262c53df1961320ff641e9c7557114",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/drawn_debt",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/drawn_debt",
+    "sha256": "cf9dae3682e201bdf1037bc2d236c7986a262c53df1961320ff641e9c7557114",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/certificate_ratio",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/certificate_ratio",
+    "sha256": "cf9dae3682e201bdf1037bc2d236c7986a262c53df1961320ff641e9c7557114",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/certificate_tolerance",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/certificate_tolerance",
+    "sha256": "cf9dae3682e201bdf1037bc2d236c7986a262c53df1961320ff641e9c7557114",
+    "kind": "observed"
+  }
+]

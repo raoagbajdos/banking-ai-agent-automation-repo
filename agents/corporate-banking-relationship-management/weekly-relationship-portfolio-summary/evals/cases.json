@@ -1,0 +1,16 @@
+{
+  "normal": "examples/input.json",
+  "expected": "examples/expected-metrics.json",
+  "difficult": "examples/difficult-input.json",
+  "difficult_case": "mixed portfolio currencies",
+  "meaningful_checks": [
+    "mixed currencies rejected",
+    "duplicate clients rejected",
+    "overdue renewals included",
+    "negative exposure",
+    "cross-client action rejection",
+    "exposure total"
+  ],
+  "automated_suite": "tests/test_p0.py",
+  "domain_review": "pending"
+}

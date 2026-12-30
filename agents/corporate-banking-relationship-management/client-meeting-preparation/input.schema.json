@@ -1,0 +1,128 @@
+{
+  "$defs": {
+    "Action": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "entity": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Entity",
+          "type": "string"
+        },
+        "task": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Task",
+          "type": "string"
+        },
+        "owner": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Owner",
+          "type": "string"
+        },
+        "due": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "title": "Due",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "closed"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "entity",
+        "task",
+        "owner",
+        "due",
+        "status"
+      ],
+      "title": "Action",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "synthetic": {
+      "const": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "entity": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Entity",
+      "type": "string"
+    },
+    "as_of": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "title": "As Of",
+      "type": "string"
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "type": "string"
+    },
+    "unit": {
+      "const": "ones",
+      "title": "Unit",
+      "type": "string"
+    },
+    "profile": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Profile",
+      "type": "string"
+    },
+    "meeting_date": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "title": "Meeting Date",
+      "type": "string"
+    },
+    "objectives": {
+      "items": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Objectives",
+      "type": "array"
+    },
+    "actions": {
+      "items": {
+        "$ref": "#/$defs/Action"
+      },
+      "maxItems": 50,
+      "title": "Actions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "synthetic",
+    "entity",
+    "as_of",
+    "currency",
+    "unit",
+    "profile",
+    "meeting_date",
+    "objectives",
+    "actions"
+  ],
+  "title": "ClientMeeting",
+  "type": "object"
+}

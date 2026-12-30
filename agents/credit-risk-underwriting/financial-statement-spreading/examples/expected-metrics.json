@@ -1,0 +1,12 @@
+{
+  "fixture_status": "independently-authored-original-synthetic-oracle",
+  "metrics": {
+    "assets": "100000000.00",
+    "liabilities": "65000000.00",
+    "equity": "35000000.00",
+    "revenue": "120000000.00",
+    "expenses": "105000000.00",
+    "balance_difference": "0.00",
+    "reported_profit": "15000000.00"
+  }
+}

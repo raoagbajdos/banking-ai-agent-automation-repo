@@ -1,0 +1,143 @@
+{
+  "$defs": {
+    "StatementLine": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "account": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Account",
+          "type": "string"
+        },
+        "amount": {
+          "pattern": "^-?[0-9]{1,13}(?:\\.[0-9]{1,2})?$",
+          "title": "Amount",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "account",
+        "amount"
+      ],
+      "title": "StatementLine",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "synthetic": {
+      "const": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "entity": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Entity",
+      "type": "string"
+    },
+    "as_of": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "title": "As Of",
+      "type": "string"
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "type": "string"
+    },
+    "unit": {
+      "const": "ones",
+      "title": "Unit",
+      "type": "string"
+    },
+    "period": {
+      "pattern": "^FY[0-9]{4}$",
+      "title": "Period",
+      "type": "string"
+    },
+    "source_entity": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Source Entity",
+      "type": "string"
+    },
+    "source_currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Source Currency",
+      "type": "string"
+    },
+    "source_unit": {
+      "const": "ones",
+      "title": "Source Unit",
+      "type": "string"
+    },
+    "source_period": {
+      "pattern": "^FY[0-9]{4}$",
+      "title": "Source Period",
+      "type": "string"
+    },
+    "accounting_basis": {
+      "const": "synthetic-reported-no-adjustments",
+      "title": "Accounting Basis",
+      "type": "string"
+    },
+    "mapping": {
+      "additionalProperties": {
+        "enum": [
+          "assets",
+          "liabilities",
+          "equity",
+          "revenue",
+          "expenses"
+        ],
+        "type": "string"
+      },
+      "propertyNames": {
+        "maxLength": 500,
+        "minLength": 1
+      },
+      "title": "Mapping",
+      "type": "object"
+    },
+    "lines": {
+      "items": {
+        "$ref": "#/$defs/StatementLine"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Lines",
+      "type": "array"
+    },
+    "balance_tolerance": {
+      "pattern": "^-?[0-9]{1,13}(?:\\.[0-9]{1,2})?$",
+      "title": "Balance Tolerance",
+      "type": "string"
+    }
+  },
+  "required": [
+    "synthetic",
+    "entity",
+    "as_of",
+    "currency",
+    "unit",
+    "period",
+    "source_entity",
+    "source_currency",
+    "source_unit",
+    "source_period",
+    "accounting_basis",
+    "mapping",
+    "lines",
+    "balance_tolerance"
+  ],
+  "title": "Spread",
+  "type": "object"
+}

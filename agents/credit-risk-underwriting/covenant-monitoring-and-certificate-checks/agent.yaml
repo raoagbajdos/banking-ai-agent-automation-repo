@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "033",
+  "slug": "covenant-monitoring-and-certificate-checks",
+  "version": "0.1.0",
+  "business_definition_version": "fictional-covenant-monitoring-and-certificate-checks-v1",
+  "department": "Credit risk & underwriting",
+  "status": {
+    "implementation": "implemented",
+    "offline_validation": "automated-checks-passed",
+    "live_model_validation": "not-tested",
+    "domain_review": "pending",
+    "host_validation": {}
+  },
+  "contracts": {
+    "input": "input.schema.json",
+    "output": "output.schema.json"
+  },
+  "instructions": "instruction.md",
+  "skill": "SKILL.md",
+  "template": "assets/document-template.md",
+  "required_tools": [
+    "covenant_monitoring_and_certificate_checks"
+  ],
+  "outputs": [
+    "xlsx",
+    "docx"
+  ],
+  "review": {
+    "required": true,
+    "owner": "A credit specialist confirms calculations, breach status, waivers and all borrower communications.",
+    "external_action_tools_included": false
+  },
+  "supported_hosts": [],
+  "execution_mode": "read-only-and-draft"
+}

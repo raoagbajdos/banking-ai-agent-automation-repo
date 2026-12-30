@@ -1,0 +1,9 @@
+{
+  "fixture_status": "independently-authored-original-synthetic-oracle",
+  "metrics": {
+    "revenue_change": "500000.00",
+    "revenue_growth_percent": "25.00",
+    "exposure_change": "4000000.00",
+    "incident_change": "-2.00"
+  }
+}

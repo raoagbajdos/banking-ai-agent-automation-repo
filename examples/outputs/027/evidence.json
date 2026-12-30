@@ -1,0 +1,42 @@
+[
+  {
+    "source_id": "INPUT:/clients/0/renewal",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/clients/0/renewal",
+    "sha256": "40435a818f42b174069c5c5d2c449b82159b908b8794394b9ebe121fed7bf25b",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/as_of",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/as_of",
+    "sha256": "40435a818f42b174069c5c5d2c449b82159b908b8794394b9ebe121fed7bf25b",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/horizon_days",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/horizon_days",
+    "sha256": "40435a818f42b174069c5c5d2c449b82159b908b8794394b9ebe121fed7bf25b",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/clients/0/actions/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/clients/0/actions/0",
+    "sha256": "40435a818f42b174069c5c5d2c449b82159b908b8794394b9ebe121fed7bf25b",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/clients",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/clients",
+    "sha256": "40435a818f42b174069c5c5d2c449b82159b908b8794394b9ebe121fed7bf25b",
+    "kind": "observed"
+  }
+]

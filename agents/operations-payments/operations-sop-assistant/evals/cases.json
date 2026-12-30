@@ -1,0 +1,16 @@
+{
+  "normal": "examples/input.json",
+  "expected": "examples/expected-metrics.json",
+  "difficult": "examples/difficult-input.json",
+  "difficult_case": "no current procedure",
+  "meaningful_checks": [
+    "expired policy exclusion",
+    "role denied before evidence release",
+    "cross-entity exclusion",
+    "ambiguous current versions",
+    "malicious step prose escaped in HTML",
+    "unknown question"
+  ],
+  "automated_suite": "tests/test_p0.py",
+  "domain_review": "pending"
+}

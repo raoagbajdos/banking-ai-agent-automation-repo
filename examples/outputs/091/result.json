@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "091",
+  "status": "draft",
+  "mode": "deterministic",
+  "synthetic": true,
+  "subject": "Northbridge Components Ltd (fictional)",
+  "metrics": [
+    {
+      "name": "incomplete_document_types",
+      "value": "2.00",
+      "unit": "count",
+      "status": "computed",
+      "formula": "count(missing, expired or required-field-incomplete types)",
+      "source_ids": [
+        "INPUT:/policy",
+        "INPUT:/required_fields",
+        "INPUT:/documents",
+        "INPUT:/as_of"
+      ],
+      "reason": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "document_completeness",
+      "status": "warning",
+      "detail": "Completeness is not AML clearance, authenticity verification or onboarding approval",
+      "source_ids": [
+        "INPUT:/policy",
+        "INPUT:/documents",
+        "INPUT:/required_fields",
+        "INPUT:/as_of"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "source_id": "INPUT:/documents/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/documents/0",
+      "sha256": "c4749894c22ec5c307cfc853462839cefc5f8e4c23f8a07b2fc94dd9ced0e9a1",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/policy",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/policy",
+      "sha256": "c4749894c22ec5c307cfc853462839cefc5f8e4c23f8a07b2fc94dd9ced0e9a1",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/required_fields",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/required_fields",
+      "sha256": "c4749894c22ec5c307cfc853462839cefc5f8e4c23f8a07b2fc94dd9ced0e9a1",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/as_of",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/as_of",
+      "sha256": "c4749894c22ec5c307cfc853462839cefc5f8e4c23f8a07b2fc94dd9ced0e9a1",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/documents/1",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/documents/1",
+      "sha256": "c4749894c22ec5c307cfc853462839cefc5f8e4c23f8a07b2fc94dd9ced0e9a1",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/documents",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/documents",
+      "sha256": "c4749894c22ec5c307cfc853462839cefc5f8e4c23f8a07b2fc94dd9ced0e9a1",
+      "kind": "observed"
+    }
+  ],
+  "limitations": [
+    "Original synthetic deterministic demonstration; no live model evaluation.",
+    "Draft for accountable human review; no external action or approval tools.",
+    "Domain review pending; no host integration has been exercised.",
+    "Original fictional policy only; no regulatory text embedded. Completeness does not establish authenticity, risk classification or clearance."
+  ],
+  "entries": [
+    {
+      "category": "Completeness register",
+      "item": "incorporation record",
+      "detail": "Required fields present and date current; authenticity unassessed",
+      "source_ids": [
+        "INPUT:/documents/0",
+        "INPUT:/policy",
+        "INPUT:/required_fields",
+        "INPUT:/as_of"
+      ]
+    },
+    {
+      "category": "Completeness register",
+      "item": "ownership declaration",
+      "detail": "expired; missing field: ownership percentage",
+      "source_ids": [
+        "INPUT:/documents/1",
+        "INPUT:/policy",
+        "INPUT:/required_fields",
+        "INPUT:/as_of"
+      ]
+    },
+    {
+      "category": "Completeness register",
+      "item": "signatory identity",
+      "detail": "Missing supplied document; authenticity unassessed",
+      "source_ids": [
+        "INPUT:/policy",
+        "INPUT:/required_fields",
+        "INPUT:/documents"
+      ]
+    }
+  ],
+  "review_required": true,
+  "artifacts": [
+    {
+      "name": "draft.docx",
+      "format": "docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "32f89a2bada53fa60bb3bcaeea215e070522f89b6c54f07cb9e80db65bf64776"
+    },
+    {
+      "name": "draft.xlsx",
+      "format": "xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sha256": "6683a5be7986c0a6b8e39f9d5c95910cfb6ed48cbdf4b2ae6ee9ccfbcae5a070"
+    }
+  ]
+}

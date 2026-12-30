@@ -1,0 +1,18 @@
+{
+  "checked_date": "2026-12-30",
+  "browser": "159.0.8154.113",
+  "playwright": "1.66.1",
+  "checks": [
+    "100 cards",
+    "task search",
+    "department filter",
+    "input filter",
+    "output filter",
+    "maturity filter",
+    "host filter",
+    "mobile horizontal fit",
+    "actual credit DOCX link",
+    "no JavaScript errors"
+  ],
+  "first_use_non_engineer": "not-observed"
+}

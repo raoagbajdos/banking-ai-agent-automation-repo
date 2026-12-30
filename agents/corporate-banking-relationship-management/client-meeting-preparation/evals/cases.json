@@ -1,0 +1,15 @@
+{
+  "normal": "examples/input.json",
+  "expected": "examples/expected-metrics.json",
+  "difficult": "examples/difficult-input.json",
+  "difficult_case": "cross-client action",
+  "meaningful_checks": [
+    "cross-client action rejection",
+    "closed action excluded",
+    "overdue action labelled",
+    "meeting in past",
+    "duplicate action IDs"
+  ],
+  "automated_suite": "tests/test_p0.py",
+  "domain_review": "pending"
+}

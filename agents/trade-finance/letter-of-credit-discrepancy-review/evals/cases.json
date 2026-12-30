@@ -1,0 +1,16 @@
+{
+  "normal": "examples/input.json",
+  "expected": "examples/expected-metrics.json",
+  "difficult": "examples/difficult-input.json",
+  "difficult_case": "unconsolidated amendment",
+  "meaningful_checks": [
+    "currency mismatch",
+    "presentation before shipment",
+    "amount over limit",
+    "missing transport document",
+    "shipment after latest date",
+    "unconsolidated amendment"
+  ],
+  "automated_suite": "tests/test_p0.py",
+  "domain_review": "pending"
+}

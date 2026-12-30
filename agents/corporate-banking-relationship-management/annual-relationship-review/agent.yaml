@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "022",
+  "slug": "annual-relationship-review",
+  "version": "0.1.0",
+  "business_definition_version": "fictional-annual-relationship-review-v1",
+  "department": "Corporate banking & relationship management",
+  "status": {
+    "implementation": "implemented",
+    "offline_validation": "automated-checks-passed",
+    "live_model_validation": "not-tested",
+    "domain_review": "pending",
+    "host_validation": {}
+  },
+  "contracts": {
+    "input": "input.schema.json",
+    "output": "output.schema.json"
+  },
+  "instructions": "instruction.md",
+  "skill": "SKILL.md",
+  "template": "assets/document-template.md",
+  "required_tools": [
+    "annual_relationship_review"
+  ],
+  "outputs": [
+    "docx",
+    "pptx"
+  ],
+  "review": {
+    "required": true,
+    "owner": "The relationship owner approves the commercial plan; credit decisions remain in the credit process.",
+    "external_action_tools_included": false
+  },
+  "supported_hosts": [],
+  "execution_mode": "read-only-and-draft"
+}

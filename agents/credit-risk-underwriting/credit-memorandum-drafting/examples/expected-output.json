@@ -156,13 +156,14 @@
     "Borrower business outlook and supporting evidence",
     "Requested PDF unavailable: no supported PDF converter is configured. Editable DOCX and JSON remain available."
   ],
+  "entries": [],
   "review_required": true,
   "artifacts": [
     {
       "name": "credit-memo.docx",
       "format": "docx",
       "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-      "sha256": "e50abeea97f320f654340bcefd43eae5ac1a2d56b29ca1f8dea8cae2592d7b52"
+      "sha256": "a6ebc422d21240ac0c7fa45cf13b687eda6f8bd9e25e8f6cdcb7bcb858e4da22"
     }
   ]
 }

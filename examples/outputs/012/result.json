@@ -1,0 +1,279 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "012",
+  "status": "draft",
+  "mode": "deterministic",
+  "synthetic": true,
+  "subject": "Northbridge Components Ltd (fictional)",
+  "metrics": [
+    {
+      "name": "potential_discrepancies",
+      "value": "4.00",
+      "unit": "count",
+      "status": "computed",
+      "formula": "failed explicit fictional term checks",
+      "source_ids": [
+        "INPUT:/terms",
+        "INPUT:/presentation"
+      ],
+      "reason": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "Amount",
+      "status": "warning",
+      "detail": "Presentation amount exceeds supplied LC limit",
+      "source_ids": [
+        "INPUT:/presentation/amount",
+        "INPUT:/terms/amount"
+      ]
+    },
+    {
+      "name": "Beneficiary",
+      "status": "pass",
+      "detail": "Matches supplied term",
+      "source_ids": [
+        "INPUT:/presentation/beneficiary",
+        "INPUT:/terms/beneficiary"
+      ]
+    },
+    {
+      "name": "Shipment",
+      "status": "warning",
+      "detail": "Shipment after supplied latest date",
+      "source_ids": [
+        "INPUT:/presentation/shipment_date",
+        "INPUT:/terms/latest_shipment"
+      ]
+    },
+    {
+      "name": "Expiry",
+      "status": "pass",
+      "detail": "Matches supplied term",
+      "source_ids": [
+        "INPUT:/presentation/presentation_date",
+        "INPUT:/terms/expiry"
+      ]
+    },
+    {
+      "name": "Presentation interval",
+      "status": "warning",
+      "detail": "Presentation interval exceeds supplied term",
+      "source_ids": [
+        "INPUT:/presentation",
+        "INPUT:/terms/max_presentation_days"
+      ]
+    },
+    {
+      "name": "invoice",
+      "status": "pass",
+      "detail": "Matches supplied term",
+      "source_ids": [
+        "INPUT:/terms/required_documents",
+        "INPUT:/presentation/documents"
+      ]
+    },
+    {
+      "name": "transport document",
+      "status": "warning",
+      "detail": "Required document missing: transport document",
+      "source_ids": [
+        "INPUT:/terms/required_documents",
+        "INPUT:/presentation/documents"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "source_id": "INPUT:/presentation/amount",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/presentation/amount",
+      "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/terms/amount",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/terms/amount",
+      "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/presentation/beneficiary",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/presentation/beneficiary",
+      "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/terms/beneficiary",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/terms/beneficiary",
+      "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/presentation/shipment_date",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/presentation/shipment_date",
+      "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/terms/latest_shipment",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/terms/latest_shipment",
+      "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/presentation/presentation_date",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/presentation/presentation_date",
+      "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/terms/expiry",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/terms/expiry",
+      "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/presentation",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/presentation",
+      "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/terms/max_presentation_days",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/terms/max_presentation_days",
+      "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/terms/required_documents",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/terms/required_documents",
+      "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/presentation/documents",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/presentation/documents",
+      "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/terms",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/terms",
+      "sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+      "kind": "observed"
+    }
+  ],
+  "limitations": [
+    "Original synthetic deterministic demonstration; no live model evaluation.",
+    "Draft for accountable human review; no external action or approval tools.",
+    "Domain review pending; no host integration has been exercised.",
+    "Original fictional rules only. No ICC rulebook embedded; no legal compliance, refusal, issuance, waiver or payment conclusion."
+  ],
+  "entries": [
+    {
+      "category": "Term checks",
+      "item": "Amount",
+      "detail": "Presentation amount exceeds supplied LC limit",
+      "source_ids": [
+        "INPUT:/presentation/amount",
+        "INPUT:/terms/amount"
+      ]
+    },
+    {
+      "category": "Term checks",
+      "item": "Beneficiary",
+      "detail": "Matches supplied term",
+      "source_ids": [
+        "INPUT:/presentation/beneficiary",
+        "INPUT:/terms/beneficiary"
+      ]
+    },
+    {
+      "category": "Term checks",
+      "item": "Shipment",
+      "detail": "Shipment after supplied latest date",
+      "source_ids": [
+        "INPUT:/presentation/shipment_date",
+        "INPUT:/terms/latest_shipment"
+      ]
+    },
+    {
+      "category": "Term checks",
+      "item": "Expiry",
+      "detail": "Matches supplied term",
+      "source_ids": [
+        "INPUT:/presentation/presentation_date",
+        "INPUT:/terms/expiry"
+      ]
+    },
+    {
+      "category": "Term checks",
+      "item": "Presentation interval",
+      "detail": "Presentation interval exceeds supplied term",
+      "source_ids": [
+        "INPUT:/presentation",
+        "INPUT:/terms/max_presentation_days"
+      ]
+    },
+    {
+      "category": "Term checks",
+      "item": "invoice",
+      "detail": "Matches supplied term",
+      "source_ids": [
+        "INPUT:/terms/required_documents",
+        "INPUT:/presentation/documents"
+      ]
+    },
+    {
+      "category": "Term checks",
+      "item": "transport document",
+      "detail": "Required document missing: transport document",
+      "source_ids": [
+        "INPUT:/terms/required_documents",
+        "INPUT:/presentation/documents"
+      ]
+    }
+  ],
+  "review_required": true,
+  "artifacts": [
+    {
+      "name": "draft.docx",
+      "format": "docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "d8d9cb467d26074c107305a6cd82b486c0388d56451b00682c4a633bf1d3e878"
+    },
+    {
+      "name": "draft.xlsx",
+      "format": "xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sha256": "4f7fc5f74c6a15acfba5523a69ee02d41c1c8a9e2e7a06d68c6ae4cc6100cda3"
+    }
+  ]
+}

@@ -16,6 +16,8 @@ from .contracts import Artifact, RunRecord, RunEvent
 from .credit import calculate_credit_metrics
 from .registry import package
 from .render import render_credit_memo, inspect_docx
+from .workflows import execute
+from .artifacts import render_outputs
 
 MIMES = {"docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
          "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -55,16 +57,17 @@ def run(root: Path, workflow_id: str, input_path: Path, output_dir: Path, *, mod
     with tempfile.TemporaryDirectory(prefix=".banking-stage-", dir=output_dir.parent) as tmp:
         stage = Path(tmp)
         try:
-            if workflow_id != "032":
-                raise WorkflowError("No execution handler implemented")
-            result = calculate_credit_metrics(data, sources)
+            result = calculate_credit_metrics(data, sources) if workflow_id == "032" else execute(workflow_id, data, input_path)
             record.source_sha256 = {e.document: e.sha256 for e in result.evidence}
             record.events.append(RunEvent(stage="calculate", status="pass", detail="Source reconciliation and Decimal calculations complete"))
-            if "pdf" in data["requested_formats"]:
+            if "pdf" in data.get("requested_formats", []):
                 result.status = "partial"
                 result.limitations.append("Requested PDF unavailable: no supported PDF converter is configured. Editable DOCX and JSON remain available.")
-            render_credit_memo(result, data, template, stage / "credit-memo.docx")
-            inspect_docx(stage / "credit-memo.docx")
+            if workflow_id == "032":
+                render_credit_memo(result, data, template, stage / "credit-memo.docx")
+                inspect_docx(stage / "credit-memo.docx")
+            else:
+                render_outputs(result, data, template, manifest["slug"].replace("-", " ").title(), manifest["outputs"], stage)
             for artifact_path in stage.iterdir():
                 ext = artifact_path.suffix[1:]
                 result.artifacts.append(Artifact(name=artifact_path.name, format=ext, mime_type=MIMES[ext], sha256=digest(artifact_path)))

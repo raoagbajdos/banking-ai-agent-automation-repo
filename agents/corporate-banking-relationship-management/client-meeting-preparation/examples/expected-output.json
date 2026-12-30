@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "021",
+  "status": "draft",
+  "mode": "deterministic",
+  "synthetic": true,
+  "subject": "Northbridge Components Ltd (fictional)",
+  "metrics": [
+    {
+      "name": "open_actions",
+      "value": "2.00",
+      "unit": "count",
+      "status": "computed",
+      "formula": "count(actions.status == open)",
+      "source_ids": [
+        "INPUT:/actions"
+      ],
+      "reason": null
+    }
+  ],
+  "checks": [],
+  "evidence": [
+    {
+      "source_id": "INPUT:/profile",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/profile",
+      "sha256": "4ede74ef97dabbd7223f1955973d167b76a9748b77c76f029b18c0f5d5f6ed00",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/objectives/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/objectives/0",
+      "sha256": "4ede74ef97dabbd7223f1955973d167b76a9748b77c76f029b18c0f5d5f6ed00",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/objectives/1",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/objectives/1",
+      "sha256": "4ede74ef97dabbd7223f1955973d167b76a9748b77c76f029b18c0f5d5f6ed00",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/actions/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/actions/0",
+      "sha256": "4ede74ef97dabbd7223f1955973d167b76a9748b77c76f029b18c0f5d5f6ed00",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/as_of",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/as_of",
+      "sha256": "4ede74ef97dabbd7223f1955973d167b76a9748b77c76f029b18c0f5d5f6ed00",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/actions/1",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/actions/1",
+      "sha256": "4ede74ef97dabbd7223f1955973d167b76a9748b77c76f029b18c0f5d5f6ed00",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/actions",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/actions",
+      "sha256": "4ede74ef97dabbd7223f1955973d167b76a9748b77c76f029b18c0f5d5f6ed00",
+      "kind": "observed"
+    }
+  ],
+  "limitations": [
+    "Original synthetic deterministic demonstration; no live model evaluation.",
+    "Draft for accountable human review; no external action or approval tools.",
+    "Domain review pending; no host integration has been exercised.",
+    "No research or financials supplied; this meeting brief uses provided context and objectives verbatim and makes no client recommendation."
+  ],
+  "entries": [
+    {
+      "category": "Client context",
+      "item": "Supplied profile",
+      "detail": "Fictional industrial components borrower; profile supplied for meeting preparation only.",
+      "source_ids": [
+        "INPUT:/profile"
+      ]
+    },
+    {
+      "category": "Discussion objectives",
+      "item": "Objective 1",
+      "detail": "Confirm delivery of the missing debt maturity profile.",
+      "source_ids": [
+        "INPUT:/objectives/0"
+      ]
+    },
+    {
+      "category": "Discussion objectives",
+      "item": "Objective 2",
+      "detail": "Discuss the supplied service incidents and assign follow-up owners.",
+      "source_ids": [
+        "INPUT:/objectives/1"
+      ]
+    },
+    {
+      "category": "Open actions",
+      "item": "A1",
+      "detail": "Obtain debt maturity profile — Fictional relationship manager, due 2026-12-20 (OVERDUE)",
+      "source_ids": [
+        "INPUT:/actions/0",
+        "INPUT:/as_of"
+      ]
+    },
+    {
+      "category": "Open actions",
+      "item": "A2",
+      "detail": "Confirm meeting agenda — Fictional relationship manager, due 2027-01-03 (upcoming)",
+      "source_ids": [
+        "INPUT:/actions/1",
+        "INPUT:/as_of"
+      ]
+    }
+  ],
+  "review_required": true,
+  "artifacts": [
+    {
+      "name": "draft.pptx",
+      "format": "pptx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "sha256": "6b97acc76c08fe680b17ad38b0d19a4fc4f38a1a5096c027b0cd19bca1ffa944"
+    },
+    {
+      "name": "draft.docx",
+      "format": "docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "84cbed89ccb6b5a0b60c6ac990e1270b728a74b60df7de23695d4769be8947d1"
+    }
+  ]
+}

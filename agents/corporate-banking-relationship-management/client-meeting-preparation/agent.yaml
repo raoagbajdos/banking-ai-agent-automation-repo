@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "021",
+  "slug": "client-meeting-preparation",
+  "version": "0.1.0",
+  "business_definition_version": "fictional-client-meeting-preparation-v1",
+  "department": "Corporate banking & relationship management",
+  "status": {
+    "implementation": "implemented",
+    "offline_validation": "automated-checks-passed",
+    "live_model_validation": "not-tested",
+    "domain_review": "pending",
+    "host_validation": {}
+  },
+  "contracts": {
+    "input": "input.schema.json",
+    "output": "output.schema.json"
+  },
+  "instructions": "instruction.md",
+  "skill": "SKILL.md",
+  "template": "assets/document-template.md",
+  "required_tools": [
+    "client_meeting_preparation"
+  ],
+  "outputs": [
+    "docx",
+    "pptx"
+  ],
+  "review": {
+    "required": true,
+    "owner": "The relationship manager validates facts, proposed talking points and any client advice.",
+    "external_action_tools_included": false
+  },
+  "supported_hosts": [],
+  "execution_mode": "read-only-and-draft"
+}

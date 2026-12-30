@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from banking_agents.contracts import Result, Evidence, RunRecord
+from pydantic import TypeAdapter
 
 root = Path(__file__).resolve().parents[1]
 pkg = root / 'agents/credit-risk-underwriting/credit-memorandum-drafting'
@@ -103,6 +104,6 @@ manifest = {
 }
 # JSON is a strict subset of YAML; no hand-rolled YAML parser.
 write(pkg / 'agent.yaml', manifest)
-write(pkg / 'output.schema.json', Result.model_json_schema())
+write(pkg / 'output.schema.json', TypeAdapter(Result).json_schema())
 for filename, cls in [('result',Result),('evidence',Evidence),('run-event',RunRecord)]:
-    write(root / f'schemas/{filename}.schema.json', cls.model_json_schema())
+    write(root / f'schemas/{filename}.schema.json', TypeAdapter(cls).json_schema())

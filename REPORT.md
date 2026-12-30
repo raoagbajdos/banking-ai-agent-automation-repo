@@ -40,3 +40,60 @@ jsonschema 4.26.0, PyYAML 6.0.5 and pytest 9.2.0. All transitive versions and ha
 
 Complete milestones A–E in PLAN.md. Integrations requiring missing accounts stay unverified while
 independent local work proceeds. Do not infer domain acceptance, host support or model quality from local tests.
+
+## Milestone B engineering observations
+
+Implemented ten distinct P0 tasks rather than duplicating one prompt. Reconciliation uses
+mutually unique signed-amount/date/reference matches; SOP uses pre-selection local scope/date
+filters; LC compares explicit fictional terms; meetings preserve objectives/owners; annual reviews
+compare consecutive relationship periods; portfolios aggregate same-currency exposures; spreads
+map accounts and balance-check; credit reconciles CSV/term sources; covenants apply supplied
+cash caps and named adjustments; KYC checks current requirements, fields and expiries.
+
+Other than the credit CSV, inputs are structured synthetic records with JSON-pointer source
+locators. No OCR/extraction model or remote retrieval is claimed. Calculation and narrative
+evaluation remain separate; narrative is fixed/verbatim and human review is pending.
+
+Refactored result contracts to typed standard-library dataclasses so exported scripts do not
+require undocumented host libraries. Pydantic remains the developer input/schema-generation
+tool; jsonschema validates local inputs/outputs. The portable entrypoint validates only the
+explicit supported JSON Schema subset. Its first export check caught `propertyNames`, which
+is used by spreading/KYC contracts; support and rejection tests were added before retrying.
+Unknown keywords still fail export. Both validators are checked on nested malformed inputs.
+
+All ten ZIPs then passed isolated local execution with Python 3.10 and only python-docx 1.2.0,
+python-pptx 1.0.2, openpyxl 3.1.5 and XlsxWriter 3.3.7 plus their runtime dependencies.
+The source checkout, Pydantic and jsonschema were unavailable to those executions.
+Archive/root/link/dependency checks do not establish an installed Microsoft skill.
+
+The static site has 100 pages, actual P0 downloads, all six search/filter dimensions and explicit
+catalogue-only states. Chrome 159.0.8154.113 with Playwright 1.66.1 exercised filters, search,
+mobile horizontal fit, the real DOCX link and JavaScript errors. A non-engineer has not tried it;
+the proposed ten-minute journey is still unmeasured.
+
+Artifact review: all eight Word examples and six workbooks produced Quick Look thumbnails.
+Credit and LC first-page renderings were inspected. LC table spacing was improved afterward.
+The financial-spread thumbnail was cropped, so it does not establish workbook readability.
+Quick Look PowerPoint rendering timed out after 45 seconds; structural reopening and slide
+shape bounds passed, but visual overflow/font acceptance remains pending. Formula caches are
+verified against Decimal results; external recalculation has not been tested. No PDF converter
+was configured. These gaps remain visible in `evals/artifact-review.json`.
+
+Additional official sources checked 2026-12-30:
+
+- [Microsoft runtime inventory](https://learn.microsoft.com/en-us/plugins/declarative-agent-skills#available-packages-and-tools): shared personal-skill runtime includes Office libraries. Do not infer package versions or tenant availability.
+- [XlsxWriter formulas](https://xlsxwriter.readthedocs.io/working_with_formulas.html): explicit cached values and recalculation behavior. Checked with XlsxWriter 3.3.7.
+- [python-pptx quickstart](https://python-pptx.readthedocs.io/en/latest/user/quickstart.html): editable slides and text APIs. Checked with python-pptx 1.0.2.
+- [Playwright browsers](https://playwright.dev/python/docs/browsers): installed Chrome channel used for local static-file checks.
+- [setup-uv](https://github.com/astral-sh/setup-uv) and [checkout](https://github.com/actions/checkout): offline CI definition pins resolved v7/v6 commit IDs and uv 0.13.13. The workflow has not run on GitHub.
+- [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk): current main documentation requires Python 3.11+ and differs from older SDK interfaces. No MCP transport or SDK is implemented/tested yet; do not fabricate compatibility with the Python 3.10 core environment.
+
+Remaining independent engineering: finish artifact layout/recalculation checks; implement
+narrow shared tools and tested API/MCP contracts, then explicit provider extension paths and
+the 90 remaining workflows. Cloud/model quality, tenant prerequisites and organisation review
+remain unverified without their specific accounts, deployments and reviewers.
+
+Final local P0 suite before the milestone commit: `uv run pytest -q` — **122 passed**;
+`uv run banking-agent validate` — 100 IDs, ten departments, ten source packages;
+`uv run python scripts/smoke_exports.py` — all ten passed; `uv build` — source distribution
+and wheel built. Paid/tenant checks were not run. No live model cost or quality measurements exist.

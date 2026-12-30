@@ -1,0 +1,54 @@
+{
+  "synthetic": true,
+  "entity": "Northbridge Components Ltd (fictional)",
+  "as_of": "2026-12-30",
+  "currency": "GBP",
+  "unit": "ones",
+  "policy": {
+    "id": "KYC-SYNTH-01",
+    "version": "synthetic-v1",
+    "entity": "Northbridge Components Ltd (fictional)",
+    "effective": "2026-01-01",
+    "expires": "2027-12-31",
+    "required_types": [
+      "incorporation record",
+      "ownership declaration",
+      "signatory identity"
+    ]
+  },
+  "required_fields": {
+    "incorporation record": [
+      "entity name",
+      "registration number"
+    ],
+    "ownership declaration": [
+      "owner name",
+      "ownership percentage"
+    ],
+    "signatory identity": [
+      "full name",
+      "document number"
+    ]
+  },
+  "documents": [
+    {
+      "id": "K1",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "type": "incorporation record",
+      "expires": "2028-12-31",
+      "present_fields": [
+        "entity name",
+        "registration number"
+      ]
+    },
+    {
+      "id": "K2",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "type": "ownership declaration",
+      "expires": "2026-12-01",
+      "present_fields": [
+        "owner name"
+      ]
+    }
+  ]
+}

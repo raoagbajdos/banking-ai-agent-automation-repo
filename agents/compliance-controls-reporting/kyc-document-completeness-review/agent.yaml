@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "091",
+  "slug": "kyc-document-completeness-review",
+  "version": "0.1.0",
+  "business_definition_version": "fictional-kyc-document-completeness-review-v1",
+  "department": "Compliance, controls & reporting",
+  "status": {
+    "implementation": "implemented",
+    "offline_validation": "automated-checks-passed",
+    "live_model_validation": "not-tested",
+    "domain_review": "pending",
+    "host_validation": {}
+  },
+  "contracts": {
+    "input": "input.schema.json",
+    "output": "output.schema.json"
+  },
+  "instructions": "instruction.md",
+  "skill": "SKILL.md",
+  "template": "assets/document-template.md",
+  "required_tools": [
+    "kyc_document_completeness_review"
+  ],
+  "outputs": [
+    "xlsx",
+    "docx"
+  ],
+  "review": {
+    "required": true,
+    "owner": "An authorised reviewer verifies authenticity and determines onboarding and risk classification; completeness is not clearance.",
+    "external_action_tools_included": false
+  },
+  "supported_hosts": [],
+  "execution_mode": "read-only-and-draft"
+}

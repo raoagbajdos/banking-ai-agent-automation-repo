@@ -1,0 +1,66 @@
+[
+  {
+    "source_id": "INPUT:/procedures/0/steps/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/procedures/0/steps/0",
+    "sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/procedures/0/version",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/procedures/0/version",
+    "sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/procedures/0/effective",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/procedures/0/effective",
+    "sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/procedures/0/expires",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/procedures/0/expires",
+    "sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/procedures/0/steps/1",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/procedures/0/steps/1",
+    "sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/procedures/0/steps/2",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/procedures/0/steps/2",
+    "sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/question",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/question",
+    "sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/as_of",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/as_of",
+    "sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+    "kind": "observed"
+  }
+]

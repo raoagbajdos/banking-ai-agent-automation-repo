@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "dd642364-2cd1-4d32-90ca-a55c01be3cff",
+  "workflow_id": "031",
+  "mode": "deterministic",
+  "status": "draft",
+  "started_at": "2026-12-30T15:39:20.713040+00:00",
+  "duration_seconds": 0.06574302213266492,
+  "versions": {
+    "code": "0.1.0",
+    "workflow": "0.1.0",
+    "business_definition": "fictional-financial-statement-spreading-v1",
+    "python-docx": "1.2.0",
+    "pydantic": "2.14.4"
+  },
+  "input_sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+  "instruction_sha256": "06009e73cddb4c526069c0d4c64330f4cc1cdea0ed02a264e3c0a145498385dc",
+  "template_sha256": "d6336e1ebde13dee2b5ad13ab36f06026cfaa87876a505c14bf46d40f671aecc",
+  "source_sha256": {
+    "input.json": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156"
+  },
+  "events": [
+    {
+      "stage": "validate",
+      "status": "pass",
+      "detail": "Input schema and canonical instruction loaded"
+    },
+    {
+      "stage": "calculate",
+      "status": "pass",
+      "detail": "Source reconciliation and Decimal calculations complete"
+    },
+    {
+      "stage": "render",
+      "status": "pass",
+      "detail": "Editable artifact reopened and structured result validated; visual review separate"
+    },
+    {
+      "stage": "complete",
+      "status": "pass",
+      "detail": "Synthetic draft requires an accountable reviewer"
+    }
+  ],
+  "reviewer_decisions": [],
+  "provider": "none",
+  "model": "none",
+  "model_cost": null,
+  "error": null
+}

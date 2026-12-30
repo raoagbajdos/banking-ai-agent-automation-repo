@@ -1,0 +1,50 @@
+[
+  {
+    "source_id": "INPUT:/documents/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/documents/0",
+    "sha256": "c4749894c22ec5c307cfc853462839cefc5f8e4c23f8a07b2fc94dd9ced0e9a1",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/policy",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/policy",
+    "sha256": "c4749894c22ec5c307cfc853462839cefc5f8e4c23f8a07b2fc94dd9ced0e9a1",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/required_fields",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/required_fields",
+    "sha256": "c4749894c22ec5c307cfc853462839cefc5f8e4c23f8a07b2fc94dd9ced0e9a1",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/as_of",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/as_of",
+    "sha256": "c4749894c22ec5c307cfc853462839cefc5f8e4c23f8a07b2fc94dd9ced0e9a1",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/documents/1",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/documents/1",
+    "sha256": "c4749894c22ec5c307cfc853462839cefc5f8e4c23f8a07b2fc94dd9ced0e9a1",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/documents",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/documents",
+    "sha256": "c4749894c22ec5c307cfc853462839cefc5f8e4c23f8a07b2fc94dd9ced0e9a1",
+    "kind": "observed"
+  }
+]

@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "022",
+  "status": "draft",
+  "mode": "deterministic",
+  "synthetic": true,
+  "subject": "Northbridge Components Ltd (fictional)",
+  "metrics": [
+    {
+      "name": "revenue_change",
+      "value": "500000.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "current.revenue - prior.revenue",
+      "source_ids": [
+        "INPUT:/current",
+        "INPUT:/prior"
+      ],
+      "reason": null
+    },
+    {
+      "name": "revenue_growth_percent",
+      "value": "25.00",
+      "unit": "%",
+      "status": "computed",
+      "formula": "(current.revenue - prior.revenue) / prior.revenue * 100",
+      "source_ids": [
+        "INPUT:/current",
+        "INPUT:/prior"
+      ],
+      "reason": null
+    },
+    {
+      "name": "exposure_change",
+      "value": "4000000.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "current.approved_exposure - prior.approved_exposure",
+      "source_ids": [
+        "INPUT:/current",
+        "INPUT:/prior"
+      ],
+      "reason": null
+    },
+    {
+      "name": "incident_change",
+      "value": "-2.00",
+      "unit": "count",
+      "status": "computed",
+      "formula": "current.service_incidents - prior.service_incidents",
+      "source_ids": [
+        "INPUT:/current",
+        "INPUT:/prior"
+      ],
+      "reason": null
+    }
+  ],
+  "checks": [],
+  "evidence": [
+    {
+      "source_id": "INPUT:/current",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/current",
+      "sha256": "9750f58da835b6bf75cdcf2ae4ec512ddf2149c07ba6a8cb3042d4dca88dcb3c",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/prior",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/prior",
+      "sha256": "9750f58da835b6bf75cdcf2ae4ec512ddf2149c07ba6a8cb3042d4dca88dcb3c",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/objectives/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/objectives/0",
+      "sha256": "9750f58da835b6bf75cdcf2ae4ec512ddf2149c07ba6a8cb3042d4dca88dcb3c",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/objectives/1",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/objectives/1",
+      "sha256": "9750f58da835b6bf75cdcf2ae4ec512ddf2149c07ba6a8cb3042d4dca88dcb3c",
+      "kind": "observed"
+    }
+  ],
+  "limitations": [
+    "Original synthetic deterministic demonstration; no live model evaluation.",
+    "Draft for accountable human review; no external action or approval tools.",
+    "Domain review pending; no host integration has been exercised.",
+    "Commercial plan requires relationship-owner review; exposure change is not a credit decision. Revenue is bank relationship revenue, not borrower turnover."
+  ],
+  "entries": [
+    {
+      "category": "Relationship objectives",
+      "item": "Objective 1",
+      "detail": "Review service reliability against recorded incident history. — owner to review achievement; no outcome inferred.",
+      "source_ids": [
+        "INPUT:/objectives/0"
+      ]
+    },
+    {
+      "category": "Relationship objectives",
+      "item": "Objective 2",
+      "detail": "Confirm next-year commercial objectives with the relationship owner. — owner to review achievement; no outcome inferred.",
+      "source_ids": [
+        "INPUT:/objectives/1"
+      ]
+    }
+  ],
+  "review_required": true,
+  "artifacts": [
+    {
+      "name": "draft.pptx",
+      "format": "pptx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "sha256": "fdbea92edb671f6b01873b1709b411ec8cc1e5512768bf9ecae1a515ef4954eb"
+    },
+    {
+      "name": "draft.docx",
+      "format": "docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "eb6c4531d73194bffdbe76846a1ae899bc21511eaa442bf50267437f109aca8b"
+    }
+  ]
+}

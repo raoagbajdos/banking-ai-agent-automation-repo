@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "033",
+  "status": "draft",
+  "mode": "deterministic",
+  "synthetic": true,
+  "subject": "Northbridge Components Ltd (fictional)",
+  "metrics": [
+    {
+      "name": "permitted_cash",
+      "value": "5000000.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "min(unrestricted_cash, definition.cash_cap)",
+      "source_ids": [
+        "INPUT:/unrestricted_cash",
+        "INPUT:/definition"
+      ],
+      "reason": null
+    },
+    {
+      "name": "covenant_ebitda",
+      "value": "20000000.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "reported_ebitda + permitted adjustments",
+      "source_ids": [
+        "INPUT:/reported_ebitda",
+        "INPUT:/adjustments",
+        "INPUT:/definition"
+      ],
+      "reason": null
+    },
+    {
+      "name": "covenant_net_leverage",
+      "value": "2.45",
+      "unit": "x",
+      "status": "computed",
+      "formula": "(drawn_debt - permitted_cash) / covenant_ebitda",
+      "source_ids": [
+        "INPUT:/drawn_debt",
+        "INPUT:/unrestricted_cash",
+        "INPUT:/reported_ebitda",
+        "INPUT:/adjustments",
+        "INPUT:/definition"
+      ],
+      "reason": null
+    },
+    {
+      "name": "covenant_headroom",
+      "value": "0.55",
+      "unit": "x",
+      "status": "computed",
+      "formula": "definition.max_ratio - covenant_net_leverage",
+      "source_ids": [
+        "INPUT:/definition",
+        "INPUT:/drawn_debt",
+        "INPUT:/unrestricted_cash",
+        "INPUT:/reported_ebitda",
+        "INPUT:/adjustments"
+      ],
+      "reason": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "certificate_agreement",
+      "status": "pass",
+      "detail": "Compare unrounded computed ratio with supplied certificate and tolerance",
+      "source_ids": [
+        "INPUT:/certificate_ratio",
+        "INPUT:/certificate_tolerance",
+        "INPUT:/definition",
+        "INPUT:/drawn_debt",
+        "INPUT:/unrestricted_cash",
+        "INPUT:/reported_ebitda",
+        "INPUT:/adjustments"
+      ]
+    },
+    {
+      "name": "supplied_limit",
+      "status": "pass",
+      "detail": "Within supplied limit only",
+      "source_ids": [
+        "INPUT:/definition",
+        "INPUT:/drawn_debt",
+        "INPUT:/unrestricted_cash",
+        "INPUT:/reported_ebitda",
+        "INPUT:/adjustments"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "source_id": "INPUT:/unrestricted_cash",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/unrestricted_cash",
+      "sha256": "cf9dae3682e201bdf1037bc2d236c7986a262c53df1961320ff641e9c7557114",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/definition",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/definition",
+      "sha256": "cf9dae3682e201bdf1037bc2d236c7986a262c53df1961320ff641e9c7557114",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/reported_ebitda",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/reported_ebitda",
+      "sha256": "cf9dae3682e201bdf1037bc2d236c7986a262c53df1961320ff641e9c7557114",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/adjustments",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/adjustments",
+      "sha256": "cf9dae3682e201bdf1037bc2d236c7986a262c53df1961320ff641e9c7557114",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/drawn_debt",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/drawn_debt",
+      "sha256": "cf9dae3682e201bdf1037bc2d236c7986a262c53df1961320ff641e9c7557114",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/certificate_ratio",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/certificate_ratio",
+      "sha256": "cf9dae3682e201bdf1037bc2d236c7986a262c53df1961320ff641e9c7557114",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/certificate_tolerance",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/certificate_tolerance",
+      "sha256": "cf9dae3682e201bdf1037bc2d236c7986a262c53df1961320ff641e9c7557114",
+      "kind": "observed"
+    }
+  ],
+  "limitations": [
+    "Original synthetic deterministic demonstration; no live model evaluation.",
+    "Draft for accountable human review; no external action or approval tools.",
+    "Domain review pending; no host integration has been exercised.",
+    "Only the supplied structured fictional covenant is evaluated. No agreement extraction, waiver interpretation, borrower communication or overall compliance determination."
+  ],
+  "entries": [
+    {
+      "category": "Definition review",
+      "item": "COV-SYNTH-01",
+      "detail": "Test 2026-12-30; cash cap 5000000.00; maximum 3.00x; formula (drawn_debt - permitted_cash) / covenant_ebitda",
+      "source_ids": [
+        "INPUT:/definition"
+      ]
+    }
+  ],
+  "review_required": true,
+  "artifacts": [
+    {
+      "name": "draft.docx",
+      "format": "docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "b9137082202068ae3389e6dc24ace221ca9c1d4f3c8326b28f24028acb1501b8"
+    },
+    {
+      "name": "draft.xlsx",
+      "format": "xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sha256": "b57d4090f79bf231bf5a56667d135e48e284a1fb3ab2834cef358ae946943eb1"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "5a63fbbf-ccf8-48e5-ad36-312713587e00",
+  "workflow_id": "008",
+  "mode": "deterministic",
+  "status": "draft",
+  "started_at": "2026-12-30T15:39:19.532545+00:00",
+  "duration_seconds": 0.1063170419074595,
+  "versions": {
+    "code": "0.1.0",
+    "workflow": "0.1.0",
+    "business_definition": "fictional-operations-sop-assistant-v1",
+    "python-docx": "1.2.0",
+    "pydantic": "2.14.4"
+  },
+  "input_sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+  "instruction_sha256": "dedc093dc2d878fdf341141ebf28f06f7ccdba0a4294a5e7497f07651cdd4a08",
+  "template_sha256": "11d25c51291b30b0a731401d75ac5b1f8ea59850accdcae5e2833955c74cd01d",
+  "source_sha256": {
+    "input.json": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7"
+  },
+  "events": [
+    {
+      "stage": "validate",
+      "status": "pass",
+      "detail": "Input schema and canonical instruction loaded"
+    },
+    {
+      "stage": "calculate",
+      "status": "pass",
+      "detail": "Source reconciliation and Decimal calculations complete"
+    },
+    {
+      "stage": "render",
+      "status": "pass",
+      "detail": "Editable artifact reopened and structured result validated; visual review separate"
+    },
+    {
+      "stage": "complete",
+      "status": "pass",
+      "detail": "Synthetic draft requires an accountable reviewer"
+    }
+  ],
+  "reviewer_decisions": [],
+  "provider": "none",
+  "model": "none",
+  "model_cost": null,
+  "error": null
+}

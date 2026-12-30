@@ -1,164 +1,36 @@
 {
-  "$defs": {
-    "RunEvent": {
-      "additionalProperties": false,
-      "properties": {
-        "stage": {
-          "enum": [
-            "validate",
-            "calculate",
-            "render",
-            "complete",
-            "failed"
-          ],
-          "title": "Stage",
-          "type": "string"
-        },
-        "status": {
-          "enum": [
-            "pass",
-            "warning",
-            "failed"
-          ],
-          "title": "Status",
-          "type": "string"
-        },
-        "detail": {
-          "title": "Detail",
-          "type": "string"
-        }
-      },
-      "required": [
-        "stage",
-        "status",
-        "detail"
-      ],
-      "title": "RunEvent",
-      "type": "object"
-    }
-  },
   "additionalProperties": false,
   "properties": {
-    "schema_version": {
-      "const": "1.0",
-      "default": "1.0",
-      "title": "Schema Version",
-      "type": "string"
-    },
-    "run_id": {
-      "title": "Run Id",
-      "type": "string"
-    },
-    "workflow_id": {
-      "title": "Workflow Id",
-      "type": "string"
-    },
-    "mode": {
-      "const": "deterministic",
-      "default": "deterministic",
-      "title": "Mode",
+    "stage": {
+      "enum": [
+        "validate",
+        "calculate",
+        "render",
+        "complete",
+        "failed"
+      ],
+      "title": "Stage",
       "type": "string"
     },
     "status": {
       "enum": [
-        "draft",
-        "partial",
+        "pass",
+        "warning",
         "failed"
       ],
       "title": "Status",
       "type": "string"
     },
-    "started_at": {
-      "title": "Started At",
+    "detail": {
+      "title": "Detail",
       "type": "string"
-    },
-    "duration_seconds": {
-      "title": "Duration Seconds",
-      "type": "number"
-    },
-    "versions": {
-      "additionalProperties": {
-        "type": "string"
-      },
-      "title": "Versions",
-      "type": "object"
-    },
-    "input_sha256": {
-      "title": "Input Sha256",
-      "type": "string"
-    },
-    "instruction_sha256": {
-      "title": "Instruction Sha256",
-      "type": "string"
-    },
-    "template_sha256": {
-      "title": "Template Sha256",
-      "type": "string"
-    },
-    "source_sha256": {
-      "additionalProperties": {
-        "type": "string"
-      },
-      "title": "Source Sha256",
-      "type": "object"
-    },
-    "events": {
-      "items": {
-        "$ref": "#/$defs/RunEvent"
-      },
-      "title": "Events",
-      "type": "array"
-    },
-    "reviewer_decisions": {
-      "items": {
-        "type": "string"
-      },
-      "title": "Reviewer Decisions",
-      "type": "array"
-    },
-    "provider": {
-      "const": "none",
-      "default": "none",
-      "title": "Provider",
-      "type": "string"
-    },
-    "model": {
-      "const": "none",
-      "default": "none",
-      "title": "Model",
-      "type": "string"
-    },
-    "model_cost": {
-      "default": null,
-      "title": "Model Cost",
-      "type": "null"
-    },
-    "error": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null,
-      "title": "Error"
     }
   },
   "required": [
-    "run_id",
-    "workflow_id",
+    "stage",
     "status",
-    "started_at",
-    "duration_seconds",
-    "versions",
-    "input_sha256",
-    "instruction_sha256",
-    "template_sha256",
-    "source_sha256",
-    "events"
+    "detail"
   ],
-  "title": "RunRecord",
+  "title": "RunEvent",
   "type": "object"
 }

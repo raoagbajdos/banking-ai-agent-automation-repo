@@ -1,0 +1,74 @@
+[
+  {
+    "source_id": "INPUT:/lines/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/lines/0",
+    "sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/mapping",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/mapping",
+    "sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/period",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/period",
+    "sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/lines/1",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/lines/1",
+    "sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/lines/2",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/lines/2",
+    "sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/lines/3",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/lines/3",
+    "sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/lines/4",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/lines/4",
+    "sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/lines",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/lines",
+    "sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/balance_tolerance",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/balance_tolerance",
+    "sha256": "cba88ec5830fb712fb853513183c97243a4e4ca691860a8f7b2a1ee68f093156",
+    "kind": "observed"
+  }
+]

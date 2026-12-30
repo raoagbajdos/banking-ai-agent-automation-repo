@@ -1,0 +1,115 @@
+{
+  "$defs": {
+    "AnnualPeriod": {
+      "additionalProperties": false,
+      "properties": {
+        "entity": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Entity",
+          "type": "string"
+        },
+        "period": {
+          "pattern": "^FY[0-9]{4}$",
+          "title": "Period",
+          "type": "string"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "unit": {
+          "const": "ones",
+          "title": "Unit",
+          "type": "string"
+        },
+        "revenue": {
+          "pattern": "^-?[0-9]{1,13}(?:\\.[0-9]{1,2})?$",
+          "title": "Revenue",
+          "type": "string"
+        },
+        "approved_exposure": {
+          "pattern": "^-?[0-9]{1,13}(?:\\.[0-9]{1,2})?$",
+          "title": "Approved Exposure",
+          "type": "string"
+        },
+        "service_incidents": {
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Service Incidents",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "entity",
+        "period",
+        "currency",
+        "unit",
+        "revenue",
+        "approved_exposure",
+        "service_incidents"
+      ],
+      "title": "AnnualPeriod",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "synthetic": {
+      "const": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "entity": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Entity",
+      "type": "string"
+    },
+    "as_of": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "title": "As Of",
+      "type": "string"
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "type": "string"
+    },
+    "unit": {
+      "const": "ones",
+      "title": "Unit",
+      "type": "string"
+    },
+    "prior": {
+      "$ref": "#/$defs/AnnualPeriod"
+    },
+    "current": {
+      "$ref": "#/$defs/AnnualPeriod"
+    },
+    "objectives": {
+      "items": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Objectives",
+      "type": "array"
+    }
+  },
+  "required": [
+    "synthetic",
+    "entity",
+    "as_of",
+    "currency",
+    "unit",
+    "prior",
+    "current",
+    "objectives"
+  ],
+  "title": "AnnualReview",
+  "type": "object"
+}

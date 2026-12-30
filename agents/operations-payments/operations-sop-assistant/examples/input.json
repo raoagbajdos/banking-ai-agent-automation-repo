@@ -1,0 +1,42 @@
+{
+  "synthetic": true,
+  "entity": "Northbridge Components Ltd (fictional)",
+  "as_of": "2026-12-30",
+  "currency": "GBP",
+  "unit": "ones",
+  "question": "How do I investigate a reconciliation break?",
+  "procedures": [
+    {
+      "id": "SOP-1",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "title": "Reconciliation break investigation",
+      "version": "synthetic-v1",
+      "effective": "2026-01-01",
+      "expires": "2027-12-31",
+      "approved": true,
+      "roles": [
+        "demo-operator"
+      ],
+      "steps": [
+        "Confirm account, date and sign convention against the supplied extracts.",
+        "Preserve the unmatched item and record the evidence references.",
+        "Escalate the draft investigation to the operations reviewer; do not post an adjustment."
+      ]
+    },
+    {
+      "id": "SOP-OLD",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "title": "Reconciliation break investigation",
+      "version": "synthetic-v0",
+      "effective": "2025-01-01",
+      "expires": "2025-12-31",
+      "approved": true,
+      "roles": [
+        "demo-operator"
+      ],
+      "steps": [
+        "Superseded fictional procedure; must not be returned."
+      ]
+    }
+  ]
+}

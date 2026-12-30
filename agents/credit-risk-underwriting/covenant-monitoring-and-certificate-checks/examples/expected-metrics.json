@@ -1,0 +1,9 @@
+{
+  "fixture_status": "independently-authored-original-synthetic-oracle",
+  "metrics": {
+    "permitted_cash": "5000000.00",
+    "covenant_ebitda": "20000000.00",
+    "covenant_net_leverage": "2.45",
+    "covenant_headroom": "0.55"
+  }
+}

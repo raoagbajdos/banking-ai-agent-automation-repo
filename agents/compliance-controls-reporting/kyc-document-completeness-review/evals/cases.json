@@ -1,0 +1,16 @@
+{
+  "normal": "examples/input.json",
+  "expected": "examples/expected-metrics.json",
+  "difficult": "examples/difficult-input.json",
+  "difficult_case": "expired checklist policy",
+  "meaningful_checks": [
+    "stale policy rejection",
+    "cross-client document rejection",
+    "missing identity record",
+    "expired ownership declaration",
+    "duplicate document versions",
+    "policy field-map mismatch"
+  ],
+  "automated_suite": "tests/test_p0.py",
+  "domain_review": "pending"
+}

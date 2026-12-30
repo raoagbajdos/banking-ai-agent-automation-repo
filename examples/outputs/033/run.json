@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "77c5c4ff-03ed-42ae-98ae-e4ddd43ca453",
+  "workflow_id": "033",
+  "mode": "deterministic",
+  "status": "draft",
+  "started_at": "2026-12-30T15:39:20.951295+00:00",
+  "duration_seconds": 0.16394552122801542,
+  "versions": {
+    "code": "0.1.0",
+    "workflow": "0.1.0",
+    "business_definition": "fictional-covenant-monitoring-and-certificate-checks-v1",
+    "python-docx": "1.2.0",
+    "pydantic": "2.14.4"
+  },
+  "input_sha256": "cf9dae3682e201bdf1037bc2d236c7986a262c53df1961320ff641e9c7557114",
+  "instruction_sha256": "335fc71b11a2097d2bbb7081a2f5f68667fa946ce7a36cf3314b3df9e7fff6e0",
+  "template_sha256": "26bd6e6bc2a017c18ec2e37f46bd610c1ce497e9f884ac4634a4d1d6d344a844",
+  "source_sha256": {
+    "input.json": "cf9dae3682e201bdf1037bc2d236c7986a262c53df1961320ff641e9c7557114"
+  },
+  "events": [
+    {
+      "stage": "validate",
+      "status": "pass",
+      "detail": "Input schema and canonical instruction loaded"
+    },
+    {
+      "stage": "calculate",
+      "status": "pass",
+      "detail": "Source reconciliation and Decimal calculations complete"
+    },
+    {
+      "stage": "render",
+      "status": "pass",
+      "detail": "Editable artifact reopened and structured result validated; visual review separate"
+    },
+    {
+      "stage": "complete",
+      "status": "pass",
+      "detail": "Synthetic draft requires an accountable reviewer"
+    }
+  ],
+  "reviewer_decisions": [],
+  "provider": "none",
+  "model": "none",
+  "model_cost": null,
+  "error": null
+}

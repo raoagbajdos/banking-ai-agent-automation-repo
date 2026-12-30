@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "30ab87f6-35bf-4ae8-a86c-28f85bdae01c",
+  "workflow_id": "001",
+  "mode": "deterministic",
+  "status": "draft",
+  "started_at": "2026-12-30T15:39:19.344788+00:00",
+  "duration_seconds": 0.16406183084473014,
+  "versions": {
+    "code": "0.1.0",
+    "workflow": "0.1.0",
+    "business_definition": "fictional-reconciliation-break-triage-v1",
+    "python-docx": "1.2.0",
+    "pydantic": "2.14.4"
+  },
+  "input_sha256": "b0d3581db3304d4a1f02bff581e6fa73281a080fbfe591febf95f0db1ce551a7",
+  "instruction_sha256": "5e932f9883a93685679fdbb7e5a9730e0477f8df12b0a0fcb665b93ef8564996",
+  "template_sha256": "c6012c9e508d313039028ad59258094867447cea4744ae8e28a306c6c98849fd",
+  "source_sha256": {
+    "input.json": "b0d3581db3304d4a1f02bff581e6fa73281a080fbfe591febf95f0db1ce551a7"
+  },
+  "events": [
+    {
+      "stage": "validate",
+      "status": "pass",
+      "detail": "Input schema and canonical instruction loaded"
+    },
+    {
+      "stage": "calculate",
+      "status": "pass",
+      "detail": "Source reconciliation and Decimal calculations complete"
+    },
+    {
+      "stage": "render",
+      "status": "pass",
+      "detail": "Editable artifact reopened and structured result validated; visual review separate"
+    },
+    {
+      "stage": "complete",
+      "status": "pass",
+      "detail": "Synthetic draft requires an accountable reviewer"
+    }
+  ],
+  "reviewer_decisions": [],
+  "provider": "none",
+  "model": "none",
+  "model_cost": null,
+  "error": null
+}

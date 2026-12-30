@@ -1,0 +1,136 @@
+{
+  "$defs": {
+    "Transaction": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "reference": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Reference",
+          "type": "string"
+        },
+        "account": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Account",
+          "type": "string"
+        },
+        "amount": {
+          "pattern": "^-?[0-9]{1,13}(?:\\.[0-9]{1,2})?$",
+          "title": "Amount",
+          "type": "string"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "date": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "title": "Date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "reference",
+        "account",
+        "amount",
+        "currency",
+        "date"
+      ],
+      "title": "Transaction",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "synthetic": {
+      "const": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "entity": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Entity",
+      "type": "string"
+    },
+    "as_of": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "title": "As Of",
+      "type": "string"
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "type": "string"
+    },
+    "unit": {
+      "const": "ones",
+      "title": "Unit",
+      "type": "string"
+    },
+    "account": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Account",
+      "type": "string"
+    },
+    "sign_convention": {
+      "const": "credits-positive",
+      "title": "Sign Convention",
+      "type": "string"
+    },
+    "tolerance": {
+      "pattern": "^-?[0-9]{1,13}(?:\\.[0-9]{1,2})?$",
+      "title": "Tolerance",
+      "type": "string"
+    },
+    "max_days": {
+      "maximum": 5,
+      "minimum": 0,
+      "title": "Max Days",
+      "type": "integer"
+    },
+    "bank": {
+      "items": {
+        "$ref": "#/$defs/Transaction"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Bank",
+      "type": "array"
+    },
+    "ledger": {
+      "items": {
+        "$ref": "#/$defs/Transaction"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Ledger",
+      "type": "array"
+    }
+  },
+  "required": [
+    "synthetic",
+    "entity",
+    "as_of",
+    "currency",
+    "unit",
+    "account",
+    "sign_convention",
+    "tolerance",
+    "max_days",
+    "bank",
+    "ledger"
+  ],
+  "title": "Reconciliation",
+  "type": "object"
+}

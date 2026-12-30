@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "008",
+  "slug": "operations-sop-assistant",
+  "version": "0.1.0",
+  "business_definition_version": "fictional-operations-sop-assistant-v1",
+  "department": "Operations & payments",
+  "status": {
+    "implementation": "implemented",
+    "offline_validation": "automated-checks-passed",
+    "live_model_validation": "not-tested",
+    "domain_review": "pending",
+    "host_validation": {}
+  },
+  "contracts": {
+    "input": "input.schema.json",
+    "output": "output.schema.json"
+  },
+  "instructions": "instruction.md",
+  "skill": "SKILL.md",
+  "template": "assets/document-template.md",
+  "required_tools": [
+    "operations_sop_assistant"
+  ],
+  "outputs": [
+    "html",
+    "docx"
+  ],
+  "review": {
+    "required": true,
+    "owner": "The assistant cites instructions and flags gaps; an operator remains responsible for performing controlled steps.",
+    "external_action_tools_included": false
+  },
+  "supported_hosts": [],
+  "execution_mode": "read-only-and-draft"
+}

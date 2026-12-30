@@ -1,0 +1,37 @@
+{
+  "synthetic": true,
+  "entity": "Northbridge Components Ltd (fictional)",
+  "as_of": "2026-12-30",
+  "currency": "GBP",
+  "unit": "ones",
+  "horizon_days": 30,
+  "clients": [
+    {
+      "id": "C1",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "currency": "GBP",
+      "exposure": "54000000.00",
+      "renewal": "2027-01-15",
+      "incidents": 2,
+      "actions": [
+        {
+          "id": "A1",
+          "entity": "Northbridge Components Ltd (fictional)",
+          "task": "Obtain debt maturity profile",
+          "owner": "Fictional relationship manager",
+          "due": "2027-01-03",
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "entity": "Willow Fabrication Ltd (fictional)",
+      "currency": "USD",
+      "exposure": "6000000.00",
+      "renewal": "2027-03-30",
+      "incidents": 1,
+      "actions": []
+    }
+  ]
+}

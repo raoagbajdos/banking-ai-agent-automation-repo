@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "75045fd3-2edf-485b-9e60-09c8bfda9a47",
+  "workflow_id": "022",
+  "mode": "deterministic",
+  "status": "draft",
+  "started_at": "2026-12-30T15:39:20.151294+00:00",
+  "duration_seconds": 0.24723772215656936,
+  "versions": {
+    "code": "0.1.0",
+    "workflow": "0.1.0",
+    "business_definition": "fictional-annual-relationship-review-v1",
+    "python-docx": "1.2.0",
+    "pydantic": "2.14.4"
+  },
+  "input_sha256": "9750f58da835b6bf75cdcf2ae4ec512ddf2149c07ba6a8cb3042d4dca88dcb3c",
+  "instruction_sha256": "acffda10351a3aa926f8c5e67686a07f1036b7e8af4ce5c175568a5e02ab77d5",
+  "template_sha256": "936801da6f9b0dbe38b463cd67bf31572622db1b0eae61e111dd300f0f3589e5",
+  "source_sha256": {
+    "input.json": "9750f58da835b6bf75cdcf2ae4ec512ddf2149c07ba6a8cb3042d4dca88dcb3c"
+  },
+  "events": [
+    {
+      "stage": "validate",
+      "status": "pass",
+      "detail": "Input schema and canonical instruction loaded"
+    },
+    {
+      "stage": "calculate",
+      "status": "pass",
+      "detail": "Source reconciliation and Decimal calculations complete"
+    },
+    {
+      "stage": "render",
+      "status": "pass",
+      "detail": "Editable artifact reopened and structured result validated; visual review separate"
+    },
+    {
+      "stage": "complete",
+      "status": "pass",
+      "detail": "Synthetic draft requires an accountable reviewer"
+    }
+  ],
+  "reviewer_decisions": [],
+  "provider": "none",
+  "model": "none",
+  "model_cost": null,
+  "error": null
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "b50347f0-7274-4279-a65f-58548573a35c",
+  "workflow_id": "021",
+  "mode": "deterministic",
+  "status": "draft",
+  "started_at": "2026-12-30T15:39:19.875494+00:00",
+  "duration_seconds": 0.2565204920247197,
+  "versions": {
+    "code": "0.1.0",
+    "workflow": "0.1.0",
+    "business_definition": "fictional-client-meeting-preparation-v1",
+    "python-docx": "1.2.0",
+    "pydantic": "2.14.4"
+  },
+  "input_sha256": "4ede74ef97dabbd7223f1955973d167b76a9748b77c76f029b18c0f5d5f6ed00",
+  "instruction_sha256": "8b74fd0cc9f1fefdb51c13226e0cae33d8f15bf1249cc1071035ed66846d067c",
+  "template_sha256": "970efee212433fdc10998035c0702eec516c7c72f3b76053e7e05c92720abd75",
+  "source_sha256": {
+    "input.json": "4ede74ef97dabbd7223f1955973d167b76a9748b77c76f029b18c0f5d5f6ed00"
+  },
+  "events": [
+    {
+      "stage": "validate",
+      "status": "pass",
+      "detail": "Input schema and canonical instruction loaded"
+    },
+    {
+      "stage": "calculate",
+      "status": "pass",
+      "detail": "Source reconciliation and Decimal calculations complete"
+    },
+    {
+      "stage": "render",
+      "status": "pass",
+      "detail": "Editable artifact reopened and structured result validated; visual review separate"
+    },
+    {
+      "stage": "complete",
+      "status": "pass",
+      "detail": "Synthetic draft requires an accountable reviewer"
+    }
+  ],
+  "reviewer_decisions": [],
+  "provider": "none",
+  "model": "none",
+  "model_cost": null,
+  "error": null
+}

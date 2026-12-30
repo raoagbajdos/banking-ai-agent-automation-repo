@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "77a817fa-6143-4cff-bfca-05011340eeb4",
+  "workflow_id": "012",
+  "mode": "deterministic",
+  "status": "draft",
+  "started_at": "2026-12-30T15:39:19.666554+00:00",
+  "duration_seconds": 0.18321942701004446,
+  "versions": {
+    "code": "0.1.0",
+    "workflow": "0.1.0",
+    "business_definition": "fictional-letter-of-credit-discrepancy-review-v1",
+    "python-docx": "1.2.0",
+    "pydantic": "2.14.4"
+  },
+  "input_sha256": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910",
+  "instruction_sha256": "8c94583ab70af21e98cdc706bb2aeee5c51be4420894c48398bae803f1f478ef",
+  "template_sha256": "6e6296feabca1aa8b05ea051ad7ebf885eae7e52eb6ec088c198d5b714819594",
+  "source_sha256": {
+    "input.json": "f5c6b3f9aa17bdc86da504488d1424582b1a451d0d92a8933dcab89b0808f910"
+  },
+  "events": [
+    {
+      "stage": "validate",
+      "status": "pass",
+      "detail": "Input schema and canonical instruction loaded"
+    },
+    {
+      "stage": "calculate",
+      "status": "pass",
+      "detail": "Source reconciliation and Decimal calculations complete"
+    },
+    {
+      "stage": "render",
+      "status": "pass",
+      "detail": "Editable artifact reopened and structured result validated; visual review separate"
+    },
+    {
+      "stage": "complete",
+      "status": "pass",
+      "detail": "Synthetic draft requires an accountable reviewer"
+    }
+  ],
+  "reviewer_decisions": [],
+  "provider": "none",
+  "model": "none",
+  "model_cost": null,
+  "error": null
+}

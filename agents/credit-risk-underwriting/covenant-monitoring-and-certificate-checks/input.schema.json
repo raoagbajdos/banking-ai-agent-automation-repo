@@ -1,0 +1,170 @@
+{
+  "$defs": {
+    "Adjustment": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "amount": {
+          "pattern": "^-?[0-9]{1,13}(?:\\.[0-9]{1,2})?$",
+          "title": "Amount",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "amount"
+      ],
+      "title": "Adjustment",
+      "type": "object"
+    },
+    "CovenantDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "effective": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "title": "Effective",
+          "type": "string"
+        },
+        "test_date": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "title": "Test Date",
+          "type": "string"
+        },
+        "formula": {
+          "const": "(drawn_debt - permitted_cash) / covenant_ebitda",
+          "title": "Formula",
+          "type": "string"
+        },
+        "max_ratio": {
+          "pattern": "^-?[0-9]{1,13}(?:\\.[0-9]{1,2})?$",
+          "title": "Max Ratio",
+          "type": "string"
+        },
+        "cash_cap": {
+          "pattern": "^-?[0-9]{1,13}(?:\\.[0-9]{1,2})?$",
+          "title": "Cash Cap",
+          "type": "string"
+        },
+        "permitted_adjustments": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Permitted Adjustments",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "effective",
+        "test_date",
+        "formula",
+        "max_ratio",
+        "cash_cap",
+        "permitted_adjustments"
+      ],
+      "title": "CovenantDefinition",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "synthetic": {
+      "const": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "entity": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Entity",
+      "type": "string"
+    },
+    "as_of": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "title": "As Of",
+      "type": "string"
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "type": "string"
+    },
+    "unit": {
+      "const": "ones",
+      "title": "Unit",
+      "type": "string"
+    },
+    "definition": {
+      "$ref": "#/$defs/CovenantDefinition"
+    },
+    "financial_test_date": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "title": "Financial Test Date",
+      "type": "string"
+    },
+    "drawn_debt": {
+      "pattern": "^-?[0-9]{1,13}(?:\\.[0-9]{1,2})?$",
+      "title": "Drawn Debt",
+      "type": "string"
+    },
+    "unrestricted_cash": {
+      "pattern": "^-?[0-9]{1,13}(?:\\.[0-9]{1,2})?$",
+      "title": "Unrestricted Cash",
+      "type": "string"
+    },
+    "reported_ebitda": {
+      "pattern": "^-?[0-9]{1,13}(?:\\.[0-9]{1,2})?$",
+      "title": "Reported Ebitda",
+      "type": "string"
+    },
+    "adjustments": {
+      "items": {
+        "$ref": "#/$defs/Adjustment"
+      },
+      "maxItems": 10,
+      "title": "Adjustments",
+      "type": "array"
+    },
+    "certificate_ratio": {
+      "pattern": "^-?[0-9]{1,13}(?:\\.[0-9]{1,2})?$",
+      "title": "Certificate Ratio",
+      "type": "string"
+    },
+    "certificate_tolerance": {
+      "pattern": "^-?[0-9]{1,13}(?:\\.[0-9]{1,2})?$",
+      "title": "Certificate Tolerance",
+      "type": "string"
+    }
+  },
+  "required": [
+    "synthetic",
+    "entity",
+    "as_of",
+    "currency",
+    "unit",
+    "definition",
+    "financial_test_date",
+    "drawn_debt",
+    "unrestricted_cash",
+    "reported_ebitda",
+    "adjustments",
+    "certificate_ratio",
+    "certificate_tolerance"
+  ],
+  "title": "Covenant",
+  "type": "object"
+}

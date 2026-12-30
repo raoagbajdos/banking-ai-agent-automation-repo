@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "027",
+  "slug": "weekly-relationship-portfolio-summary",
+  "version": "0.1.0",
+  "business_definition_version": "fictional-weekly-relationship-portfolio-summary-v1",
+  "department": "Corporate banking & relationship management",
+  "status": {
+    "implementation": "implemented",
+    "offline_validation": "automated-checks-passed",
+    "live_model_validation": "not-tested",
+    "domain_review": "pending",
+    "host_validation": {}
+  },
+  "contracts": {
+    "input": "input.schema.json",
+    "output": "output.schema.json"
+  },
+  "instructions": "instruction.md",
+  "skill": "SKILL.md",
+  "template": "assets/document-template.md",
+  "required_tools": [
+    "weekly_relationship_portfolio_summary"
+  ],
+  "outputs": [
+    "pptx",
+    "xlsx"
+  ],
+  "review": {
+    "required": true,
+    "owner": "The portfolio lead reviews interpretations and authorises client actions or limit changes.",
+    "external_action_tools_included": false
+  },
+  "supported_hosts": [],
+  "execution_mode": "read-only-and-draft"
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "031",
+  "slug": "financial-statement-spreading",
+  "version": "0.1.0",
+  "business_definition_version": "fictional-financial-statement-spreading-v1",
+  "department": "Credit risk & underwriting",
+  "status": {
+    "implementation": "implemented",
+    "offline_validation": "automated-checks-passed",
+    "live_model_validation": "not-tested",
+    "domain_review": "pending",
+    "host_validation": {}
+  },
+  "contracts": {
+    "input": "input.schema.json",
+    "output": "output.schema.json"
+  },
+  "instructions": "instruction.md",
+  "skill": "SKILL.md",
+  "template": "assets/document-template.md",
+  "required_tools": [
+    "financial_statement_spreading"
+  ],
+  "outputs": [
+    "xlsx",
+    "json"
+  ],
+  "review": {
+    "required": true,
+    "owner": "An analyst verifies source mapping and adjustments before any credit decision or downstream model use.",
+    "external_action_tools_included": false
+  },
+  "supported_hosts": [],
+  "execution_mode": "read-only-and-draft"
+}

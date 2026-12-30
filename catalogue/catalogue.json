@@ -1,8 +1,8 @@
 {
   "title": "Banking Agent Kit: 100 Candidate Workflows",
-  "version": "0.1.0-design",
+  "version": "0.1.0",
   "created_date": "2026-12-30",
-  "description": "A curated design catalogue, not an empirical ranking or a collection of implemented agents. All workflows need implementation, evaluation and deployment-specific approval.",
+  "description": "100 specified banking workflows: ten original synthetic deterministic P0 demonstrations and 90 catalogue-only proposals. No live model, host or domain acceptance is implied.",
   "priority_definitions": {
     "P0": "Proposed initial reference workflow; exactly ten candidates. This does not mean implemented or production ready.",
     "P1": "Proposed expansion after reference workflows establish reusable components and measured usefulness.",
@@ -90,7 +90,7 @@
       ],
       "human_review_boundary": "An operations reviewer approves adjustments; no posting or movement of funds.",
       "priority": "P0",
-      "implementation_status": "catalogue-only",
+      "implementation_status": "deterministic-demo",
       "default_execution_mode": "read-only-and-draft",
       "demo_data_policy": "original-synthetic-only"
     },
@@ -328,7 +328,7 @@
       ],
       "human_review_boundary": "The assistant cites instructions and flags gaps; an operator remains responsible for performing controlled steps.",
       "priority": "P0",
-      "implementation_status": "catalogue-only",
+      "implementation_status": "deterministic-demo",
       "default_execution_mode": "read-only-and-draft",
       "demo_data_policy": "original-synthetic-only"
     },
@@ -466,7 +466,7 @@
       ],
       "human_review_boundary": "A qualified checker confirms discrepancies and any refusal, waiver or payment decision.",
       "priority": "P0",
-      "implementation_status": "catalogue-only",
+      "implementation_status": "deterministic-demo",
       "default_execution_mode": "read-only-and-draft",
       "demo_data_policy": "original-synthetic-only"
     },
@@ -777,7 +777,7 @@
       ],
       "human_review_boundary": "The relationship manager validates facts, proposed talking points and any client advice.",
       "priority": "P0",
-      "implementation_status": "catalogue-only",
+      "implementation_status": "deterministic-demo",
       "default_execution_mode": "read-only-and-draft",
       "demo_data_policy": "original-synthetic-only"
     },
@@ -812,7 +812,7 @@
       ],
       "human_review_boundary": "The relationship owner approves the commercial plan; credit decisions remain in the credit process.",
       "priority": "P0",
-      "implementation_status": "catalogue-only",
+      "implementation_status": "deterministic-demo",
       "default_execution_mode": "read-only-and-draft",
       "demo_data_policy": "original-synthetic-only"
     },
@@ -987,7 +987,7 @@
       ],
       "human_review_boundary": "The portfolio lead reviews interpretations and authorises client actions or limit changes.",
       "priority": "P0",
-      "implementation_status": "catalogue-only",
+      "implementation_status": "deterministic-demo",
       "default_execution_mode": "read-only-and-draft",
       "demo_data_policy": "original-synthetic-only"
     },
@@ -1127,7 +1127,7 @@
       ],
       "human_review_boundary": "An analyst verifies source mapping and adjustments before any credit decision or downstream model use.",
       "priority": "P0",
-      "implementation_status": "catalogue-only",
+      "implementation_status": "deterministic-demo",
       "default_execution_mode": "read-only-and-draft",
       "demo_data_policy": "original-synthetic-only"
     },
@@ -1163,7 +1163,7 @@
       ],
       "human_review_boundary": "An authorised credit officer owns the recommendation and approval; unsupported claims remain visibly unresolved.",
       "priority": "P0",
-      "implementation_status": "catalogue-only",
+      "implementation_status": "deterministic-demo",
       "default_execution_mode": "read-only-and-draft",
       "demo_data_policy": "original-synthetic-only"
     },
@@ -1198,7 +1198,7 @@
       ],
       "human_review_boundary": "A credit specialist confirms calculations, breach status, waivers and all borrower communications.",
       "priority": "P0",
-      "implementation_status": "catalogue-only",
+      "implementation_status": "deterministic-demo",
       "default_execution_mode": "read-only-and-draft",
       "demo_data_policy": "original-synthetic-only"
     },
@@ -3198,7 +3198,7 @@
       ],
       "human_review_boundary": "An authorised reviewer verifies authenticity and determines onboarding and risk classification; completeness is not clearance.",
       "priority": "P0",
-      "implementation_status": "catalogue-only",
+      "implementation_status": "deterministic-demo",
       "default_execution_mode": "read-only-and-draft",
       "demo_data_policy": "original-synthetic-only"
     },

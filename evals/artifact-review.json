@@ -1,0 +1,12 @@
+{
+  "checked_date": "2026-12-30",
+  "structural_validation": "Office files reopened; workbook caches checked; PPTX shape bounds checked",
+  "render_attempts": {
+    "docx": "Quick Look thumbnails produced for all eight DOCX examples; representative credit and LC first pages inspected",
+    "xlsx": "Quick Look thumbnails produced for all six workbooks; inspected financial spread preview is cropped and does not establish full readability",
+    "pptx": "Quick Look thumbnail generation timed out after 45 seconds; no visual acceptance claimed"
+  },
+  "visual_review": "partial; full pagination, workbook readability, slide overflow and font review pending",
+  "domain_review": "pending",
+  "external_workbook_recalculation": "unverified"
+}

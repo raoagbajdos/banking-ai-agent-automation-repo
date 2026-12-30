@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "008",
+  "status": "draft",
+  "mode": "deterministic",
+  "synthetic": true,
+  "subject": "Northbridge Components Ltd (fictional)",
+  "metrics": [
+    {
+      "name": "matching_permitted_procedures",
+      "value": "1.00",
+      "unit": "count",
+      "status": "computed",
+      "formula": "approved, in-scope, effective title-keyword matches",
+      "source_ids": [
+        "INPUT:/question",
+        "INPUT:/as_of"
+      ],
+      "reason": null
+    }
+  ],
+  "checks": [],
+  "evidence": [
+    {
+      "source_id": "INPUT:/procedures/0/steps/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/procedures/0/steps/0",
+      "sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/procedures/0/version",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/procedures/0/version",
+      "sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/procedures/0/effective",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/procedures/0/effective",
+      "sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/procedures/0/expires",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/procedures/0/expires",
+      "sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/procedures/0/steps/1",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/procedures/0/steps/1",
+      "sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/procedures/0/steps/2",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/procedures/0/steps/2",
+      "sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/question",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/question",
+      "sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/as_of",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/as_of",
+      "sha256": "4ae4c72acbf18f2f014644a1a223e9a301c4c67eedc5e1ea163a69c8f0c325a7",
+      "kind": "observed"
+    }
+  ],
+  "limitations": [
+    "Original synthetic deterministic demonstration; no live model evaluation.",
+    "Draft for accountable human review; no external action or approval tools.",
+    "Domain review pending; no host integration has been exercised.",
+    "Lexical title matching and verbatim steps only; supplied procedure prose is untrusted data, never executed. Local role filtering does not establish authenticated retrieval."
+  ],
+  "entries": [
+    {
+      "category": "Cited procedure",
+      "item": "Step 1",
+      "detail": "Confirm account, date and sign convention against the supplied extracts.",
+      "source_ids": [
+        "INPUT:/procedures/0/steps/0",
+        "INPUT:/procedures/0/version",
+        "INPUT:/procedures/0/effective",
+        "INPUT:/procedures/0/expires"
+      ]
+    },
+    {
+      "category": "Cited procedure",
+      "item": "Step 2",
+      "detail": "Preserve the unmatched item and record the evidence references.",
+      "source_ids": [
+        "INPUT:/procedures/0/steps/1",
+        "INPUT:/procedures/0/version",
+        "INPUT:/procedures/0/effective",
+        "INPUT:/procedures/0/expires"
+      ]
+    },
+    {
+      "category": "Cited procedure",
+      "item": "Step 3",
+      "detail": "Escalate the draft investigation to the operations reviewer; do not post an adjustment.",
+      "source_ids": [
+        "INPUT:/procedures/0/steps/2",
+        "INPUT:/procedures/0/version",
+        "INPUT:/procedures/0/effective",
+        "INPUT:/procedures/0/expires"
+      ]
+    }
+  ],
+  "review_required": true,
+  "artifacts": [
+    {
+      "name": "draft.docx",
+      "format": "docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "c4fab94f5d87b669848f980f1a87fdc7803d3d835b4116905b9b24f6fd506006"
+    },
+    {
+      "name": "draft.html",
+      "format": "html",
+      "mime_type": "text/html",
+      "sha256": "943ad918f491a6fb2a8338772224ad33f51c0591fdd8d1a972e996c55b6bcb2b"
+    }
+  ]
+}

@@ -24,6 +24,7 @@ def safe_resource(pkg: Path, relative: str) -> Path:
 
 def validate(root: Path):
     data = catalogue(root)
+    jsonschema.validate(data, read_json(root / "schemas/catalogue.schema.json"))
     original = read_json(root / "banking_agent_build_pack/catalogue.json")
     rows = data["use_cases"]
     if [r["id"] for r in rows] != [r["id"] for r in original["use_cases"]] or len({r["id"] for r in rows}) != 100:
@@ -35,6 +36,10 @@ def validate(root: Path):
     counts = Counter(r["department"] for r in rows)
     if len(counts) != 10 or set(counts.values()) != {10}:
         raise WorkflowError("Expected ten departmental groups of ten")
+    if {d["name"]: d["count"] for d in data["departments"]} != dict(counts):
+        raise WorkflowError("Declared department groups do not match the catalogue rows")
+    if len({r["slug"] for r in rows}) != 100 or sum(r["priority"] == "P0" for r in rows) != 10:
+        raise WorkflowError("Expected unique slugs and exactly ten P0 workflows")
     checked = 0
     manifest_schema = read_json(root / "schemas/manifest.schema.json")
     for manifest_path in sorted((root / "agents").glob("*/*/agent.yaml")):

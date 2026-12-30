@@ -1,0 +1,48 @@
+{
+  "synthetic": true,
+  "entity": "Northbridge Components Ltd (fictional)",
+  "as_of": "2026-12-30",
+  "currency": "GBP",
+  "unit": "ones",
+  "period": "FY2026",
+  "source_entity": "Northbridge Components Ltd (fictional)",
+  "source_currency": "GBP",
+  "source_unit": "ones",
+  "source_period": "FY2026",
+  "accounting_basis": "synthetic-reported-no-adjustments",
+  "mapping": {
+    "total assets": "assets",
+    "total liabilities": "liabilities",
+    "shareholders equity": "equity",
+    "sales": "revenue",
+    "operating costs": "expenses"
+  },
+  "lines": [
+    {
+      "id": "FS1",
+      "account": "unknown category",
+      "amount": "100000000.00"
+    },
+    {
+      "id": "FS2",
+      "account": "total liabilities",
+      "amount": "65000000.00"
+    },
+    {
+      "id": "FS3",
+      "account": "shareholders equity",
+      "amount": "35000000.00"
+    },
+    {
+      "id": "FS4",
+      "account": "sales",
+      "amount": "120000000.00"
+    },
+    {
+      "id": "FS5",
+      "account": "operating costs",
+      "amount": "105000000.00"
+    }
+  ],
+  "balance_tolerance": "0.01"
+}

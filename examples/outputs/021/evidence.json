@@ -1,0 +1,58 @@
+[
+  {
+    "source_id": "INPUT:/profile",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/profile",
+    "sha256": "4ede74ef97dabbd7223f1955973d167b76a9748b77c76f029b18c0f5d5f6ed00",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/objectives/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/objectives/0",
+    "sha256": "4ede74ef97dabbd7223f1955973d167b76a9748b77c76f029b18c0f5d5f6ed00",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/objectives/1",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/objectives/1",
+    "sha256": "4ede74ef97dabbd7223f1955973d167b76a9748b77c76f029b18c0f5d5f6ed00",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/actions/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/actions/0",
+    "sha256": "4ede74ef97dabbd7223f1955973d167b76a9748b77c76f029b18c0f5d5f6ed00",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/as_of",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/as_of",
+    "sha256": "4ede74ef97dabbd7223f1955973d167b76a9748b77c76f029b18c0f5d5f6ed00",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/actions/1",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/actions/1",
+    "sha256": "4ede74ef97dabbd7223f1955973d167b76a9748b77c76f029b18c0f5d5f6ed00",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/actions",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/actions",
+    "sha256": "4ede74ef97dabbd7223f1955973d167b76a9748b77c76f029b18c0f5d5f6ed00",
+    "kind": "observed"
+  }
+]

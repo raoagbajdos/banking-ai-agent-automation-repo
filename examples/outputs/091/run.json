@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "12a8b7a5-2b16-4c0b-9397-35df18615ca1",
+  "workflow_id": "091",
+  "mode": "deterministic",
+  "status": "draft",
+  "started_at": "2026-12-30T15:39:21.144998+00:00",
+  "duration_seconds": 0.13534095510840416,
+  "versions": {
+    "code": "0.1.0",
+    "workflow": "0.1.0",
+    "business_definition": "fictional-kyc-document-completeness-review-v1",
+    "python-docx": "1.2.0",
+    "pydantic": "2.14.4"
+  },
+  "input_sha256": "c4749894c22ec5c307cfc853462839cefc5f8e4c23f8a07b2fc94dd9ced0e9a1",
+  "instruction_sha256": "eea269f26481184b3dadb39ac4a8fa555de8de7e3b9fde39494f9a59a578e43e",
+  "template_sha256": "de98b467c93229280e0f604939a7e12fce082c59eb48e5dfe03ecfc20cdb0a60",
+  "source_sha256": {
+    "input.json": "c4749894c22ec5c307cfc853462839cefc5f8e4c23f8a07b2fc94dd9ced0e9a1"
+  },
+  "events": [
+    {
+      "stage": "validate",
+      "status": "pass",
+      "detail": "Input schema and canonical instruction loaded"
+    },
+    {
+      "stage": "calculate",
+      "status": "pass",
+      "detail": "Source reconciliation and Decimal calculations complete"
+    },
+    {
+      "stage": "render",
+      "status": "pass",
+      "detail": "Editable artifact reopened and structured result validated; visual review separate"
+    },
+    {
+      "stage": "complete",
+      "status": "pass",
+      "detail": "Synthetic draft requires an accountable reviewer"
+    }
+  ],
+  "reviewer_decisions": [],
+  "provider": "none",
+  "model": "none",
+  "model_cost": null,
+  "error": null
+}
