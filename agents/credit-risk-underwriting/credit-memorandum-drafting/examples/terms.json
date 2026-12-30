@@ -1,0 +1,13 @@
+{
+  "version": "synthetic-v1",
+  "borrower": "Northbridge Components Ltd (fictional)",
+  "period": "FY2026",
+  "definitions": {
+    "net_debt": "drawn debt principal excluding leases minus unrestricted cash",
+    "net_leverage": "net_debt / reported EBITDA",
+    "interest_coverage": "EBIT / interest_expense",
+    "max_net_leverage": "3.00",
+    "source_id": "T-001",
+    "source_text": "Original fictional example term only: net leverage must not exceed 3.00x at FY2026. No other covenant requirements are supplied."
+  }
+}

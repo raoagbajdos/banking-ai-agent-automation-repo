@@ -1,0 +1,43 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    },
+    "document": {
+      "title": "Document",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "locator": {
+      "title": "Locator",
+      "type": "string"
+    },
+    "sha256": {
+      "title": "Sha256",
+      "type": "string"
+    },
+    "kind": {
+      "default": "observed",
+      "enum": [
+        "observed",
+        "assumed"
+      ],
+      "title": "Kind",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_id",
+    "document",
+    "version",
+    "locator",
+    "sha256"
+  ],
+  "title": "Evidence",
+  "type": "object"
+}

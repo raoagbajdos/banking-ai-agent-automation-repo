@@ -1,0 +1,8 @@
+{
+  "normal": "examples/input.json",
+  "expected": "examples/expected-metrics.json",
+  "difficult": "examples/difficult-input.json",
+  "difficult_expected": "reject conflicting evidence for ebitda",
+  "automated_suite": "tests/test_credit.py",
+  "domain_review": "pending"
+}

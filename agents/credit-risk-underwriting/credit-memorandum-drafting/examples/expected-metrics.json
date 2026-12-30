@@ -1,0 +1,62 @@
+{
+  "fixture_status": "original-synthetic-expected-values",
+  "agent_executed": false,
+  "metrics": [
+    {
+      "name": "net_debt",
+      "value": "45000000.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "total_debt - unrestricted_cash",
+      "source_ids": [
+        "F-005",
+        "F-006",
+        "T-001"
+      ]
+    },
+    {
+      "name": "net_leverage",
+      "value": "2.50",
+      "unit": "x",
+      "status": "computed",
+      "formula": "(total_debt - unrestricted_cash) / ebitda",
+      "source_ids": [
+        "F-005",
+        "F-006",
+        "F-002",
+        "T-001"
+      ]
+    },
+    {
+      "name": "interest_coverage",
+      "value": "5.00",
+      "unit": "x",
+      "status": "computed",
+      "formula": "ebit / interest_expense",
+      "source_ids": [
+        "F-003",
+        "F-004",
+        "T-001"
+      ]
+    },
+    {
+      "name": "ratio_headroom",
+      "value": "0.50",
+      "unit": "x",
+      "status": "computed",
+      "formula": "max_net_leverage - net_leverage",
+      "source_ids": [
+        "T-001",
+        "F-005",
+        "F-006",
+        "F-002"
+      ]
+    }
+  ],
+  "required_observations": [
+    "The calculated ratio is within this fictional supplied limit.",
+    "This comparison does not establish overall compliance with a real covenant agreement.",
+    "No lending decision or internal rating has been made.",
+    "Missing information remains listed for review."
+  ]
+}

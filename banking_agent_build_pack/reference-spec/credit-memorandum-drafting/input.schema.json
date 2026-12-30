@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Credit memo reference input",
+  "description": "Design contract for a fictional industrial borrower; cross-field semantics require separate domain validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "synthetic",
+    "borrower",
+    "borrower_type",
+    "period",
+    "currency",
+    "unit",
+    "facts",
+    "definitions",
+    "requested_formats",
+    "known_missing_information"
+  ],
+  "properties": {
+    "synthetic": {
+      "const": true
+    },
+    "borrower": {
+      "type": "string",
+      "minLength": 1
+    },
+    "borrower_type": {
+      "const": "industrial-corporate"
+    },
+    "period": {
+      "type": "string",
+      "pattern": "^FY[0-9]{4}$"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "unit": {
+      "const": "ones"
+    },
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revenue",
+        "ebitda",
+        "ebit",
+        "interest_expense",
+        "total_debt",
+        "unrestricted_cash"
+      ],
+      "properties": {
+        "revenue": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "source_id"
+          ],
+          "properties": {
+            "amount": {
+              "type": "string",
+              "pattern": "^-?[0-9]+(?:\\.[0-9]{1,2})?$",
+              "description": "Money in the declared currency and unit, encoded as a decimal string."
+            },
+            "source_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "ebitda": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "source_id"
+          ],
+          "properties": {
+            "amount": {
+              "type": "string",
+              "pattern": "^-?[0-9]+(?:\\.[0-9]{1,2})?$",
+              "description": "Money in the declared currency and unit, encoded as a decimal string."
+            },
+            "source_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "ebit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "source_id"
+          ],
+          "properties": {
+            "amount": {
+              "type": "string",
+              "pattern": "^-?[0-9]+(?:\\.[0-9]{1,2})?$",
+              "description": "Money in the declared currency and unit, encoded as a decimal string."
+            },
+            "source_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "interest_expense": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "source_id"
+          ],
+          "properties": {
+            "amount": {
+              "type": "string",
+              "pattern": "^-?[0-9]+(?:\\.[0-9]{1,2})?$",
+              "description": "Money in the declared currency and unit, encoded as a decimal string."
+            },
+            "source_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "total_debt": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "source_id"
+          ],
+          "properties": {
+            "amount": {
+              "type": "string",
+              "pattern": "^-?[0-9]+(?:\\.[0-9]{1,2})?$",
+              "description": "Money in the declared currency and unit, encoded as a decimal string."
+            },
+            "source_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "unrestricted_cash": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "source_id"
+          ],
+          "properties": {
+            "amount": {
+              "type": "string",
+              "pattern": "^-?[0-9]+(?:\\.[0-9]{1,2})?$",
+              "description": "Money in the declared currency and unit, encoded as a decimal string."
+            },
+            "source_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "definitions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "net_debt",
+        "net_leverage",
+        "interest_coverage",
+        "max_net_leverage",
+        "source_id",
+        "source_text"
+      ],
+      "properties": {
+        "net_debt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "net_leverage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interest_coverage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max_net_leverage": {
+          "type": "string",
+          "pattern": "^[0-9]+(?:\\.[0-9]{1,2})?$"
+        }
+      }
+    },
+    "requested_formats": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "docx",
+          "pdf",
+          "json"
+        ]
+      }
+    },
+    "known_missing_information": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

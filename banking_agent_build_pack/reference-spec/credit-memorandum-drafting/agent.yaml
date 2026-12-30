@@ -1,0 +1,45 @@
+# This is the proposed project's own manifest format, not a Microsoft/AWS schema.
+schema_version: "0.1-design"
+id: "032"
+slug: credit-memorandum-drafting
+version: "0.1.0-design"
+department: Credit risk & underwriting
+
+# Keep implementation, model quality, domain review and host evidence independent.
+status:
+  implementation: specification-only
+  offline_validation: fixture-arithmetic-checked
+  live_model_validation: not-tested
+  domain_review: pending
+  host_validation: {}
+
+# These files are actual local reference specifications bundled in this directory.
+contracts:
+  input: input.schema.json
+  output: output.schema.json
+instructions: instruction.md
+skill: SKILL.md
+template_specification: assets/credit-memo-template.md
+examples:
+  input: examples/input.json
+  source: examples/borrower-facts.csv
+  expected_metrics: examples/expected-metrics.json
+
+# Named future tools are dependencies, not claims that these tools exist today.
+required_tool_capabilities:
+  - validate_financial_facts
+  - calculate_credit_metrics
+  - render_credit_memo_docx
+optional_tool_capabilities:
+  - convert_docx_to_pdf
+execution_mode: read-only-and-draft
+proposed_output_formats:
+  - docx
+  - pdf
+  - json
+review:
+  required_for: any lending decision or external action
+  external_action_tools_included: false
+data_policy: original-synthetic-only
+supported_hosts: []
+compatibility_note: No target-host installation or execution has been verified.

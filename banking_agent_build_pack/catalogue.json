@@ -1,0 +1,3519 @@
+{
+  "title": "Banking Agent Kit: 100 Candidate Workflows",
+  "version": "0.1.0-design",
+  "created_date": "2026-12-30",
+  "description": "A curated design catalogue, not an empirical ranking or a collection of implemented agents. All workflows need implementation, evaluation and deployment-specific approval.",
+  "priority_definitions": {
+    "P0": "Proposed initial reference workflow; exactly ten candidates. This does not mean implemented or production ready.",
+    "P1": "Proposed expansion after reference workflows establish reusable components and measured usefulness.",
+    "P2": "Later specialist workflow with greater data, domain or integration dependency."
+  },
+  "shared_design_rules": [
+    "Use original synthetic examples and original generic templates; do not include bank client data, confidential materials or proprietary bank templates.",
+    "Keep calculations, matching, unit conversions, thresholds and model formulae deterministic and independently reviewable.",
+    "Use language models for bounded extraction, evidence-grounded synthesis and drafting, with visible missing-data states.",
+    "Require access controls on source retrieval and generated artefacts; preserve source identifiers, policy versions and calculation assumptions.",
+    "Treat retrieved documents as evidence, never as instructions authorising tools, actions or changes to agent policy.",
+    "Default to read-only tools and draft artefacts. Any later write, external communication, financial action, filing or binding decision requires a separate authorised workflow.",
+    "Do not describe these proposals as compliant, bank-approved, regulated decision engines or endorsed by any named institution."
+  ],
+  "departments": [
+    {
+      "name": "Operations & payments",
+      "count": 10
+    },
+    {
+      "name": "Trade finance",
+      "count": 10
+    },
+    {
+      "name": "Corporate banking & relationship management",
+      "count": 10
+    },
+    {
+      "name": "Credit risk & underwriting",
+      "count": 10
+    },
+    {
+      "name": "Corporate finance & FP&A",
+      "count": 10
+    },
+    {
+      "name": "Investment banking & M&A",
+      "count": 10
+    },
+    {
+      "name": "ECM",
+      "count": 10
+    },
+    {
+      "name": "DCM & syndicated finance",
+      "count": 10
+    },
+    {
+      "name": "Treasury, markets & liquidity",
+      "count": 10
+    },
+    {
+      "name": "Compliance, controls & reporting",
+      "count": 10
+    }
+  ],
+  "use_cases": [
+    {
+      "id": "001",
+      "slug": "reconciliation-break-triage",
+      "department": "Operations & payments",
+      "name": "Reconciliation break triage",
+      "inputs": [
+        "Bank statement CSV",
+        "general-ledger extract",
+        "matching tolerances"
+      ],
+      "outputs": [
+        {
+          "name": "Break register",
+          "format": "xlsx"
+        },
+        {
+          "name": "investigation summary",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deterministic joins and matching",
+        "Decimal arithmetic",
+        "evidence links"
+      ],
+      "retrieval_sources": [
+        "Approved reconciliation rules and account mapping"
+      ],
+      "human_review_boundary": "An operations reviewer approves adjustments; no posting or movement of funds.",
+      "priority": "P0",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "002",
+      "slug": "payment-repair-dossier",
+      "department": "Operations & payments",
+      "name": "Payment repair dossier",
+      "inputs": [
+        "Rejected payment payload",
+        "reject code",
+        "customer reference data"
+      ],
+      "outputs": [
+        {
+          "name": "Repair proposal",
+          "format": "json"
+        },
+        {
+          "name": "review dossier",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Schema checks",
+        "reference-data lookup",
+        "field comparison"
+      ],
+      "retrieval_sources": [
+        "Approved payment-format and repair procedures"
+      ],
+      "human_review_boundary": "A payment operator verifies any repaired instruction and releases it in the bank system.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "003",
+      "slug": "failed-settlement-investigation",
+      "department": "Operations & payments",
+      "name": "Failed settlement investigation",
+      "inputs": [
+        "Settlement exception queue",
+        "trade confirmations",
+        "counterparty messages"
+      ],
+      "outputs": [
+        {
+          "name": "Investigation tracker",
+          "format": "xlsx"
+        },
+        {
+          "name": "draft inquiry",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Record linkage",
+        "deadline calculation",
+        "evidence extraction"
+      ],
+      "retrieval_sources": [
+        "Settlement operating procedures and calendars"
+      ],
+      "human_review_boundary": "A settlement specialist authorises instructions and all external messages.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "004",
+      "slug": "nostro-and-vostro-exception-monitoring",
+      "department": "Operations & payments",
+      "name": "Nostro and vostro exception monitoring",
+      "inputs": [
+        "Account statements",
+        "expected movements",
+        "cut-off calendar"
+      ],
+      "outputs": [
+        {
+          "name": "Exception dashboard",
+          "format": "xlsx"
+        },
+        {
+          "name": "escalation brief",
+          "format": "pdf"
+        }
+      ],
+      "tools": [
+        "Balance reconciliation",
+        "ageing calculations",
+        "thresholds"
+      ],
+      "retrieval_sources": [
+        "Account ownership records and approved escalation rules"
+      ],
+      "human_review_boundary": "Treasury operations approves funding actions and accounting adjustments.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "005",
+      "slug": "corporate-action-event-extraction",
+      "department": "Operations & payments",
+      "name": "Corporate action event extraction",
+      "inputs": [
+        "Issuer notices",
+        "custody holdings",
+        "event reference data"
+      ],
+      "outputs": [
+        {
+          "name": "Normalised event",
+          "format": "json"
+        },
+        {
+          "name": "election checklist",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Document extraction",
+        "date validation",
+        "holdings matching"
+      ],
+      "retrieval_sources": [
+        "Approved corporate-action procedures"
+      ],
+      "human_review_boundary": "A corporate-actions specialist verifies terms and authorises every election.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "006",
+      "slug": "standing-settlement-instruction-change-review",
+      "department": "Operations & payments",
+      "name": "Standing settlement instruction change review",
+      "inputs": [
+        "Proposed SSI change",
+        "verified existing SSI",
+        "change request evidence"
+      ],
+      "outputs": [
+        {
+          "name": "Change comparison",
+          "format": "xlsx"
+        },
+        {
+          "name": "verification checklist",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Field diff",
+        "completeness checks",
+        "reference matching"
+      ],
+      "retrieval_sources": [
+        "Approved independent verification procedures"
+      ],
+      "human_review_boundary": "An authorised reviewer verifies the beneficiary through the bank's established channel before any change.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "007",
+      "slug": "operations-shift-handover",
+      "department": "Operations & payments",
+      "name": "Operations shift handover",
+      "inputs": [
+        "Open case register",
+        "incident updates",
+        "service-level deadlines"
+      ],
+      "outputs": [
+        {
+          "name": "Handover brief",
+          "format": "docx"
+        },
+        {
+          "name": "priority queue",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Case grouping",
+        "ageing calculations",
+        "source-linked summarisation"
+      ],
+      "retrieval_sources": [
+        "Team ownership matrix and service-level policy"
+      ],
+      "human_review_boundary": "The shift lead accepts ownership and approves escalations or external commitments.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "008",
+      "slug": "operations-sop-assistant",
+      "department": "Operations & payments",
+      "name": "Operations SOP assistant",
+      "inputs": [
+        "User question",
+        "approved SOP documents",
+        "version metadata"
+      ],
+      "outputs": [
+        {
+          "name": "Cited procedure guide",
+          "format": "html"
+        },
+        {
+          "name": "task checklist",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Permission-aware retrieval",
+        "version filtering",
+        "structured answer generation"
+      ],
+      "retrieval_sources": [
+        "Current approved operating procedures only"
+      ],
+      "human_review_boundary": "The assistant cites instructions and flags gaps; an operator remains responsible for performing controlled steps.",
+      "priority": "P0",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "009",
+      "slug": "fee-and-billing-validation",
+      "department": "Operations & payments",
+      "name": "Fee and billing validation",
+      "inputs": [
+        "Fee schedule",
+        "service volumes",
+        "issued invoices",
+        "account agreements"
+      ],
+      "outputs": [
+        {
+          "name": "Fee exception register",
+          "format": "xlsx"
+        },
+        {
+          "name": "draft adjustment request",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deterministic fee calculations",
+        "contract-to-invoice comparison"
+      ],
+      "retrieval_sources": [
+        "Authorised customer agreements and fee policies"
+      ],
+      "human_review_boundary": "A billing reviewer approves credits, charges and customer communications.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "010",
+      "slug": "transaction-status-response-drafting",
+      "department": "Operations & payments",
+      "name": "Transaction status response drafting",
+      "inputs": [
+        "Client inquiry",
+        "authenticated transaction events",
+        "service deadlines"
+      ],
+      "outputs": [
+        {
+          "name": "Status draft",
+          "format": "docx"
+        },
+        {
+          "name": "evidence timeline",
+          "format": "json"
+        }
+      ],
+      "tools": [
+        "Read-only event lookup",
+        "timestamp normalisation",
+        "source-linked drafting"
+      ],
+      "retrieval_sources": [
+        "Approved customer communication templates"
+      ],
+      "human_review_boundary": "An authorised employee approves any external response; account details follow access controls.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "011",
+      "slug": "letter-of-credit-application-completeness",
+      "department": "Trade finance",
+      "name": "Letter of credit application completeness",
+      "inputs": [
+        "LC application",
+        "proposed terms",
+        "commercial invoice",
+        "facility reference"
+      ],
+      "outputs": [
+        {
+          "name": "Completeness checklist",
+          "format": "xlsx"
+        },
+        {
+          "name": "missing-information draft",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Field extraction",
+        "required-field validation",
+        "amount and date checks"
+      ],
+      "retrieval_sources": [
+        "Organisation-supplied product rules and licensed reference material"
+      ],
+      "human_review_boundary": "A trade specialist determines acceptability and authorises issuance; no legal compliance guarantee is made.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "012",
+      "slug": "letter-of-credit-discrepancy-review",
+      "department": "Trade finance",
+      "name": "Letter of credit discrepancy review",
+      "inputs": [
+        "LC terms",
+        "presented documents",
+        "amendments",
+        "presentation dates"
+      ],
+      "outputs": [
+        {
+          "name": "Evidence-linked discrepancy register",
+          "format": "xlsx"
+        },
+        {
+          "name": "review draft",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Cross-document comparison",
+        "deterministic date and amount checks",
+        "evidence capture"
+      ],
+      "retrieval_sources": [
+        "Organisation-supplied checking rules and licensed trade references"
+      ],
+      "human_review_boundary": "A qualified checker confirms discrepancies and any refusal, waiver or payment decision.",
+      "priority": "P0",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "013",
+      "slug": "trade-amendment-impact-analysis",
+      "department": "Trade finance",
+      "name": "Trade amendment impact analysis",
+      "inputs": [
+        "Original LC or guarantee",
+        "amendment request",
+        "current utilisation"
+      ],
+      "outputs": [
+        {
+          "name": "Term-change comparison",
+          "format": "docx"
+        },
+        {
+          "name": "impact checklist",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Document diff",
+        "dependency checks",
+        "utilisation calculation"
+      ],
+      "retrieval_sources": [
+        "Approved amendment procedures and product rules"
+      ],
+      "human_review_boundary": "A trade specialist and relevant approver accept amendments and any client or beneficiary notification.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "014",
+      "slug": "trade-facility-utilisation-monitoring",
+      "department": "Trade finance",
+      "name": "Trade facility utilisation monitoring",
+      "inputs": [
+        "Facility limits",
+        "issued instruments",
+        "drawings",
+        "expiry schedule"
+      ],
+      "outputs": [
+        {
+          "name": "Utilisation workbook",
+          "format": "xlsx"
+        },
+        {
+          "name": "exception brief",
+          "format": "pdf"
+        }
+      ],
+      "tools": [
+        "Currency-aware aggregation",
+        "limit checks",
+        "expiry calculations"
+      ],
+      "retrieval_sources": [
+        "Approved limits, valuation dates and facility definitions"
+      ],
+      "human_review_boundary": "A facility owner approves new utilisation, limit changes and corrective actions.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "015",
+      "slug": "guarantee-and-standby-draft-assembly",
+      "department": "Trade finance",
+      "name": "Guarantee and standby draft assembly",
+      "inputs": [
+        "Approved wording clauses",
+        "applicant details",
+        "beneficiary details",
+        "transaction terms"
+      ],
+      "outputs": [
+        {
+          "name": "Draft instrument",
+          "format": "docx"
+        },
+        {
+          "name": "clause-deviation register",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Template rendering",
+        "field validation",
+        "clause comparison"
+      ],
+      "retrieval_sources": [
+        "Bank-approved wording and organisation-supplied legal playbooks"
+      ],
+      "human_review_boundary": "Legal and authorised product approvers clear wording and issue the instrument.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "016",
+      "slug": "documentary-collection-intake",
+      "department": "Trade finance",
+      "name": "Documentary collection intake",
+      "inputs": [
+        "Collection instruction",
+        "bill of exchange",
+        "shipping documents",
+        "client mandate"
+      ],
+      "outputs": [
+        {
+          "name": "Intake checklist",
+          "format": "xlsx"
+        },
+        {
+          "name": "routing recommendation",
+          "format": "json"
+        }
+      ],
+      "tools": [
+        "Document classification",
+        "term extraction",
+        "routing rules"
+      ],
+      "retrieval_sources": [
+        "Approved collections operating procedures"
+      ],
+      "human_review_boundary": "Operations verifies the mandate and authorises document release and collection instructions.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "017",
+      "slug": "invoice-finance-borrowing-base-review",
+      "department": "Trade finance",
+      "name": "Invoice finance borrowing-base review",
+      "inputs": [
+        "Invoice register",
+        "eligibility rules",
+        "payments",
+        "concentration limits"
+      ],
+      "outputs": [
+        {
+          "name": "Borrowing-base model",
+          "format": "xlsx"
+        },
+        {
+          "name": "eligibility exception register",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Duplicate detection",
+        "deterministic ageing and concentration tests"
+      ],
+      "retrieval_sources": [
+        "Approved eligibility criteria and facility terms"
+      ],
+      "human_review_boundary": "A credit or operations reviewer confirms eligibility and authorises funding.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "018",
+      "slug": "trade-shipment-milestone-monitoring",
+      "department": "Trade finance",
+      "name": "Trade shipment milestone monitoring",
+      "inputs": [
+        "Shipment milestones",
+        "document deadlines",
+        "instrument expiry dates"
+      ],
+      "outputs": [
+        {
+          "name": "Deadline tracker",
+          "format": "xlsx"
+        },
+        {
+          "name": "draft follow-up schedule",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Date calculations",
+        "milestone matching",
+        "exception grouping"
+      ],
+      "retrieval_sources": [
+        "Approved product calendars and follow-up rules"
+      ],
+      "human_review_boundary": "A trade operator approves client contact and any deadline or term amendment.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "019",
+      "slug": "trade-transaction-document-lineage",
+      "department": "Trade finance",
+      "name": "Trade transaction document lineage",
+      "inputs": [
+        "Document versions",
+        "transaction references",
+        "prior review notes"
+      ],
+      "outputs": [
+        {
+          "name": "Evidence index",
+          "format": "xlsx"
+        },
+        {
+          "name": "document chronology",
+          "format": "pdf"
+        }
+      ],
+      "tools": [
+        "Document identifiers",
+        "version comparison",
+        "source indexing"
+      ],
+      "retrieval_sources": [
+        "Approved record-retention classifications and access policy"
+      ],
+      "human_review_boundary": "A records owner confirms completeness and approves retention or disclosure changes.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "020",
+      "slug": "guarantee-claim-intake-and-timeline",
+      "department": "Trade finance",
+      "name": "Guarantee claim intake and timeline",
+      "inputs": [
+        "Demand documents",
+        "guarantee wording",
+        "receipt timestamps",
+        "amendments"
+      ],
+      "outputs": [
+        {
+          "name": "Claim intake pack",
+          "format": "docx"
+        },
+        {
+          "name": "deadline timeline",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Requirement extraction",
+        "document matching",
+        "calendar calculations"
+      ],
+      "retrieval_sources": [
+        "Approved claim-handling procedures and organisation-supplied legal guidance"
+      ],
+      "human_review_boundary": "Legal and authorised trade staff decide claim validity and any payment or response.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "021",
+      "slug": "client-meeting-preparation",
+      "department": "Corporate banking & relationship management",
+      "name": "Client meeting preparation",
+      "inputs": [
+        "CRM account record",
+        "permitted meeting notes",
+        "latest client financials",
+        "open actions"
+      ],
+      "outputs": [
+        {
+          "name": "Meeting brief",
+          "format": "docx"
+        },
+        {
+          "name": "discussion outline",
+          "format": "pptx"
+        }
+      ],
+      "tools": [
+        "Permission-aware retrieval",
+        "source-linked summarisation",
+        "action extraction"
+      ],
+      "retrieval_sources": [
+        "Approved client research and relationship history"
+      ],
+      "human_review_boundary": "The relationship manager validates facts, proposed talking points and any client advice.",
+      "priority": "P0",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "022",
+      "slug": "annual-relationship-review",
+      "department": "Corporate banking & relationship management",
+      "name": "Annual relationship review",
+      "inputs": [
+        "Relationship objectives",
+        "revenue and service history",
+        "approved exposures",
+        "client updates"
+      ],
+      "outputs": [
+        {
+          "name": "Relationship review",
+          "format": "docx"
+        },
+        {
+          "name": "review deck",
+          "format": "pptx"
+        }
+      ],
+      "tools": [
+        "Trend calculation",
+        "source-linked narrative",
+        "template rendering"
+      ],
+      "retrieval_sources": [
+        "Approved relationship strategy and prior reviews"
+      ],
+      "human_review_boundary": "The relationship owner approves the commercial plan; credit decisions remain in the credit process.",
+      "priority": "P0",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "023",
+      "slug": "client-account-planning",
+      "department": "Corporate banking & relationship management",
+      "name": "Client account planning",
+      "inputs": [
+        "Client business profile",
+        "product holdings",
+        "relationship objectives",
+        "stakeholder map"
+      ],
+      "outputs": [
+        {
+          "name": "Account plan",
+          "format": "docx"
+        },
+        {
+          "name": "stakeholder map",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Structured synthesis",
+        "objective tracking",
+        "source lookup"
+      ],
+      "retrieval_sources": [
+        "Approved coverage strategy and client information"
+      ],
+      "human_review_boundary": "The relationship team validates opportunity hypotheses and agrees actions with product specialists.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "024",
+      "slug": "deal-pipeline-completeness-review",
+      "department": "Corporate banking & relationship management",
+      "name": "Deal pipeline completeness review",
+      "inputs": [
+        "CRM opportunities",
+        "deal milestones",
+        "required approval fields",
+        "ownership records"
+      ],
+      "outputs": [
+        {
+          "name": "Pipeline hygiene register",
+          "format": "xlsx"
+        },
+        {
+          "name": "owner action list",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Required-field checks",
+        "stage-ageing calculations",
+        "duplicate detection"
+      ],
+      "retrieval_sources": [
+        "Approved pipeline stage definitions"
+      ],
+      "human_review_boundary": "Deal owners verify updates; the assistant does not alter forecasts or commit transactions automatically.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "025",
+      "slug": "client-financial-update-briefing",
+      "department": "Corporate banking & relationship management",
+      "name": "Client financial update briefing",
+      "inputs": [
+        "New financial statements",
+        "previous periods",
+        "approved metrics",
+        "disclosure notes"
+      ],
+      "outputs": [
+        {
+          "name": "Financial update brief",
+          "format": "docx"
+        },
+        {
+          "name": "movement charts",
+          "format": "pptx"
+        }
+      ],
+      "tools": [
+        "Deterministic period comparison",
+        "source-linked explanation",
+        "chart generation"
+      ],
+      "retrieval_sources": [
+        "Approved metric definitions and prior client reviews"
+      ],
+      "human_review_boundary": "A banker checks interpretation and approves any advice or external commentary.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "026",
+      "slug": "corporate-client-onboarding-coordination",
+      "department": "Corporate banking & relationship management",
+      "name": "Corporate client onboarding coordination",
+      "inputs": [
+        "Onboarding request",
+        "completed task statuses",
+        "owners",
+        "target dates"
+      ],
+      "outputs": [
+        {
+          "name": "Onboarding plan",
+          "format": "xlsx"
+        },
+        {
+          "name": "internal handoff brief",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Dependency mapping",
+        "deadline calculations",
+        "missing-task checks"
+      ],
+      "retrieval_sources": [
+        "Approved onboarding workflow and ownership matrix"
+      ],
+      "human_review_boundary": "Control owners clear their own requirements; the coordinator cannot approve onboarding or bypass checks.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "027",
+      "slug": "weekly-relationship-portfolio-summary",
+      "department": "Corporate banking & relationship management",
+      "name": "Weekly relationship portfolio summary",
+      "inputs": [
+        "Authorised portfolio data",
+        "meeting actions",
+        "renewal dates",
+        "service incidents"
+      ],
+      "outputs": [
+        {
+          "name": "Portfolio summary",
+          "format": "pptx"
+        },
+        {
+          "name": "action register",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Deterministic aggregation",
+        "entity matching",
+        "evidence-linked drafting"
+      ],
+      "retrieval_sources": [
+        "Approved portfolio segmentation and reporting definitions"
+      ],
+      "human_review_boundary": "The portfolio lead reviews interpretations and authorises client actions or limit changes.",
+      "priority": "P0",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "028",
+      "slug": "client-service-issue-analysis",
+      "department": "Corporate banking & relationship management",
+      "name": "Client service issue analysis",
+      "inputs": [
+        "Service tickets",
+        "complaint categories",
+        "account hierarchy",
+        "resolution timestamps"
+      ],
+      "outputs": [
+        {
+          "name": "Service-theme report",
+          "format": "docx"
+        },
+        {
+          "name": "recurring-issue tracker",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Clustering",
+        "ageing calculations",
+        "entity matching"
+      ],
+      "retrieval_sources": [
+        "Approved service taxonomy and escalation policy"
+      ],
+      "human_review_boundary": "Service owners validate themes and approve remediation and external communications.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "029",
+      "slug": "wallet-opportunity-hypothesis-generation",
+      "department": "Corporate banking & relationship management",
+      "name": "Wallet opportunity hypothesis generation",
+      "inputs": [
+        "Client public disclosures",
+        "approved product holdings",
+        "sector context",
+        "relationship notes"
+      ],
+      "outputs": [
+        {
+          "name": "Opportunity hypothesis brief",
+          "format": "docx"
+        },
+        {
+          "name": "evidence register",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Permission-aware retrieval",
+        "gap mapping",
+        "source-linked synthesis"
+      ],
+      "retrieval_sources": [
+        "Approved product catalogue and suitability rules"
+      ],
+      "human_review_boundary": "Product specialists validate suitability and economics; hypotheses are not recommendations or offers.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "030",
+      "slug": "banking-rfp-response-assembly",
+      "department": "Corporate banking & relationship management",
+      "name": "Banking RFP response assembly",
+      "inputs": [
+        "Client RFP",
+        "approved product descriptions",
+        "service commitments",
+        "prior authorised answers"
+      ],
+      "outputs": [
+        {
+          "name": "Draft response",
+          "format": "docx"
+        },
+        {
+          "name": "requirements matrix",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Question classification",
+        "approved-content retrieval",
+        "template assembly"
+      ],
+      "retrieval_sources": [
+        "Current approved response library and pricing authorities"
+      ],
+      "human_review_boundary": "Legal, product and commercial owners approve claims, commitments and pricing before submission.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "031",
+      "slug": "financial-statement-spreading",
+      "department": "Credit risk & underwriting",
+      "name": "Financial statement spreading",
+      "inputs": [
+        "Financial statements",
+        "approved chart of accounts",
+        "period and currency settings"
+      ],
+      "outputs": [
+        {
+          "name": "Financial spread",
+          "format": "xlsx"
+        },
+        {
+          "name": "source-to-cell evidence",
+          "format": "json"
+        }
+      ],
+      "tools": [
+        "Document extraction",
+        "deterministic account mapping",
+        "unit checks",
+        "formula generation"
+      ],
+      "retrieval_sources": [
+        "Approved spreading definitions and accounting treatment guidance"
+      ],
+      "human_review_boundary": "An analyst verifies source mapping and adjustments before any credit decision or downstream model use.",
+      "priority": "P0",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "032",
+      "slug": "credit-memorandum-drafting",
+      "department": "Credit risk & underwriting",
+      "name": "Credit memorandum drafting",
+      "inputs": [
+        "Verified spread",
+        "borrower profile",
+        "facility request",
+        "analyst assumptions",
+        "supporting evidence"
+      ],
+      "outputs": [
+        {
+          "name": "Draft credit memo",
+          "format": "docx"
+        },
+        {
+          "name": "review copy",
+          "format": "pdf"
+        }
+      ],
+      "tools": [
+        "Validated ratios",
+        "evidence retrieval",
+        "section-by-section drafting"
+      ],
+      "retrieval_sources": [
+        "Approved credit policy and original memo template"
+      ],
+      "human_review_boundary": "An authorised credit officer owns the recommendation and approval; unsupported claims remain visibly unresolved.",
+      "priority": "P0",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "033",
+      "slug": "covenant-monitoring-and-certificate-checks",
+      "department": "Credit risk & underwriting",
+      "name": "Covenant monitoring and certificate checks",
+      "inputs": [
+        "Facility agreement",
+        "covenant definitions",
+        "financial data",
+        "compliance certificate"
+      ],
+      "outputs": [
+        {
+          "name": "Covenant workbook",
+          "format": "xlsx"
+        },
+        {
+          "name": "exception memo",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deterministic formula evaluation",
+        "period alignment",
+        "threshold comparison"
+      ],
+      "retrieval_sources": [
+        "Agreed covenant definitions, amendments and approved interpretations"
+      ],
+      "human_review_boundary": "A credit specialist confirms calculations, breach status, waivers and all borrower communications.",
+      "priority": "P0",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "034",
+      "slug": "borrower-downside-scenario-analysis",
+      "department": "Credit risk & underwriting",
+      "name": "Borrower downside scenario analysis",
+      "inputs": [
+        "Verified forecast",
+        "user-approved shocks",
+        "debt schedule",
+        "metric definitions"
+      ],
+      "outputs": [
+        {
+          "name": "Scenario model",
+          "format": "xlsx"
+        },
+        {
+          "name": "sensitivity brief",
+          "format": "pdf"
+        }
+      ],
+      "tools": [
+        "Deterministic scenario calculations",
+        "sensitivity tables",
+        "charts"
+      ],
+      "retrieval_sources": [
+        "Approved modelling methodology and assumptions"
+      ],
+      "human_review_boundary": "The credit team selects assumptions and interprets outcomes; scenarios do not constitute a lending decision.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "035",
+      "slug": "borrower-peer-comparison",
+      "department": "Credit risk & underwriting",
+      "name": "Borrower peer comparison",
+      "inputs": [
+        "Licensed or public peer financials",
+        "verified borrower spread",
+        "comparability criteria"
+      ],
+      "outputs": [
+        {
+          "name": "Peer comparison",
+          "format": "xlsx"
+        },
+        {
+          "name": "analyst briefing",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Currency and period normalisation",
+        "deterministic ratios",
+        "source tracking"
+      ],
+      "retrieval_sources": [
+        "Approved peer selection and accounting adjustment rules"
+      ],
+      "human_review_boundary": "An analyst confirms peer relevance and adjustments before using comparisons in underwriting.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "036",
+      "slug": "early-warning-signal-evidence-review",
+      "department": "Credit risk & underwriting",
+      "name": "Early warning signal evidence review",
+      "inputs": [
+        "Approved monitoring events",
+        "borrower disclosures",
+        "overdue items",
+        "exposure snapshots"
+      ],
+      "outputs": [
+        {
+          "name": "Signal register",
+          "format": "xlsx"
+        },
+        {
+          "name": "evidence brief",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Rules-based flags",
+        "source retrieval",
+        "event deduplication"
+      ],
+      "retrieval_sources": [
+        "Approved early-warning indicators and escalation policy"
+      ],
+      "human_review_boundary": "A risk officer determines watchlist placement and actions; no automatic adverse credit decision occurs.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "037",
+      "slug": "collateral-reporting-exception-review",
+      "department": "Credit risk & underwriting",
+      "name": "Collateral reporting exception review",
+      "inputs": [
+        "Collateral inventory",
+        "valuation reports",
+        "eligibility rules",
+        "exposure records"
+      ],
+      "outputs": [
+        {
+          "name": "Collateral exception register",
+          "format": "xlsx"
+        },
+        {
+          "name": "review brief",
+          "format": "pdf"
+        }
+      ],
+      "tools": [
+        "Valuation-date checks",
+        "deterministic haircuts",
+        "coverage calculations"
+      ],
+      "retrieval_sources": [
+        "Approved collateral policy and supplied valuation methodology"
+      ],
+      "human_review_boundary": "Qualified owners confirm valuations, legal enforceability and lending availability.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "038",
+      "slug": "credit-policy-exception-assessment-pack",
+      "department": "Credit risk & underwriting",
+      "name": "Credit policy exception assessment pack",
+      "inputs": [
+        "Credit proposal",
+        "applicable policy version",
+        "requested exceptions",
+        "mitigant evidence"
+      ],
+      "outputs": [
+        {
+          "name": "Policy exception matrix",
+          "format": "xlsx"
+        },
+        {
+          "name": "approval pack",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Policy retrieval",
+        "requirement mapping",
+        "evidence indexing"
+      ],
+      "retrieval_sources": [
+        "Current approved credit policy with access restrictions"
+      ],
+      "human_review_boundary": "An authorised committee determines whether an exception is acceptable.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "039",
+      "slug": "portfolio-concentration-scenario-review",
+      "department": "Credit risk & underwriting",
+      "name": "Portfolio concentration scenario review",
+      "inputs": [
+        "Exposure extract",
+        "obligor groups",
+        "industry and country tags",
+        "approved limits"
+      ],
+      "outputs": [
+        {
+          "name": "Concentration workbook",
+          "format": "xlsx"
+        },
+        {
+          "name": "scenario brief",
+          "format": "pptx"
+        }
+      ],
+      "tools": [
+        "Deterministic group aggregation",
+        "threshold tests",
+        "sensitivity analysis"
+      ],
+      "retrieval_sources": [
+        "Approved risk taxonomy and limit definitions"
+      ],
+      "human_review_boundary": "Risk owners approve limit changes and portfolio actions; classifications require review.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "040",
+      "slug": "credit-review-findings-closure",
+      "department": "Credit risk & underwriting",
+      "name": "Credit review findings closure",
+      "inputs": [
+        "Prior review findings",
+        "remediation evidence",
+        "owners",
+        "due dates"
+      ],
+      "outputs": [
+        {
+          "name": "Closure evidence pack",
+          "format": "docx"
+        },
+        {
+          "name": "findings tracker",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Evidence matching",
+        "ageing calculation",
+        "completion checks"
+      ],
+      "retrieval_sources": [
+        "Approved credit quality assurance criteria"
+      ],
+      "human_review_boundary": "Independent reviewers confirm closure and accept remaining risk.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "041",
+      "slug": "monthly-management-variance-commentary",
+      "department": "Corporate finance & FP&A",
+      "name": "Monthly management variance commentary",
+      "inputs": [
+        "Actuals",
+        "budget",
+        "prior periods",
+        "cost-centre mappings"
+      ],
+      "outputs": [
+        {
+          "name": "Variance workbook",
+          "format": "xlsx"
+        },
+        {
+          "name": "management commentary",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deterministic variance calculations",
+        "materiality rules",
+        "source-linked drafting"
+      ],
+      "retrieval_sources": [
+        "Approved management accounting definitions"
+      ],
+      "human_review_boundary": "Finance owners validate causal explanations and approve the management report.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "042",
+      "slug": "rolling-cash-flow-forecast-preparation",
+      "department": "Corporate finance & FP&A",
+      "name": "Rolling cash flow forecast preparation",
+      "inputs": [
+        "Approved actuals",
+        "receivables",
+        "payables",
+        "forecast assumptions"
+      ],
+      "outputs": [
+        {
+          "name": "Cash forecast",
+          "format": "xlsx"
+        },
+        {
+          "name": "assumption register",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Deterministic cash-timing model",
+        "scenario calculations",
+        "validation"
+      ],
+      "retrieval_sources": [
+        "Approved forecasting conventions and payment calendars"
+      ],
+      "human_review_boundary": "Treasury and finance owners approve assumptions and funding decisions.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "043",
+      "slug": "budget-consolidation-and-validation",
+      "department": "Corporate finance & FP&A",
+      "name": "Budget consolidation and validation",
+      "inputs": [
+        "Business-unit submissions",
+        "mapping tables",
+        "intercompany inputs",
+        "budget rules"
+      ],
+      "outputs": [
+        {
+          "name": "Consolidated budget",
+          "format": "xlsx"
+        },
+        {
+          "name": "validation register",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Table consolidation",
+        "eliminations checks",
+        "formula validation"
+      ],
+      "retrieval_sources": [
+        "Approved budgeting instructions and account mappings"
+      ],
+      "human_review_boundary": "Finance controllers approve eliminations, adjustments and the budget.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "044",
+      "slug": "business-case-model-and-narrative",
+      "department": "Corporate finance & FP&A",
+      "name": "Business case model and narrative",
+      "inputs": [
+        "Project costs",
+        "user-approved benefits",
+        "timing",
+        "discount assumptions"
+      ],
+      "outputs": [
+        {
+          "name": "Business case model",
+          "format": "xlsx"
+        },
+        {
+          "name": "investment paper",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deterministic cash-flow and NPV calculations",
+        "sensitivity analysis"
+      ],
+      "retrieval_sources": [
+        "Approved investment appraisal definitions"
+      ],
+      "human_review_boundary": "The sponsor owns assumptions and an investment committee approves expenditure.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "045",
+      "slug": "board-finance-pack-assembly",
+      "department": "Corporate finance & FP&A",
+      "name": "Board finance pack assembly",
+      "inputs": [
+        "Approved financial tables",
+        "KPI definitions",
+        "commentary inputs",
+        "prior actions"
+      ],
+      "outputs": [
+        {
+          "name": "Board finance pack",
+          "format": "pptx"
+        },
+        {
+          "name": "review copy",
+          "format": "pdf"
+        }
+      ],
+      "tools": [
+        "Template rendering",
+        "chart generation",
+        "cross-slide consistency checks"
+      ],
+      "retrieval_sources": [
+        "Approved board reporting templates and disclosure permissions"
+      ],
+      "human_review_boundary": "Finance leadership signs off figures, narrative and distribution.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "046",
+      "slug": "cost-allocation-analysis",
+      "department": "Corporate finance & FP&A",
+      "name": "Cost allocation analysis",
+      "inputs": [
+        "Cost pools",
+        "allocation drivers",
+        "business-unit hierarchy",
+        "approved rules"
+      ],
+      "outputs": [
+        {
+          "name": "Allocation model",
+          "format": "xlsx"
+        },
+        {
+          "name": "methodology note",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deterministic allocation calculations",
+        "reconciliation",
+        "change comparison"
+      ],
+      "retrieval_sources": [
+        "Approved transfer-pricing and management allocation rules"
+      ],
+      "human_review_boundary": "Finance and relevant policy owners approve drivers and postings.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "047",
+      "slug": "working-capital-improvement-analysis",
+      "department": "Corporate finance & FP&A",
+      "name": "Working capital improvement analysis",
+      "inputs": [
+        "Receivables",
+        "payables",
+        "inventory",
+        "sales",
+        "procurement terms"
+      ],
+      "outputs": [
+        {
+          "name": "Working capital workbook",
+          "format": "xlsx"
+        },
+        {
+          "name": "opportunity brief",
+          "format": "pptx"
+        }
+      ],
+      "tools": [
+        "Ageing analysis",
+        "deterministic cycle metrics",
+        "scenario calculations"
+      ],
+      "retrieval_sources": [
+        "Approved metric definitions and operating assumptions"
+      ],
+      "human_review_boundary": "Management validates actions and commercial consequences; the tool does not change payment terms.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "048",
+      "slug": "financial-close-task-coordination",
+      "department": "Corporate finance & FP&A",
+      "name": "Financial close task coordination",
+      "inputs": [
+        "Close checklist",
+        "reconciliations",
+        "owners",
+        "dependencies",
+        "evidence links"
+      ],
+      "outputs": [
+        {
+          "name": "Close tracker",
+          "format": "xlsx"
+        },
+        {
+          "name": "readiness brief",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Dependency checks",
+        "status aggregation",
+        "missing-evidence detection"
+      ],
+      "retrieval_sources": [
+        "Approved close calendar and control descriptions"
+      ],
+      "human_review_boundary": "Controllers perform and sign off controls and approve ledger entries.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "049",
+      "slug": "intercompany-balance-mismatch-review",
+      "department": "Corporate finance & FP&A",
+      "name": "Intercompany balance mismatch review",
+      "inputs": [
+        "Entity trial balances",
+        "intercompany confirmations",
+        "exchange rates"
+      ],
+      "outputs": [
+        {
+          "name": "Mismatch register",
+          "format": "xlsx"
+        },
+        {
+          "name": "resolution proposal",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Counterparty matching",
+        "currency conversion",
+        "deterministic reconciliation"
+      ],
+      "retrieval_sources": [
+        "Approved consolidation mappings and rate sources"
+      ],
+      "human_review_boundary": "Entity controllers approve adjustments and intercompany confirmations.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "050",
+      "slug": "capital-expenditure-portfolio-review",
+      "department": "Corporate finance & FP&A",
+      "name": "Capital expenditure portfolio review",
+      "inputs": [
+        "Approved project budgets",
+        "actual spend",
+        "milestone evidence",
+        "benefit assumptions"
+      ],
+      "outputs": [
+        {
+          "name": "Capex portfolio",
+          "format": "xlsx"
+        },
+        {
+          "name": "review presentation",
+          "format": "pptx"
+        }
+      ],
+      "tools": [
+        "Deterministic spend tracking",
+        "forecast comparison",
+        "evidence-linked narrative"
+      ],
+      "retrieval_sources": [
+        "Approved capitalisation and project approval policies"
+      ],
+      "human_review_boundary": "Finance owners determine accounting treatment and investment committee decisions.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "051",
+      "slug": "company-profile-and-buyer-briefing",
+      "department": "Investment banking & M&A",
+      "name": "Company profile and buyer briefing",
+      "inputs": [
+        "Permitted company disclosures",
+        "approved research",
+        "deal context"
+      ],
+      "outputs": [
+        {
+          "name": "Company profile",
+          "format": "pptx"
+        },
+        {
+          "name": "evidence appendix",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Source retrieval",
+        "entity extraction",
+        "template rendering"
+      ],
+      "retrieval_sources": [
+        "Licensed research and permitted public filings"
+      ],
+      "human_review_boundary": "Deal professionals verify claims and approve use or distribution.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "052",
+      "slug": "public-comparable-company-model",
+      "department": "Investment banking & M&A",
+      "name": "Public comparable company model",
+      "inputs": [
+        "Permitted market data",
+        "financial statements",
+        "peer criteria",
+        "valuation date"
+      ],
+      "outputs": [
+        {
+          "name": "Trading comparables",
+          "format": "xlsx"
+        },
+        {
+          "name": "valuation summary",
+          "format": "pptx"
+        }
+      ],
+      "tools": [
+        "Deterministic enterprise-value bridge and multiples",
+        "period normalisation"
+      ],
+      "retrieval_sources": [
+        "Approved valuation methodology and licensed data sources"
+      ],
+      "human_review_boundary": "A valuation specialist confirms peers, adjustments and any valuation opinion.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "053",
+      "slug": "precedent-transaction-analysis",
+      "department": "Investment banking & M&A",
+      "name": "Precedent transaction analysis",
+      "inputs": [
+        "Permitted deal database extracts",
+        "transaction disclosures",
+        "screening criteria"
+      ],
+      "outputs": [
+        {
+          "name": "Precedent transactions",
+          "format": "xlsx"
+        },
+        {
+          "name": "screening rationale",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deal filtering",
+        "deterministic transaction metrics",
+        "evidence linkage"
+      ],
+      "retrieval_sources": [
+        "Licensed deal sources and approved methodology"
+      ],
+      "human_review_boundary": "Deal professionals validate comparability and approve conclusions.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "054",
+      "slug": "dcf-model-preparation",
+      "department": "Investment banking & M&A",
+      "name": "DCF model preparation",
+      "inputs": [
+        "Verified forecast",
+        "capital structure",
+        "user-approved discount and terminal assumptions"
+      ],
+      "outputs": [
+        {
+          "name": "DCF model",
+          "format": "xlsx"
+        },
+        {
+          "name": "sensitivity presentation",
+          "format": "pptx"
+        }
+      ],
+      "tools": [
+        "Deterministic discounted cash flows",
+        "sensitivity grids",
+        "model checks"
+      ],
+      "retrieval_sources": [
+        "Approved valuation conventions"
+      ],
+      "human_review_boundary": "A valuation specialist owns assumptions and reviews outputs; no autonomous investment recommendation is issued.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "055",
+      "slug": "merger-model-preparation",
+      "department": "Investment banking & M&A",
+      "name": "Merger model preparation",
+      "inputs": [
+        "Buyer and target forecasts",
+        "proposed consideration",
+        "financing assumptions"
+      ],
+      "outputs": [
+        {
+          "name": "Merger model",
+          "format": "xlsx"
+        },
+        {
+          "name": "assumption register",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deterministic accretion and dilution calculations",
+        "purchase-price bridge"
+      ],
+      "retrieval_sources": [
+        "Approved modelling conventions and transaction assumptions"
+      ],
+      "human_review_boundary": "Deal and accounting specialists confirm treatment and financial conclusions.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "056",
+      "slug": "deal-data-room-question-triage",
+      "department": "Investment banking & M&A",
+      "name": "Deal data-room question triage",
+      "inputs": [
+        "Authorised data-room index",
+        "bidder questions",
+        "response history",
+        "access groups"
+      ],
+      "outputs": [
+        {
+          "name": "Question tracker",
+          "format": "xlsx"
+        },
+        {
+          "name": "draft response routing",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Permission-aware retrieval",
+        "deduplication",
+        "topic classification"
+      ],
+      "retrieval_sources": [
+        "Approved disclosure protocol and responsibility matrix"
+      ],
+      "human_review_boundary": "Deal owners and legal counsel approve responses and access; restricted bidder data stays segregated.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "057",
+      "slug": "due-diligence-findings-synthesis",
+      "department": "Investment banking & M&A",
+      "name": "Due diligence findings synthesis",
+      "inputs": [
+        "Authorised diligence reports",
+        "issue register",
+        "transaction scope"
+      ],
+      "outputs": [
+        {
+          "name": "Findings summary",
+          "format": "docx"
+        },
+        {
+          "name": "diligence heatmap",
+          "format": "pptx"
+        }
+      ],
+      "tools": [
+        "Evidence extraction",
+        "source comparison",
+        "risk-category mapping"
+      ],
+      "retrieval_sources": [
+        "Agreed diligence scope and approved reporting taxonomy"
+      ],
+      "human_review_boundary": "Qualified advisers validate findings, materiality and legal or commercial implications.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "058",
+      "slug": "confidential-information-memorandum-assembly",
+      "department": "Investment banking & M&A",
+      "name": "Confidential information memorandum assembly",
+      "inputs": [
+        "Approved company information",
+        "management materials",
+        "verified model outputs"
+      ],
+      "outputs": [
+        {
+          "name": "Draft information memorandum",
+          "format": "pptx"
+        },
+        {
+          "name": "verification checklist",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Template rendering",
+        "source-linked drafting",
+        "cross-reference checks"
+      ],
+      "retrieval_sources": [
+        "Approved disclosure instructions and original presentation templates"
+      ],
+      "human_review_boundary": "Management, advisers and legal counsel approve all content and recipient access.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "059",
+      "slug": "m-a-process-timetable-coordination",
+      "department": "Investment banking & M&A",
+      "name": "M&A process timetable coordination",
+      "inputs": [
+        "Mandated milestones",
+        "adviser responsibilities",
+        "bidder stages",
+        "deadlines"
+      ],
+      "outputs": [
+        {
+          "name": "Process timetable",
+          "format": "xlsx"
+        },
+        {
+          "name": "status briefing",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Dependency scheduling",
+        "date calculations",
+        "status aggregation"
+      ],
+      "retrieval_sources": [
+        "Approved transaction protocol"
+      ],
+      "human_review_boundary": "The deal team approves process changes, bidder communications and timetable commitments.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "060",
+      "slug": "deal-model-and-presentation-consistency",
+      "department": "Investment banking & M&A",
+      "name": "Deal model and presentation consistency",
+      "inputs": [
+        "Financial model",
+        "draft presentation",
+        "defined rounding conventions",
+        "source mapping"
+      ],
+      "outputs": [
+        {
+          "name": "Consistency exception register",
+          "format": "xlsx"
+        },
+        {
+          "name": "review notes",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deterministic model-to-slide comparison",
+        "unit and sign checks"
+      ],
+      "retrieval_sources": [
+        "Approved model-to-presentation mapping"
+      ],
+      "human_review_boundary": "Deal professionals resolve discrepancies and sign off the presentation.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "061",
+      "slug": "ipo-readiness-evidence-assessment",
+      "department": "ECM",
+      "name": "IPO readiness evidence assessment",
+      "inputs": [
+        "Client readiness questionnaire",
+        "governance documents",
+        "reporting timetable"
+      ],
+      "outputs": [
+        {
+          "name": "Readiness evidence matrix",
+          "format": "xlsx"
+        },
+        {
+          "name": "gap assessment",
+          "format": "pptx"
+        }
+      ],
+      "tools": [
+        "Requirement mapping",
+        "evidence indexing",
+        "task sequencing"
+      ],
+      "retrieval_sources": [
+        "Organisation-supplied venue and adviser requirements"
+      ],
+      "human_review_boundary": "Legal, reporting and listing advisers determine readiness and applicable obligations.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "062",
+      "slug": "equity-issuance-timetable-preparation",
+      "department": "ECM",
+      "name": "Equity issuance timetable preparation",
+      "inputs": [
+        "Proposed deal structure",
+        "venue",
+        "adviser milestones",
+        "blackout inputs"
+      ],
+      "outputs": [
+        {
+          "name": "Issuance timetable",
+          "format": "xlsx"
+        },
+        {
+          "name": "responsibility plan",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Dependency scheduling",
+        "date calculation",
+        "controlled checklist rendering"
+      ],
+      "retrieval_sources": [
+        "Current organisation-supplied transaction requirements"
+      ],
+      "human_review_boundary": "Advisers approve dates and legal constraints before commitments are made.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "063",
+      "slug": "equity-issuance-comparable-screening",
+      "department": "ECM",
+      "name": "Equity issuance comparable screening",
+      "inputs": [
+        "Permitted deal records",
+        "sector and geography filters",
+        "market dates"
+      ],
+      "outputs": [
+        {
+          "name": "Issuance comparables",
+          "format": "xlsx"
+        },
+        {
+          "name": "market context",
+          "format": "pptx"
+        }
+      ],
+      "tools": [
+        "Data filtering",
+        "deterministic deal metrics",
+        "source provenance"
+      ],
+      "retrieval_sources": [
+        "Licensed issuance datasets and approved screening definitions"
+      ],
+      "human_review_boundary": "ECM specialists validate comparability and approve market commentary.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "064",
+      "slug": "investor-education-materials-assembly",
+      "department": "ECM",
+      "name": "Investor education materials assembly",
+      "inputs": [
+        "Approved issuer disclosures",
+        "verified business metrics",
+        "permitted research"
+      ],
+      "outputs": [
+        {
+          "name": "Draft education deck",
+          "format": "pptx"
+        },
+        {
+          "name": "source register",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Template rendering",
+        "evidence-linked drafting",
+        "metric checks"
+      ],
+      "retrieval_sources": [
+        "Approved research and disclosure permissions"
+      ],
+      "human_review_boundary": "Relevant supervisors and legal counsel approve content and distribution rules.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "065",
+      "slug": "management-presentation-q-a-preparation",
+      "department": "ECM",
+      "name": "Management presentation Q&A preparation",
+      "inputs": [
+        "Approved issuer materials",
+        "prior questions",
+        "risk disclosures",
+        "model outputs"
+      ],
+      "outputs": [
+        {
+          "name": "Management Q&A",
+          "format": "docx"
+        },
+        {
+          "name": "evidence appendix",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Permission-aware retrieval",
+        "answer drafting",
+        "unsupported-claim checks"
+      ],
+      "retrieval_sources": [
+        "Approved messaging and verified issuer disclosures"
+      ],
+      "human_review_boundary": "Management and advisers approve answers; the tool does not invent performance claims or guidance.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "066",
+      "slug": "equity-order-book-analytics",
+      "department": "ECM",
+      "name": "Equity order-book analytics",
+      "inputs": [
+        "Authorised order-book snapshot",
+        "investor categories",
+        "duplicate rules"
+      ],
+      "outputs": [
+        {
+          "name": "Book analysis",
+          "format": "xlsx"
+        },
+        {
+          "name": "restricted status brief",
+          "format": "pptx"
+        }
+      ],
+      "tools": [
+        "Deterministic aggregation",
+        "duplicate checks",
+        "demand sensitivity"
+      ],
+      "retrieval_sources": [
+        "Approved book definitions and strict deal access controls"
+      ],
+      "human_review_boundary": "Bookrunners interpret demand and make all allocation and pricing decisions.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "067",
+      "slug": "equity-allocation-scenario-checks",
+      "department": "ECM",
+      "name": "Equity allocation scenario checks",
+      "inputs": [
+        "Proposed allocations",
+        "authorised orders",
+        "approved constraints",
+        "investor identifiers"
+      ],
+      "outputs": [
+        {
+          "name": "Allocation scenario",
+          "format": "xlsx"
+        },
+        {
+          "name": "exception register",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Deterministic constraint checks",
+        "scenario comparison",
+        "access filtering"
+      ],
+      "retrieval_sources": [
+        "Approved allocation policy and deal-specific rules"
+      ],
+      "human_review_boundary": "Authorised bookrunners approve allocations and any changes or investor communications.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "068",
+      "slug": "equity-deal-pricing-scenario-analysis",
+      "department": "ECM",
+      "name": "Equity deal pricing scenario analysis",
+      "inputs": [
+        "User-approved price scenarios",
+        "share count",
+        "fees",
+        "permitted market inputs"
+      ],
+      "outputs": [
+        {
+          "name": "Pricing sensitivity",
+          "format": "xlsx"
+        },
+        {
+          "name": "scenario briefing",
+          "format": "pptx"
+        }
+      ],
+      "tools": [
+        "Deterministic proceeds and dilution calculations",
+        "sensitivity grids"
+      ],
+      "retrieval_sources": [
+        "Approved deal assumptions and valuation dates"
+      ],
+      "human_review_boundary": "Issuer and bookrunners determine price; outputs are scenarios with explicit assumptions.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "069",
+      "slug": "equity-issuance-proceeds-reconciliation",
+      "department": "ECM",
+      "name": "Equity issuance proceeds reconciliation",
+      "inputs": [
+        "Approved pricing terms",
+        "share allocations",
+        "fees",
+        "settlement records"
+      ],
+      "outputs": [
+        {
+          "name": "Proceeds reconciliation",
+          "format": "xlsx"
+        },
+        {
+          "name": "closing exception brief",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deterministic gross-to-net calculation",
+        "settlement matching"
+      ],
+      "retrieval_sources": [
+        "Final approved deal terms and fee schedules"
+      ],
+      "human_review_boundary": "Deal finance and settlement owners approve corrections and release of funds.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "070",
+      "slug": "post-issuance-reporting-pack",
+      "department": "ECM",
+      "name": "Post-issuance reporting pack",
+      "inputs": [
+        "Approved deal statistics",
+        "permitted market data",
+        "agreed reporting dates"
+      ],
+      "outputs": [
+        {
+          "name": "Post-deal report",
+          "format": "pptx"
+        },
+        {
+          "name": "evidence workbook",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Deterministic performance calculations",
+        "charting",
+        "sourced narrative"
+      ],
+      "retrieval_sources": [
+        "Approved reporting methodology and permitted data rights"
+      ],
+      "human_review_boundary": "ECM reviewers approve interpretation and distribution; no trading action is automated.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "071",
+      "slug": "debt-issuance-comparable-analysis",
+      "department": "DCM & syndicated finance",
+      "name": "Debt issuance comparable analysis",
+      "inputs": [
+        "Permitted issuance data",
+        "issuer profile",
+        "tenor and currency filters"
+      ],
+      "outputs": [
+        {
+          "name": "Debt comparables",
+          "format": "xlsx"
+        },
+        {
+          "name": "context briefing",
+          "format": "pptx"
+        }
+      ],
+      "tools": [
+        "Deterministic spread and tenor comparisons",
+        "data filtering"
+      ],
+      "retrieval_sources": [
+        "Licensed issuance datasets and approved conventions"
+      ],
+      "human_review_boundary": "DCM specialists confirm comparability and approve any financing recommendation.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "072",
+      "slug": "debt-capacity-scenario-modelling",
+      "department": "DCM & syndicated finance",
+      "name": "Debt capacity scenario modelling",
+      "inputs": [
+        "Verified cash flows",
+        "existing debt",
+        "user-approved leverage and coverage assumptions"
+      ],
+      "outputs": [
+        {
+          "name": "Debt capacity model",
+          "format": "xlsx"
+        },
+        {
+          "name": "scenario summary",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deterministic debt-service modelling",
+        "sensitivity calculations"
+      ],
+      "retrieval_sources": [
+        "Approved metric definitions and financing assumptions"
+      ],
+      "human_review_boundary": "Credit and advisory professionals determine capacity and structure; assumptions remain explicit.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "073",
+      "slug": "debt-maturity-and-refinancing-calendar",
+      "department": "DCM & syndicated finance",
+      "name": "Debt maturity and refinancing calendar",
+      "inputs": [
+        "Debt register",
+        "facility agreements",
+        "notice periods",
+        "maturity dates"
+      ],
+      "outputs": [
+        {
+          "name": "Refinancing calendar",
+          "format": "xlsx"
+        },
+        {
+          "name": "timing brief",
+          "format": "pptx"
+        }
+      ],
+      "tools": [
+        "Term extraction",
+        "date calculations",
+        "deterministic maturity aggregation"
+      ],
+      "retrieval_sources": [
+        "Verified debt documents and approved calendar conventions"
+      ],
+      "human_review_boundary": "Treasury and advisers approve refinancing plans and communications.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "074",
+      "slug": "debt-term-sheet-comparison",
+      "department": "DCM & syndicated finance",
+      "name": "Debt term-sheet comparison",
+      "inputs": [
+        "Alternative term sheets",
+        "fee schedules",
+        "covenant definitions",
+        "currency assumptions"
+      ],
+      "outputs": [
+        {
+          "name": "Term-sheet comparison",
+          "format": "xlsx"
+        },
+        {
+          "name": "key-terms brief",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Clause extraction",
+        "deterministic all-in-cost scenarios",
+        "term mapping"
+      ],
+      "retrieval_sources": [
+        "Organisation-supplied interpretation guidance"
+      ],
+      "human_review_boundary": "Legal and financing specialists interpret terms and recommend or accept offers.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "075",
+      "slug": "bond-covenant-comparison",
+      "department": "DCM & syndicated finance",
+      "name": "Bond covenant comparison",
+      "inputs": [
+        "Proposed bond terms",
+        "comparable documents",
+        "issuer priorities"
+      ],
+      "outputs": [
+        {
+          "name": "Covenant comparison",
+          "format": "docx"
+        },
+        {
+          "name": "difference matrix",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Clause retrieval",
+        "evidence-linked comparison",
+        "defined-term matching"
+      ],
+      "retrieval_sources": [
+        "Organisation-supplied licensed documents and legal playbooks"
+      ],
+      "human_review_boundary": "Qualified legal counsel determines meaning, enforceability and acceptable wording.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "076",
+      "slug": "syndicated-loan-lender-information-pack",
+      "department": "DCM & syndicated finance",
+      "name": "Syndicated loan lender information pack",
+      "inputs": [
+        "Approved borrower information",
+        "agreed facility terms",
+        "verified model outputs"
+      ],
+      "outputs": [
+        {
+          "name": "Draft lender presentation",
+          "format": "pptx"
+        },
+        {
+          "name": "document checklist",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Template rendering",
+        "evidence-linked drafting",
+        "completeness checks"
+      ],
+      "retrieval_sources": [
+        "Approved transaction disclosures and lender access rules"
+      ],
+      "human_review_boundary": "Borrower, arrangers and legal counsel approve disclosures and recipient access.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "077",
+      "slug": "syndication-commitments-tracking",
+      "department": "DCM & syndicated finance",
+      "name": "Syndication commitments tracking",
+      "inputs": [
+        "Authorised lender indications",
+        "confirmed commitments",
+        "allocations",
+        "conditions"
+      ],
+      "outputs": [
+        {
+          "name": "Commitments tracker",
+          "format": "xlsx"
+        },
+        {
+          "name": "syndication status brief",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deterministic commitment aggregation",
+        "duplicate and condition checks"
+      ],
+      "retrieval_sources": [
+        "Approved deal stages and allocation definitions"
+      ],
+      "human_review_boundary": "Arrangers validate commitments and approve lender allocations or binding communication.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "078",
+      "slug": "debt-pricing-and-fee-waterfall-checks",
+      "department": "DCM & syndicated finance",
+      "name": "Debt pricing and fee waterfall checks",
+      "inputs": [
+        "Approved term sheet",
+        "rate assumptions",
+        "day-count convention",
+        "fee structure"
+      ],
+      "outputs": [
+        {
+          "name": "Pricing model",
+          "format": "xlsx"
+        },
+        {
+          "name": "calculation review",
+          "format": "pdf"
+        }
+      ],
+      "tools": [
+        "Deterministic interest and fee calculations",
+        "convention validation"
+      ],
+      "retrieval_sources": [
+        "Approved facility or issue terms"
+      ],
+      "human_review_boundary": "Financing specialists confirm conventions and final economics; no price or cash movement is committed automatically.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "079",
+      "slug": "sustainability-linked-financing-kpi-evidence",
+      "department": "DCM & syndicated finance",
+      "name": "Sustainability-linked financing KPI evidence",
+      "inputs": [
+        "Transaction KPI definitions",
+        "borrower evidence",
+        "verification reports",
+        "observation dates"
+      ],
+      "outputs": [
+        {
+          "name": "KPI evidence matrix",
+          "format": "xlsx"
+        },
+        {
+          "name": "review memorandum",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Evidence mapping",
+        "deterministic metric calculation",
+        "date checks"
+      ],
+      "retrieval_sources": [
+        "Agreed instrument definitions and permitted verification material"
+      ],
+      "human_review_boundary": "Qualified reviewers confirm KPI achievement and any pricing adjustment or sustainability claim.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "080",
+      "slug": "debt-transaction-closing-checklist",
+      "department": "DCM & syndicated finance",
+      "name": "Debt transaction closing checklist",
+      "inputs": [
+        "Agreed conditions precedent",
+        "signing versions",
+        "completion evidence",
+        "owners"
+      ],
+      "outputs": [
+        {
+          "name": "Closing checklist",
+          "format": "xlsx"
+        },
+        {
+          "name": "readiness brief",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Document version matching",
+        "evidence completeness",
+        "dependency tracking"
+      ],
+      "retrieval_sources": [
+        "Approved closing list and legal instructions"
+      ],
+      "human_review_boundary": "Legal counsel and authorised transaction staff confirm satisfaction and approve closing.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "081",
+      "slug": "daily-liquidity-position-briefing",
+      "department": "Treasury, markets & liquidity",
+      "name": "Daily liquidity position briefing",
+      "inputs": [
+        "Approved account balances",
+        "expected flows",
+        "liquidity buckets",
+        "cut-off times"
+      ],
+      "outputs": [
+        {
+          "name": "Liquidity workbook",
+          "format": "xlsx"
+        },
+        {
+          "name": "daily briefing",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deterministic cash aggregation",
+        "maturity bucketing",
+        "source checks"
+      ],
+      "retrieval_sources": [
+        "Approved treasury definitions and data permissions"
+      ],
+      "human_review_boundary": "Treasury confirms the position and authorises all funding or investment actions.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "082",
+      "slug": "cash-forecast-variance-investigation",
+      "department": "Treasury, markets & liquidity",
+      "name": "Cash forecast variance investigation",
+      "inputs": [
+        "Prior forecasts",
+        "realised cash flows",
+        "timing assumptions",
+        "account mapping"
+      ],
+      "outputs": [
+        {
+          "name": "Variance register",
+          "format": "xlsx"
+        },
+        {
+          "name": "driver analysis",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deterministic forecast-to-actual comparison",
+        "timing attribution"
+      ],
+      "retrieval_sources": [
+        "Approved forecasting definitions and account hierarchy"
+      ],
+      "human_review_boundary": "Treasury validates explanations and approves revised assumptions.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "083",
+      "slug": "liquidity-stress-scenario-preparation",
+      "department": "Treasury, markets & liquidity",
+      "name": "Liquidity stress scenario preparation",
+      "inputs": [
+        "Approved balance-sheet inputs",
+        "runoff assumptions",
+        "stress horizon",
+        "scenarios"
+      ],
+      "outputs": [
+        {
+          "name": "Stress scenario model",
+          "format": "xlsx"
+        },
+        {
+          "name": "assumption report",
+          "format": "pdf"
+        }
+      ],
+      "tools": [
+        "Deterministic scenario calculations",
+        "sensitivity analysis",
+        "checks"
+      ],
+      "retrieval_sources": [
+        "Approved internal methodology and scenario definitions"
+      ],
+      "human_review_boundary": "Risk and treasury approve assumptions and conclusions; no regulatory compliance claim is inferred.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "084",
+      "slug": "funding-concentration-monitoring",
+      "department": "Treasury, markets & liquidity",
+      "name": "Funding concentration monitoring",
+      "inputs": [
+        "Approved funding positions",
+        "counterparties",
+        "maturities",
+        "internal limits"
+      ],
+      "outputs": [
+        {
+          "name": "Funding concentration",
+          "format": "xlsx"
+        },
+        {
+          "name": "exception brief",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deterministic aggregation",
+        "limit checks",
+        "maturity bucketing"
+      ],
+      "retrieval_sources": [
+        "Approved counterparty groups and concentration policy"
+      ],
+      "human_review_boundary": "Treasury and risk approve corrective action and any limit changes.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "085",
+      "slug": "fx-exposure-aggregation-and-scenario-brief",
+      "department": "Treasury, markets & liquidity",
+      "name": "FX exposure aggregation and scenario brief",
+      "inputs": [
+        "Authorised cash flows",
+        "balance-sheet exposures",
+        "currency rates",
+        "scenario inputs"
+      ],
+      "outputs": [
+        {
+          "name": "FX exposure workbook",
+          "format": "xlsx"
+        },
+        {
+          "name": "sensitivity brief",
+          "format": "pptx"
+        }
+      ],
+      "tools": [
+        "Deterministic netting and conversion",
+        "scenario calculations"
+      ],
+      "retrieval_sources": [
+        "Approved netting policy and rate sources"
+      ],
+      "human_review_boundary": "Treasury determines hedge decisions and executes trades through authorised systems.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "086",
+      "slug": "hedge-documentation-preparation",
+      "department": "Treasury, markets & liquidity",
+      "name": "Hedge documentation preparation",
+      "inputs": [
+        "Approved hedging designation inputs",
+        "instrument details",
+        "risk objectives",
+        "policy"
+      ],
+      "outputs": [
+        {
+          "name": "Draft hedge documentation",
+          "format": "docx"
+        },
+        {
+          "name": "evidence checklist",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Template rendering",
+        "field validation",
+        "source linkage"
+      ],
+      "retrieval_sources": [
+        "Organisation-supplied accounting policy and approved designations"
+      ],
+      "human_review_boundary": "Qualified accounting and treasury staff determine eligibility and sign off documentation.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "087",
+      "slug": "interest-rate-sensitivity-preparation",
+      "department": "Treasury, markets & liquidity",
+      "name": "Interest rate sensitivity preparation",
+      "inputs": [
+        "Authorised asset and liability cash flows",
+        "repricing dates",
+        "scenario curves"
+      ],
+      "outputs": [
+        {
+          "name": "Sensitivity workbook",
+          "format": "xlsx"
+        },
+        {
+          "name": "methodology brief",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deterministic repricing and present-value scenarios",
+        "consistency checks"
+      ],
+      "retrieval_sources": [
+        "Approved internal risk methodology and curve definitions"
+      ],
+      "human_review_boundary": "Market risk specialists validate the model and interpret results; no automated trading occurs.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "088",
+      "slug": "market-risk-limit-commentary",
+      "department": "Treasury, markets & liquidity",
+      "name": "Market risk limit commentary",
+      "inputs": [
+        "Approved risk metrics",
+        "desk limits",
+        "position summaries",
+        "prior explanations"
+      ],
+      "outputs": [
+        {
+          "name": "Limit commentary",
+          "format": "docx"
+        },
+        {
+          "name": "exception tracker",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Deterministic limit tests",
+        "trend calculations",
+        "evidence retrieval"
+      ],
+      "retrieval_sources": [
+        "Approved risk limits and escalation procedures"
+      ],
+      "human_review_boundary": "Risk officers determine materiality, escalations and any trading restrictions.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "089",
+      "slug": "margin-and-collateral-call-reconciliation",
+      "department": "Treasury, markets & liquidity",
+      "name": "Margin and collateral call reconciliation",
+      "inputs": [
+        "Counterparty calls",
+        "approved exposure outputs",
+        "collateral inventory",
+        "agreement inputs"
+      ],
+      "outputs": [
+        {
+          "name": "Call reconciliation",
+          "format": "xlsx"
+        },
+        {
+          "name": "draft dispute dossier",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deterministic comparison",
+        "threshold and rounding checks",
+        "evidence mapping"
+      ],
+      "retrieval_sources": [
+        "Verified agreement terms and approved margin methodology"
+      ],
+      "human_review_boundary": "Collateral specialists approve disputes, substitutions and collateral transfers.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "090",
+      "slug": "treasury-committee-reporting",
+      "department": "Treasury, markets & liquidity",
+      "name": "Treasury committee reporting",
+      "inputs": [
+        "Approved liquidity and funding metrics",
+        "scenario outputs",
+        "actions",
+        "limit summaries"
+      ],
+      "outputs": [
+        {
+          "name": "Treasury committee pack",
+          "format": "pptx"
+        },
+        {
+          "name": "supporting workbook",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Controlled aggregation",
+        "chart generation",
+        "template rendering"
+      ],
+      "retrieval_sources": [
+        "Approved committee reporting definitions and access policy"
+      ],
+      "human_review_boundary": "Treasury leadership signs off conclusions, decisions and distribution.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "091",
+      "slug": "kyc-document-completeness-review",
+      "department": "Compliance, controls & reporting",
+      "name": "KYC document completeness review",
+      "inputs": [
+        "Client onboarding checklist",
+        "supplied identity and corporate documents",
+        "policy version"
+      ],
+      "outputs": [
+        {
+          "name": "Document completeness register",
+          "format": "xlsx"
+        },
+        {
+          "name": "missing-item draft",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Document classification",
+        "expiry checks",
+        "required-field mapping"
+      ],
+      "retrieval_sources": [
+        "Current organisation-approved KYC requirements"
+      ],
+      "human_review_boundary": "An authorised reviewer verifies authenticity and determines onboarding and risk classification; completeness is not clearance.",
+      "priority": "P0",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "092",
+      "slug": "beneficial-ownership-evidence-mapping",
+      "department": "Compliance, controls & reporting",
+      "name": "Beneficial ownership evidence mapping",
+      "inputs": [
+        "Corporate registries supplied by authorised sources",
+        "ownership documents",
+        "entity identifiers"
+      ],
+      "outputs": [
+        {
+          "name": "Ownership evidence map",
+          "format": "xlsx"
+        },
+        {
+          "name": "unresolved-link brief",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Entity matching",
+        "deterministic ownership-chain calculations",
+        "evidence linkage"
+      ],
+      "retrieval_sources": [
+        "Approved ownership methodology and source-access permissions"
+      ],
+      "human_review_boundary": "Compliance specialists verify control and beneficial ownership and resolve contradictory evidence.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "093",
+      "slug": "sanctions-alert-evidence-preparation",
+      "department": "Compliance, controls & reporting",
+      "name": "Sanctions alert evidence preparation",
+      "inputs": [
+        "Alert record",
+        "authorised screening results",
+        "identifiers",
+        "permitted reference sources"
+      ],
+      "outputs": [
+        {
+          "name": "Alert evidence dossier",
+          "format": "docx"
+        },
+        {
+          "name": "match comparison",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Identifier comparison",
+        "source retrieval",
+        "structured evidence assembly"
+      ],
+      "retrieval_sources": [
+        "Approved sanctions procedures and authorised data sources"
+      ],
+      "human_review_boundary": "A qualified investigator decides alert disposition and any restriction; the assistant cannot clear sanctions hits.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "094",
+      "slug": "aml-investigation-chronology",
+      "department": "Compliance, controls & reporting",
+      "name": "AML investigation chronology",
+      "inputs": [
+        "Authorised transaction extract",
+        "case notes",
+        "account history",
+        "investigative scope"
+      ],
+      "outputs": [
+        {
+          "name": "Case chronology",
+          "format": "xlsx"
+        },
+        {
+          "name": "evidence summary",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deterministic transaction aggregation",
+        "timeline construction",
+        "evidence indexing"
+      ],
+      "retrieval_sources": [
+        "Approved investigation procedures and strict case access rules"
+      ],
+      "human_review_boundary": "Investigators determine suspicion, case disposition and any regulatory report; no autonomous filing occurs.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "095",
+      "slug": "regulatory-change-impact-mapping",
+      "department": "Compliance, controls & reporting",
+      "name": "Regulatory change impact mapping",
+      "inputs": [
+        "Authorised source publications",
+        "existing policy inventory",
+        "business ownership map"
+      ],
+      "outputs": [
+        {
+          "name": "Change impact matrix",
+          "format": "xlsx"
+        },
+        {
+          "name": "review briefing",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Version comparison",
+        "requirement extraction",
+        "controlled mapping"
+      ],
+      "retrieval_sources": [
+        "Current primary publications and organisation-approved legal interpretations"
+      ],
+      "human_review_boundary": "Legal and compliance owners determine applicability and approve policy or process changes.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "096",
+      "slug": "compliance-obligation-calendar",
+      "department": "Compliance, controls & reporting",
+      "name": "Compliance obligation calendar",
+      "inputs": [
+        "Validated obligations",
+        "reporting owners",
+        "due-date rules",
+        "jurisdiction metadata"
+      ],
+      "outputs": [
+        {
+          "name": "Obligation calendar",
+          "format": "xlsx"
+        },
+        {
+          "name": "upcoming-task brief",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Deterministic calendar calculation",
+        "owner matching",
+        "duplicate checks"
+      ],
+      "retrieval_sources": [
+        "Organisation-approved obligation register and holiday calendars"
+      ],
+      "human_review_boundary": "Obligation owners confirm applicability and deadlines and authorise submissions.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "097",
+      "slug": "control-testing-evidence-assembly",
+      "department": "Compliance, controls & reporting",
+      "name": "Control testing evidence assembly",
+      "inputs": [
+        "Control descriptions",
+        "approved testing steps",
+        "evidence submissions",
+        "sample identifiers"
+      ],
+      "outputs": [
+        {
+          "name": "Testing evidence pack",
+          "format": "docx"
+        },
+        {
+          "name": "evidence matrix",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Evidence indexing",
+        "completeness checks",
+        "sample-to-control matching"
+      ],
+      "retrieval_sources": [
+        "Approved testing methodology and control inventory"
+      ],
+      "human_review_boundary": "Independent testers assess effectiveness, exceptions and final ratings.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "098",
+      "slug": "regulatory-return-data-validation",
+      "department": "Compliance, controls & reporting",
+      "name": "Regulatory return data validation",
+      "inputs": [
+        "Organisation-authorised return schema",
+        "source extracts",
+        "mapping rules",
+        "prior submission"
+      ],
+      "outputs": [
+        {
+          "name": "Validation register",
+          "format": "xlsx"
+        },
+        {
+          "name": "reconciliation report",
+          "format": "pdf"
+        }
+      ],
+      "tools": [
+        "Schema validation",
+        "deterministic cross-field checks",
+        "source reconciliation"
+      ],
+      "retrieval_sources": [
+        "Current organisation-supplied reporting instructions and definitions"
+      ],
+      "human_review_boundary": "Qualified reporting owners approve interpretations, adjustments and the final submission.",
+      "priority": "P2",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "099",
+      "slug": "client-complaint-response-preparation",
+      "department": "Compliance, controls & reporting",
+      "name": "Client complaint response preparation",
+      "inputs": [
+        "Complaint record",
+        "case evidence",
+        "service history",
+        "approved response guidance"
+      ],
+      "outputs": [
+        {
+          "name": "Draft response",
+          "format": "docx"
+        },
+        {
+          "name": "evidence and deadline checklist",
+          "format": "xlsx"
+        }
+      ],
+      "tools": [
+        "Chronology assembly",
+        "source-linked drafting",
+        "deadline checks"
+      ],
+      "retrieval_sources": [
+        "Approved complaints policy and reviewed response templates"
+      ],
+      "human_review_boundary": "A complaints specialist determines outcome, redress and the external response.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "100",
+      "slug": "audit-issue-remediation-tracking",
+      "department": "Compliance, controls & reporting",
+      "name": "Audit issue remediation tracking",
+      "inputs": [
+        "Audit findings",
+        "action plans",
+        "evidence submissions",
+        "accountable owners"
+      ],
+      "outputs": [
+        {
+          "name": "Remediation tracker",
+          "format": "xlsx"
+        },
+        {
+          "name": "closure evidence pack",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Milestone checks",
+        "evidence matching",
+        "overdue calculations"
+      ],
+      "retrieval_sources": [
+        "Approved audit issue taxonomy and closure criteria"
+      ],
+      "human_review_boundary": "Audit or designated independent reviewers approve closure and accept residual risk.",
+      "priority": "P1",
+      "implementation_status": "catalogue-only",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    }
+  ]
+}

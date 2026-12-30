@@ -1,0 +1,7 @@
+source_id,measure,amount,currency,unit,period,source_version,synthetic
+F-001,revenue,120000000.00,GBP,ones,FY2026,synthetic-v1,true
+F-002,ebitda,18000000.00,GBP,ones,FY2026,synthetic-v1,true
+F-003,ebit,15000000.00,GBP,ones,FY2026,synthetic-v1,true
+F-004,interest_expense,3000000.00,GBP,ones,FY2026,synthetic-v1,true
+F-005,total_debt,54000000.00,GBP,ones,FY2026,synthetic-v1,true
+F-006,unrestricted_cash,9000000.00,GBP,ones,FY2026,synthetic-v1,true

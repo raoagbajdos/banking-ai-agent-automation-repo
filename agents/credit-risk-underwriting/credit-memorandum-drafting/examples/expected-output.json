@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "032",
+  "status": "partial",
+  "mode": "deterministic",
+  "synthetic": true,
+  "subject": "Northbridge Components Ltd (fictional)",
+  "metrics": [
+    {
+      "name": "net_debt",
+      "value": "45000000.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "total_debt - unrestricted_cash",
+      "source_ids": [
+        "F-005",
+        "F-006",
+        "T-001"
+      ],
+      "reason": null
+    },
+    {
+      "name": "net_leverage",
+      "value": "2.50",
+      "unit": "x",
+      "status": "computed",
+      "formula": "(total_debt - unrestricted_cash) / ebitda",
+      "source_ids": [
+        "F-005",
+        "F-006",
+        "F-002",
+        "T-001"
+      ],
+      "reason": null
+    },
+    {
+      "name": "interest_coverage",
+      "value": "5.00",
+      "unit": "x",
+      "status": "computed",
+      "formula": "ebit / interest_expense",
+      "source_ids": [
+        "F-003",
+        "F-004",
+        "T-001"
+      ],
+      "reason": null
+    },
+    {
+      "name": "ratio_headroom",
+      "value": "0.50",
+      "unit": "x",
+      "status": "computed",
+      "formula": "max_net_leverage - net_leverage",
+      "source_ids": [
+        "F-005",
+        "F-006",
+        "F-002",
+        "T-001"
+      ],
+      "reason": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "source_reconciliation",
+      "status": "pass",
+      "detail": "All six amounts match the supplied source rows and scope",
+      "source_ids": [
+        "F-001",
+        "F-002",
+        "F-003",
+        "F-004",
+        "F-005",
+        "F-006"
+      ]
+    },
+    {
+      "name": "fictional_limit_comparison",
+      "status": "pass",
+      "detail": "Within supplied fictional limit; other terms unassessed",
+      "source_ids": [
+        "T-001",
+        "F-005",
+        "F-006",
+        "F-002"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "source_id": "F-001",
+      "document": "borrower-facts.csv",
+      "version": "synthetic-v1",
+      "locator": "row 2, measure revenue",
+      "sha256": "7f172d0966b2887c9160356612ab4fb8f31d136ff73aa72641b057021f9238a4",
+      "kind": "observed"
+    },
+    {
+      "source_id": "F-002",
+      "document": "borrower-facts.csv",
+      "version": "synthetic-v1",
+      "locator": "row 3, measure ebitda",
+      "sha256": "7f172d0966b2887c9160356612ab4fb8f31d136ff73aa72641b057021f9238a4",
+      "kind": "observed"
+    },
+    {
+      "source_id": "F-003",
+      "document": "borrower-facts.csv",
+      "version": "synthetic-v1",
+      "locator": "row 4, measure ebit",
+      "sha256": "7f172d0966b2887c9160356612ab4fb8f31d136ff73aa72641b057021f9238a4",
+      "kind": "observed"
+    },
+    {
+      "source_id": "F-004",
+      "document": "borrower-facts.csv",
+      "version": "synthetic-v1",
+      "locator": "row 5, measure interest_expense",
+      "sha256": "7f172d0966b2887c9160356612ab4fb8f31d136ff73aa72641b057021f9238a4",
+      "kind": "observed"
+    },
+    {
+      "source_id": "F-005",
+      "document": "borrower-facts.csv",
+      "version": "synthetic-v1",
+      "locator": "row 6, measure total_debt",
+      "sha256": "7f172d0966b2887c9160356612ab4fb8f31d136ff73aa72641b057021f9238a4",
+      "kind": "observed"
+    },
+    {
+      "source_id": "F-006",
+      "document": "borrower-facts.csv",
+      "version": "synthetic-v1",
+      "locator": "row 7, measure unrestricted_cash",
+      "sha256": "7f172d0966b2887c9160356612ab4fb8f31d136ff73aa72641b057021f9238a4",
+      "kind": "observed"
+    },
+    {
+      "source_id": "T-001",
+      "document": "terms.json",
+      "version": "synthetic-v1",
+      "locator": "/definitions",
+      "sha256": "871e98e69a1b3c7bb7f5d61c6f8beed48d02208f93fc6272ea705a9e0ab9bc06",
+      "kind": "assumed"
+    }
+  ],
+  "limitations": [
+    "Deterministic synthetic demonstration; no model has drafted or evaluated this memo.",
+    "Only the supplied industrial-corporate definition set is implemented; no universal covenant rule.",
+    "No lending decision, internal rating or overall covenant compliance determination has been made.",
+    "Debt maturity profile",
+    "Cash-flow forecasts and forecast assumptions",
+    "Security and collateral terms",
+    "Applicable bank policy and risk-rating methodology",
+    "Borrower business outlook and supporting evidence",
+    "Requested PDF unavailable: no supported PDF converter is configured. Editable DOCX and JSON remain available."
+  ],
+  "review_required": true,
+  "artifacts": [
+    {
+      "name": "credit-memo.docx",
+      "format": "docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "e50abeea97f320f654340bcefd43eae5ac1a2d56b29ca1f8dea8cae2592d7b52"
+    }
+  ]
+}
