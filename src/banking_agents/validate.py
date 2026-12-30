@@ -8,6 +8,7 @@ import yaml
 
 from .common import WorkflowError, read_json
 from .registry import catalogue, package
+from .workflows import HANDLERS
 
 REQUIRED = ["agent.yaml", "README.md", "AGENTS.md", "SKILL.md", "instruction.md", "input.schema.json", "output.schema.json",
             "assets", "scripts", "references", "examples/input.json", "examples/difficult-input.json", "examples/expected-metrics.json", "evals"]
@@ -46,6 +47,9 @@ def validate(root: Path):
         pkg = manifest_path.parent
         manifest = yaml.safe_load(manifest_path.read_text())
         jsonschema.validate(manifest, manifest_schema)
+        implemented_functions = {handler.__name__ for handler in HANDLERS.values()} | {"calculate_credit_metrics", "render_credit_memo", "render_outputs"}
+        if not set(manifest["required_tools"]) <= implemented_functions:
+            raise WorkflowError("Manifest declares an unimplemented business function")
         if package(root, manifest["id"]) != pkg:
             raise WorkflowError("Manifest location/identity mismatch")
         for path in REQUIRED:

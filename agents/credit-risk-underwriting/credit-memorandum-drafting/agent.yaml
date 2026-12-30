@@ -20,7 +20,6 @@
   "skill": "SKILL.md",
   "template": "assets/credit-memo-template.md",
   "required_tools": [
-    "validate_financial_facts",
     "calculate_credit_metrics",
     "render_credit_memo"
   ],

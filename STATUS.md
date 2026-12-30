@@ -21,7 +21,7 @@ because its requested PDF has no configured converter; editable DOCX and JSON ar
 Verified observations:
 
 - `uv run banking-agent validate`: 100 IDs, ten groups, ten complete source packages.
-- `uv run pytest -q`: **122 passed**, including nested portable-validator parity and renderer timeout/failure cases.
+- `uv run pytest -q`: **123 passed**, including nested portable-validator parity, manifest function validation and renderer timeout/failure cases.
 - `uv run python scripts/evaluate.py`: ten independent normal-fixture evaluations passed; code/fixture hashes, metrics, formats and observed durations in `evals/offline-results.json`.
 - `uv run python scripts/smoke_exports.py`: ten extracted ZIPs ran with only documented Office libraries, outside the checkout; Pydantic/jsonschema absent. Results in `evals/standalone-results.json`.
 - `uv run --group browser python scripts/check_browser.py`: Chrome 159.0.8154.113, Playwright 1.66.1; task search, five filters, 100 cards, mobile width, download link and JavaScript error checks passed.

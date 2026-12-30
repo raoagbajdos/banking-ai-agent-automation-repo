@@ -20,7 +20,8 @@
   "skill": "SKILL.md",
   "template": "assets/document-template.md",
   "required_tools": [
-    "reconciliation_break_triage"
+    "reconcile_statement",
+    "render_outputs"
   ],
   "outputs": [
     "xlsx",

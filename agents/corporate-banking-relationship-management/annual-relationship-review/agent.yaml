@@ -20,7 +20,8 @@
   "skill": "SKILL.md",
   "template": "assets/document-template.md",
   "required_tools": [
-    "annual_relationship_review"
+    "annual_relationship_review",
+    "render_outputs"
   ],
   "outputs": [
     "docx",

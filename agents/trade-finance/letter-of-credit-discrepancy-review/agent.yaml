@@ -20,7 +20,8 @@
   "skill": "SKILL.md",
   "template": "assets/document-template.md",
   "required_tools": [
-    "letter_of_credit_discrepancy_review"
+    "compare_lc_documents",
+    "render_outputs"
   ],
   "outputs": [
     "xlsx",

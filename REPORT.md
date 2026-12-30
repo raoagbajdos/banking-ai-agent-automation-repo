@@ -97,3 +97,9 @@ Final local P0 suite before the milestone commit: `uv run pytest -q` — **122 p
 `uv run banking-agent validate` — 100 IDs, ten departments, ten source packages;
 `uv run python scripts/smoke_exports.py` — all ten passed; `uv build` — source distribution
 and wheel built. Paid/tenant checks were not run. No live model cost or quality measurements exist.
+
+Post-milestone review found that several manifest capability labels used catalogue slugs
+rather than the actual business-function names. Corrected the declarations, added a validator
+guard against nonexistent functions and a negative test. This changes package metadata, not
+financial formulas or independent expected metrics. Versioned preview assets are regenerated
+before being committed so they contain the corrected declarations.

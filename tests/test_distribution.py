@@ -12,6 +12,7 @@ from banking_agents.inputs import INPUTS
 from banking_agents.registry import package
 from banking_agents.schema_subset import check_supported, validate_contract
 from banking_agents.site import build_site
+from banking_agents.validate import validate
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -106,3 +107,20 @@ def test_static_catalogue_has_100_pages_and_resolving_downloads(tmp_path):
             if not target.startswith(("https://","#")):
                 assert (page.parent/target).is_file(), (page,target)
     assert (site/"examples/032/credit-memo.docx").is_file()
+
+
+def test_manifest_cannot_declare_nonexistent_business_functions(tmp_path):
+    import shutil
+    import yaml
+    for relative in ("catalogue/catalogue.json", "banking_agent_build_pack/catalogue.json", "schemas/catalogue.schema.json", "schemas/manifest.schema.json"):
+        target=tmp_path/relative
+        target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(ROOT/relative,target)
+    pkg=package(ROOT,"032")
+    target=tmp_path/pkg.relative_to(ROOT)
+    target.mkdir(parents=True)
+    manifest=yaml.safe_load((pkg/"agent.yaml").read_text())
+    manifest["required_tools"]=["unimplemented_arbitrary_execution"]
+    (target/"agent.yaml").write_text(json.dumps(manifest))
+    with pytest.raises(WorkflowError,match="unimplemented business function"):
+        validate(tmp_path)

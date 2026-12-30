@@ -20,7 +20,8 @@
   "skill": "SKILL.md",
   "template": "assets/document-template.md",
   "required_tools": [
-    "kyc_document_completeness_review"
+    "kyc_completeness_review",
+    "render_outputs"
   ],
   "outputs": [
     "xlsx",

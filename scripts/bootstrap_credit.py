@@ -98,7 +98,7 @@ manifest = {
  'status':{'implementation':'implemented','offline_validation':'pending','live_model_validation':'not-tested','domain_review':'pending','host_validation':{}},
  'contracts': {'input':'input.schema.json','output':'output.schema.json'},
  'instructions':'instruction.md','skill':'SKILL.md','template':'assets/credit-memo-template.md',
- 'required_tools':['validate_financial_facts','calculate_credit_metrics','render_credit_memo'],
+ 'required_tools':['calculate_credit_metrics','render_credit_memo'],
  'outputs':['docx','json'], 'review':{'required':True,'owner':'Authorised credit officer','external_action_tools_included':False},
  'supported_hosts':[], 'execution_mode':'read-only-and-draft',
 }

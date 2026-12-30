@@ -20,7 +20,8 @@
   "skill": "SKILL.md",
   "template": "assets/document-template.md",
   "required_tools": [
-    "operations_sop_assistant"
+    "procedure_guide",
+    "render_outputs"
   ],
   "outputs": [
     "html",

@@ -20,7 +20,8 @@
   "skill": "SKILL.md",
   "template": "assets/document-template.md",
   "required_tools": [
-    "financial_statement_spreading"
+    "spread_financial_statements",
+    "render_outputs"
   ],
   "outputs": [
     "xlsx",

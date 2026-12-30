@@ -20,7 +20,8 @@
   "skill": "SKILL.md",
   "template": "assets/document-template.md",
   "required_tools": [
-    "covenant_monitoring_and_certificate_checks"
+    "covenant_certificate_check",
+    "render_outputs"
   ],
   "outputs": [
     "xlsx",

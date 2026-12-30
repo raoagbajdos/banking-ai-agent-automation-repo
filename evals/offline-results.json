@@ -17,7 +17,7 @@
     "runner.py": "2739e4ee3eb53c7b1430d03a3e559876c28a411967d83cea198e6d04b084d0bb",
     "schema_subset.py": "5dd47029486c4346109493b53a4ae56230056e3ab04f77308cd3505f19e6b464",
     "site.py": "32b34bb5df015d59d2c6d7d962a6acead32441313e0fab37b959f14d5824f256",
-    "validate.py": "b758c8a80b720ed0a7650d9bac8b42b81009e6053886c00cc164011501ece4b0",
+    "validate.py": "4a9cad43fa7322ca5bf6a3151192ea703df821cbc76817a7d9dec07bd84cab4b",
     "workflows.py": "e209c0d79ce01c55b31d75c5405e3c4f6662dd7f6a1d81b07d6bade9fa2da312"
   },
   "results": [
@@ -38,7 +38,7 @@
         "docx",
         "xlsx"
       ],
-      "duration_seconds": 0.161530083976686,
+      "duration_seconds": 0.14430182799696922,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -60,7 +60,7 @@
         "docx",
         "html"
       ],
-      "duration_seconds": 0.08400886901654303,
+      "duration_seconds": 0.09888747800141573,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -82,7 +82,7 @@
         "docx",
         "xlsx"
       ],
-      "duration_seconds": 0.15463555790483952,
+      "duration_seconds": 0.15677076997235417,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -104,7 +104,7 @@
         "pptx",
         "docx"
       ],
-      "duration_seconds": 0.21416960190981627,
+      "duration_seconds": 0.21111660497263074,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -132,7 +132,7 @@
         "pptx",
         "docx"
       ],
-      "duration_seconds": 0.14164876891300082,
+      "duration_seconds": 0.1881992700509727,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -158,7 +158,7 @@
         "pptx",
         "xlsx"
       ],
-      "duration_seconds": 0.11326972581446171,
+      "duration_seconds": 0.149717316031456,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -191,7 +191,7 @@
       "artifact_formats": [
         "xlsx"
       ],
-      "duration_seconds": 0.038797680055722594,
+      "duration_seconds": 0.04643468209542334,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -218,7 +218,7 @@
       "artifact_formats": [
         "docx"
       ],
-      "duration_seconds": 0.11391079216264188,
+      "duration_seconds": 0.10406980500556529,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -246,7 +246,7 @@
         "docx",
         "xlsx"
       ],
-      "duration_seconds": 0.15802692621946335,
+      "duration_seconds": 0.1321865210775286,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -268,7 +268,7 @@
         "docx",
         "xlsx"
       ],
-      "duration_seconds": 0.1028674328699708,
+      "duration_seconds": 0.128270705929026,
       "provider": "none",
       "model": "none",
       "model_cost": null,
