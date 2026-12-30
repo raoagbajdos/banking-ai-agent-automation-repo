@@ -1,12 +1,12 @@
 """Static, no-key browsing of catalogue specifications and actual checked outputs."""
+
 import html
 import json
 import shutil
 from pathlib import Path
 
-import yaml
-
-from .common import read_json, WorkflowError
+from . import __version__
+from .common import WorkflowError, read_json
 from .registry import catalogue, package
 
 STYLE = """
@@ -22,7 +22,15 @@ label{font-size:.8rem;font-weight:650}.grid{display:grid;grid-template-columns:r
 
 
 def shell(title, body):
-    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + html.escape(title) + '</title><style>' + STYLE + '</style></head><body>' + body + '<footer>Original synthetic examples · Drafts for human review · No default telemetry · No institution endorsement</footer></body></html>'
+    return (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'
+        + html.escape(title)
+        + "</title><style>"
+        + STYLE
+        + "</style></head><body>"
+        + body
+        + "<footer>Original synthetic examples · Drafts for human review · No default telemetry · No institution endorsement</footer></body></html>"
+    )
 
 
 def build_site(root: Path, destination: Path):
@@ -39,45 +47,95 @@ def build_site(root: Path, destination: Path):
             pkg = None
         output_path = root / "examples/outputs" / workflow_id
         has_run = pkg is not None and (output_path / "result.json").exists()
-        record = {**row, "maturity": "deterministic-demo" if has_run else "catalogue-only",
-                  "host": "Local Python" if has_run else "Unverified", "input_format": "JSON" if has_run else "; ".join(row["inputs"]),
-                  "output_format": ", ".join(o["format"] for o in row["outputs"])}
+        result = read_json(output_path / "result.json") if has_run else None
+        record = {
+            **row,
+            "maturity": "deterministic-demo" if has_run else "catalogue-only",
+            "host": "Local Python" if has_run else "Unverified",
+            "input_format": ("JSON, CSV" if workflow_id == "032" else "JSON")
+            if has_run
+            else "; ".join(row["inputs"]),
+            "output_format": ", ".join(
+                sorted({artifact["format"] for artifact in result["artifacts"]} | {"json"})
+            )
+            if result
+            else ", ".join(o["format"] for o in row["outputs"]),
+        }
         records.append(record)
         esc = html.escape
         body = f'<header><a href="index.html">← All workflows</a><p><small>{esc(row["department"])} / {workflow_id}</small></p><h1>{esc(row["name"])}</h1><span class="badge">{record["maturity"]}</span><span class="badge">Domain review pending</span><span class="badge">Host unverified</span></header><main>'
         body += f'<section><h2>Business purpose</h2><p>{esc(row["name"])} supports review of {esc(", ".join(row["inputs"]))}.</p><p class="notice">{esc(row["human_review_boundary"])}</p></section>'
         if has_run:
             data = read_json(pkg / "examples/input.json")
-            result = read_json(output_path / "result.json")
             target = destination / "examples" / workflow_id
             target.parent.mkdir(exist_ok=True)
             shutil.copytree(output_path, target)
-            body += '<section><h2>Actual synthetic example output</h2><p>Produced by the deterministic runner from the input below. No live model ran. Status: <strong>'+esc(result["status"])+"</strong>.</p><ul>"
+            body += (
+                "<section><h2>Actual synthetic example output</h2><p>Produced by the deterministic runner from the input below. No live model ran. Status: <strong>"
+                + esc(result["status"])
+                + "</strong>.</p><ul>"
+            )
             for filename in sorted(target.iterdir()):
                 body += f'<li><a href="examples/{workflow_id}/{esc(filename.name)}" download>{esc(filename.name)}</a></li>'
-            body += '</ul><table><tr><th>Computed measure</th><th>Value</th></tr>'
+            body += "</ul><table><tr><th>Computed measure</th><th>Value</th></tr>"
             for metric in result["metrics"]:
-                body += f'<tr><td>{esc(metric["name"])}</td><td>{esc(str(metric["value"]))} {esc(metric["unit"])}</td></tr>'
-            body += '</table></section><section><h2>Sample input</h2><pre>'+esc(json.dumps(data, indent=2))+'</pre></section>'
-            body += '<section><h2>Requirements and limitations</h2><p>Local execution requires Python 3.10+ and uv with locked dependencies. No key or cloud account required.</p><ul>'+''.join('<li>'+esc(t)+'</li>' for t in result["limitations"])+'</ul></section>'
-            body += f'<section><h2>Installation routes</h2><p>Local synthetic demonstration:</p><pre>uv sync --locked\nuv run banking-agent demo {workflow_id} --mode deterministic --output runs/{workflow_id}</pre><p>Personal skill ZIP: build with <code>uv run banking-agent export-skill {workflow_id} --output dist/{workflow_id}.zip</code>. Check Premium, personal upload availability and Information Barriers restrictions before attempting installation. No tenant installation has been tested. No plugin or Copilot Studio solution is available.</p></section>'
-            archive = root / "exports/0.1.0/skills" / f"{workflow_id}-{row['slug']}.zip"
+                body += f"<tr><td>{esc(metric['name'])}</td><td>{esc(str(metric['value']))} {esc(metric['unit'])}</td></tr>"
+            body += (
+                "</table></section><section><h2>Sample input</h2><pre>"
+                + esc(json.dumps(data, indent=2))
+                + "</pre></section>"
+            )
+            body += (
+                "<section><h2>Requirements and limitations</h2><p>Local execution requires Python 3.10+ and uv with locked dependencies. No key or cloud account required.</p><ul>"
+                + "".join("<li>" + esc(t) + "</li>" for t in result["limitations"])
+                + "</ul></section>"
+            )
+            body += f"<section><h2>Installation routes</h2><p>Local synthetic demonstration:</p><pre>uv sync --locked\nuv run banking-agent demo {workflow_id} --mode deterministic --output runs/{workflow_id}</pre><p>Personal skill ZIP: build with <code>uv run banking-agent export-skill {workflow_id} --output dist/{workflow_id}.zip</code>. Check Premium, personal upload availability and Information Barriers restrictions before attempting installation. No tenant installation has been tested. No plugin or Copilot Studio solution is available.</p></section>"
+            archive = root / "exports" / __version__ / "skills" / f"{workflow_id}-{row['slug']}.zip"
             if archive.is_file():
                 downloads = destination / "downloads"
                 downloads.mkdir(exist_ok=True)
                 shutil.copyfile(archive, downloads / archive.name)
                 body += f'<section><h2>Personal skill download</h2><p><a href="downloads/{esc(archive.name)}" download>Download standalone ZIP — host installation unverified</a></p><p>Download is available for inspection. Tenant eligibility and installation remain separate checks.</p></section>'
         else:
-            body += '<section><h2>Sample input and output</h2><p>This entry is a specification only. There is no executed sample or installable workflow. Expected inputs: '+esc(", ".join(row["inputs"]))+'. Proposed deliverables: '+esc(", ".join(o["name"]+" ("+o["format"]+")" for o in row["outputs"]))+'.</p></section><section><h2>Requirements, limitations and installation</h2><p>Implementation, original fixture, output contract, evaluation and domain review are still required. No installation route is available for this entry.</p></section>'
-        body += f'<section><h2>Starter request</h2><p>Help me with {esc(row["name"].lower())} using my authorised source records. Produce an editable draft with evidence and unresolved issues for review.</p></section><section><h2>Extension details</h2><p>Proposed business tools: {esc(", ".join(row["tools"]))}. Retrieval only when needed: {esc(", ".join(row["retrieval_sources"]))}. API, MCP and cloud routes remain independently unverified.</p></section></main>'
+            body += (
+                "<section><h2>Sample input and output</h2><p>This entry is a specification only. There is no executed sample or installable workflow. Expected inputs: "
+                + esc(", ".join(row["inputs"]))
+                + ". Proposed deliverables: "
+                + esc(", ".join(o["name"] + " (" + o["format"] + ")" for o in row["outputs"]))
+                + ".</p></section><section><h2>Requirements, limitations and installation</h2><p>Implementation, original fixture, output contract, evaluation and domain review are still required. No installation route is available for this entry.</p></section>"
+            )
+        body += f"<section><h2>Starter request</h2><p>Help me with {esc(row['name'].lower())} using my authorised source records. Produce an editable draft with evidence and unresolved issues for review.</p></section><section><h2>Extension details</h2><p>Proposed business tools: {esc(', '.join(row['tools']))}. Retrieval only when needed: {esc(', '.join(row['retrieval_sources']))}. API, MCP and cloud routes remain independently unverified.</p></section></main>"
         (destination / f"{workflow_id}.html").write_text(shell(row["name"], body))
-    options = lambda values: ''.join(f'<option value="{html.escape(v)}">{html.escape(v)}</option>' for v in sorted(set(values)))
+
+    def options(values):
+        return "".join(
+            f'<option value="{html.escape(v)}">{html.escape(v)}</option>'
+            for v in sorted(set(values))
+        )
+
     body = '<header><small>BANKING AGENT KIT / OPEN SOURCE REFERENCE DEMONSTRATIONS</small><h1>Start with a banking task.<br>Leave with an editable draft.</h1><p class="intro">Explore 100 workflow specifications. Try ten original synthetic demonstrations, inspect their evidence and adapt the business rules to your organisation.</p><div><span class="badge">100 specified</span><span class="badge">10 deterministic demos</span><span class="badge">0 live models evaluated</span><span class="badge">0 hosts verified</span></div><p class="notice">Demonstrations support calculation and document review. Domain review is pending. They make no credit decision, filing, ledger posting or client commitment.</p></header><main><div class="filters"><label>Task search<input id="search" type="search" placeholder="Try credit memo, reconciliation or KYC"></label>'
-    for key, label, vals in [("department", "Department", [r["department"] for r in records]), ("input_format", "Input", ["JSON", "CSV", "documents"]), ("output_format", "Output", ["docx", "xlsx", "pptx", "pdf", "html", "json"]), ("maturity", "Maturity", ["catalogue-only", "deterministic-demo"]), ("host", "Exercised host", ["Local Python", "Unverified"])]:
+    for key, label, vals in [
+        ("department", "Department", [r["department"] for r in records]),
+        ("input_format", "Input", ["JSON", "CSV", "documents"]),
+        ("output_format", "Output", ["docx", "xlsx", "pptx", "pdf", "html", "json"]),
+        ("maturity", "Maturity", ["catalogue-only", "deterministic-demo"]),
+        ("host", "Exercised host", ["Local Python", "Unverified"]),
+    ]:
         body += f'<label>{label}<select id="{key}"><option value="">All</option>{options(vals)}</select></label>'
-    body += '</div><p id="count" role="status"></p><div id="cards" class="grid"></div><noscript><p>Search requires JavaScript. Every workflow page remains available:</p><ul>'+''.join(f'<li><a href="{r["id"]}.html">{html.escape(r["name"])}</a></li>' for r in records)+'</ul></noscript></main>'
+    body += (
+        '</div><p id="count" role="status"></p><div id="cards" class="grid"></div><noscript><p>Search requires JavaScript. Every workflow page remains available:</p><ul>'
+        + "".join(
+            f'<li><a href="{r["id"]}.html">{html.escape(r["name"])}</a></li>' for r in records
+        )
+        + "</ul></noscript></main>"
+    )
     payload = json.dumps(records, ensure_ascii=False).replace("<", "\\u003c")
-    body += '<script id="catalogue-data" type="application/json">'+payload+'</script><script src="catalogue.js"></script>'
+    body += (
+        '<script id="catalogue-data" type="application/json">'
+        + payload
+        + '</script><script src="catalogue.js"></script>'
+    )
     (destination / "index.html").write_text(shell("Banking Agent Kit — task catalogue", body))
     shutil.copyfile(root / "catalogue/catalogue.js", destination / "catalogue.js")
     return destination / "index.html"

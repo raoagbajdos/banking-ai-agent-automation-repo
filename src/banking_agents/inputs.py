@@ -1,11 +1,13 @@
 """Distinct input contracts for P0 reference demonstrations; JSON strings preserve decimals."""
+
 from typing import Annotated, Literal
 
-from pydantic import Field, BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class Contract(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
+
 
 Text = Annotated[str, Field(min_length=1, max_length=500)]
 Money = Annotated[str, Field(pattern=r"^-?[0-9]{1,13}(?:\.[0-9]{1,2})?$")]
@@ -200,5 +202,14 @@ class KYC(Context):
     documents: Annotated[list[KYCDocument], Field(max_length=50)]
 
 
-INPUTS = {"001": Reconciliation, "008": SOP, "012": LC, "021": ClientMeeting,
-          "022": AnnualReview, "027": Portfolio, "031": Spread, "033": Covenant, "091": KYC}
+INPUTS = {
+    "001": Reconciliation,
+    "008": SOP,
+    "012": LC,
+    "021": ClientMeeting,
+    "022": AnnualReview,
+    "027": Portfolio,
+    "031": Spread,
+    "033": Covenant,
+    "091": KYC,
+}

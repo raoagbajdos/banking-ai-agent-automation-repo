@@ -1,79 +1,97 @@
 # Banking Agent Kit
 
-Choose a banking task, try an original synthetic example, produce an editable draft,
-inspect its evidence and adapt the workflow to your organisation.
+**Choose a banking task. Produce an editable draft. Inspect its evidence.**
 
-**Current experience:** ten local, deterministic banking demonstrations with editable Word,
-Excel, PowerPoint and HTML drafts, source-linked metrics and separate evidence registers.
-No cloud key is needed. This is a draft aid; an accountable credit officer owns every lending decision.
+Ten original synthetic workflow demonstrations cover credit, corporate banking, operations,
+trade finance and KYC. They run locally without cloud keys and produce Word, Excel,
+PowerPoint or HTML drafts with calculation lineage and an evidence register.
 
-The Northbridge example yields GBP **45,000,000** net debt, **2.50x** net leverage,
-**5.00x** interest coverage and **0.50x** headroom against its supplied fictional term.
-Passing that comparison does not establish overall covenant compliance.
+**Engineering preview:** 100 catalogue entries; 10 deterministic demos; 90 specifications.
+No live-model agent, cloud deployment or Copilot/Teams installation has been verified.
+An accountable banking professional reviews every output. [Current evidence and limits](STATUS.md).
 
-## Try an example
+![Actual local Banking Agent Kit catalogue, with task search and filters](docs/screenshots/catalogue-desktop.png)
 
-Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/). From this checkout:
+## Start here
+
+| You want to… | Follow this guide |
+| --- | --- |
+| Try an example or run a workflow | [Using the workflows](docs/quickstart.md) |
+| Choose among the ten implemented tasks | [Workflow directory](agents/README.md) |
+| Change a fixture, add a workflow or connect a model | [Extension guide](docs/guides/extending.md) |
+| Install a personal skill in Microsoft 365 Copilot | [Copilot guide](docs/copilot.md) |
+| Adapt the Python code for Microsoft Foundry | [Foundry guide](docs/guides/foundry.md) |
+| Adapt it for Amazon Bedrock and AgentCore | [AWS guide](docs/guides/aws.md) |
+| Share outputs, skills or a hosted agent through Teams | [Teams guide](docs/guides/teams.md) |
+| Launch through a locally packed npx command | [Node / npx guide](packages/cli/README.md) |
+| Understand the design and trust boundaries | [Architecture and diagrams](docs/architecture.md) |
+| Find every guide and screenshot | [Documentation index](docs/README.md) |
+
+## Produce your first draft
+
+Install [Python 3.10+](https://www.python.org/downloads/) and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+Open a terminal in this source checkout:
 
 ```sh
 uv sync --locked
-uv run banking-agent demo 032 --mode deterministic
+uv run banking-agent list --implemented
+uv run banking-agent demo 032 --mode deterministic --output runs/my-first-memo
 ```
 
-Open `runs/credit-demo/credit-memo.docx`, `evidence.json` and `result.json`.
-Use a new `--output` directory to repeat a run; existing results are preserved.
-The fixture requests a PDF: without an installed/configured converter, the run explicitly
-reports a partial draft and delivers DOCX. No PDF conversion is claimed.
+Open `runs/my-first-memo/credit-memo.docx`. The Northbridge fictional borrower yields
+**GBP 45m net debt**, **2.50x net leverage**, **5.00x interest coverage** and **0.50x headroom**
+under its supplied fictional definition. Review `evidence.json`, `result.json` and `run.json`
+beside the memo. [View the checked-in Word example](examples/outputs/032/credit-memo.docx).
 
-## Use in Copilot
+This fixture requests PDF too. With no converter configured, its status is correctly `partial`:
+the editable DOCX is available and the PDF is explicitly unavailable. Use a fresh output path
+when repeating a run; previous work is preserved. No `.env` or Microsoft account is required.
 
-Build a self-contained personal-skill ZIP:
+## Browse without running a model
+
+For a ready-made preview, extract the
+[catalogue ZIP](exports/0.1.0/banking-agent-kit-catalogue-0.1.0.zip) and open its `index.html`.
+That ZIP is the preserved **0.1.0 preview**. To build the current catalogue:
 
 ```sh
-uv run banking-agent export-skill 032 --output dist/032.zip
+uv run banking-agent build-site --output dist/catalogue
 ```
 
-All ten P0 ZIPs have passed isolated local execution with documented Office libraries,
-without the monorepo, Pydantic or jsonschema. Personal skill packaging and installation
-are separate contracts. No Copilot tenant has been tested.
-Premium and tenant eligibility must be checked; Information Barriers tenants are excluded by
-the [current Microsoft skill guide](https://learn.microsoft.com/en-us/plugins/build-copilot-chat-skills).
-No tenant installation, plugin or Copilot Studio solution is claimed available.
-See [the Copilot route](docs/copilot.md).
+Open `dist/catalogue/index.html`; search by task and filter department, input/output format,
+maturity and exercised local host. Each implemented page links its actual editable examples.
+See the [current screenshot walkthrough](docs/screenshots/README.md).
 
-## Extend and deploy
+## How a demonstration runs
 
-Business rules live in `src/banking_agents/credit.py` and `workflows.py`; runtime instructions and original fixtures
-are in [the credit package](agents/credit-risk-underwriting/credit-memorandum-drafting/README.md).
-The local runner accepts a typed JSON input with a bounded local CSV and term definition.
-There is no remote retrieval, external action or live model adapter. Selecting live mode fails clearly.
-Foundry, AWS, API and MCP routes remain planned, with host evidence tracked separately.
+```mermaid
+flowchart LR
+    A[Original synthetic input] --> B[Schema and source checks]
+    B --> C[Bounded Python business function]
+    C --> D[Editable draft]
+    C --> E[Evidence and checks]
+    D --> F[Accountable human reviewer]
+    E --> F
+```
 
-| Coverage | Current status |
-| --- | --- |
-| Catalogue | 100 specified use cases, ten departments |
-| Runnable synthetic workflows | 10 P0 demos with checked artifacts; 90 catalogue-only |
-| Live model / working agents | 0 evaluated |
-| Verified host integrations | 0 |
-| Human domain review | Pending |
-| Ten-minute first-use target | Proposed; not observed with a non-engineer |
+The Python runner owns arithmetic and rendering. Runtime instructions live in each workflow's
+`instruction.md`. `SKILL.md` is the host entrypoint; `AGENTS.md` guides code contributors.
+Live mode fails clearly because no evaluated provider adapter is configured.
 
-See [STATUS](STATUS.md), [PLAN](PLAN.md), [engineering report](REPORT.md) and
-[acceptance criteria](ACCEPTANCE_CRITERIA.md). The original build pack remains preserved.
-No default telemetry. Examples are fictional; do not put client files in the repository.
-
-## Browse tasks and inspect real outputs
+## Develop and verify
 
 ```sh
-uv run banking-agent build-site --output dist/site
+uv run banking-agent doctor
+uv run ruff check .
+uv run ruff format --check .
+uv run pytest -q
+uv run banking-agent validate
+uv run python scripts/check_docs.py
 ```
 
-Open `dist/site/index.html` in a browser; search tasks or filter department, input/output format,
-maturity and exercised local host. Each demo links its actual editable output and evidence.
-For a checked-in example, open [the credit memo](examples/outputs/032/credit-memo.docx)
-and [structured result](examples/outputs/032/result.json).
-The page distinguishes all 90 unimplemented specifications and never substitutes mock output for them.
+`make check` also runs the dependency-free Node launcher tests (Node.js 20+ required).
+See [contributing](CONTRIBUTING.md), [repository map](docs/guides/development.md),
+[acceptance criteria](ACCEPTANCE_CRITERIA.md), [security](SECURITY.md) and [roadmap](PLAN.md).
+The original design materials are preserved in [docs/design](docs/design/README.md).
 
-Implemented P0 IDs: **001, 008, 012, 021, 022, 027, 031, 032, 033, 091**.
-See [first use](docs/quickstart.md), [architecture](docs/architecture.md) and [contributing](CONTRIBUTING.md).
-Original implementation/templates use Apache-2.0; see LICENSE and NOTICE for scope.
+Original implementation and templates use [Apache-2.0](LICENSE); [NOTICE](NOTICE) defines scope.
+No default telemetry, client data, banking approval or institution endorsement is included.

@@ -1,16 +1,41 @@
 # Actual status
 
 Started 2026-12-30. This is an implementation in progress, not a release of 100 runnable agents.
+Current source/package preview: **0.2.0**. The repository/documentation refresh is complete;
+the remaining product milestones below are unchanged.
 
 | Dimension | Observed state |
 | --- | --- |
 | Catalogue | 100 supplied specifications; ten departments |
 | Implementation | Ten P0 deterministic demos implemented; remaining 90 catalogue-only |
-| Offline validation | Ten own-fixture runs and isolated ZIP runs passed; latest pytest evidence below |
+| Offline validation | 128 Python tests; ten own-fixture and isolated ZIP runs passed |
 | Live model evaluations | 0 |
 | Domain review | Pending; no banking specialist supplied |
 | Host integration | No tenant/cloud/developer-host installation exercised |
 | First-use observation | No non-engineer tester available; ten-minute target unmeasured |
+
+## 0.2.0 repository and documentation verification
+
+- `make check`: Ruff 0.17.8 lint and formatting passed; 23 generated schemas match typed sources;
+  links/images resolve across 108 maintained Markdown files; **128 Python tests and 4 Node tests passed**;
+  all 100 catalogue IDs and ten workflow packages validate.
+- `uv run python scripts/evaluate.py` and `scripts/smoke_exports.py`: ten independent fixture
+  evaluations and ten isolated standalone ZIP executions passed after the cleanup.
+- `uv run python scripts/check_npx.py`: private local tarball, empty isolated npm cache and
+  `npx --offline` produced inventory and the actual credit DOCX from outside the checkout.
+  Node v24.1.0/npm 11.9.0; no registry publication. See `evals/npx-results.json`.
+- Browser checks passed on the corrected current catalogue. Five real captures and their
+  source/image hashes are committed under `docs/screenshots/`.
+- `uv build` produced 0.2.0 source/wheel distributions. `scripts/check_wheel.py` installed the
+  wheel non-editably in a fresh environment with locked cached dependencies; module CLI,
+  inventory and independent credit metrics passed using explicit checkout resources.
+- Design material moved to `docs/design/`; **23 original files are byte-for-byte preserved**.
+  Existing `exports/0.1.0` archives remain unchanged; new builds stay under ignored `dist/`.
+- Guides cover use, extension, Copilot, Foundry, AgentCore, Teams and private local npx.
+  The Foundry skill check found `azd` missing; no cloud command or tenant action followed.
+
+The CI definition includes quality checks and Python 3.10/3.12 jobs; it has not run on GitHub.
+No cloud SDK, hosted agent, Teams publication, Copilot installation or live model is verified.
 
 Implemented IDs: **001, 008, 012, 021, 022, 027, 031, 032, 033, 091**.
 Each has its own input/output contract, normal/difficult fixture, independent expected metrics,
@@ -18,7 +43,9 @@ business rules, package instructions and actual generated artifacts under `examp
 DOCX, XLSX, PPTX and HTML formats follow each task. Credit memo 032 correctly reports partial
 because its requested PDF has no configured converter; editable DOCX and JSON are available.
 
-Verified observations:
+## Preserved 0.1.0 engineering observations
+
+These record the earlier milestone; current source verification is above.
 
 - `uv run banking-agent validate`: 100 IDs, ten groups, ten complete source packages.
 - `uv run pytest -q`: **123 passed**, including nested portable-validator parity, manifest function validation and renderer timeout/failure cases.

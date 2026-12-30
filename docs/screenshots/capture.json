@@ -1,0 +1,55 @@
+{
+  "captured_at": "2026-12-30T16:02:17.489662+00:00",
+  "browser": "159.0.8154.113",
+  "playwright": "1.66.1",
+  "scope": "local original synthetic examples; no tenant/cloud screenshots",
+  "captures": [
+    {
+      "image": "catalogue-desktop.png",
+      "image_sha256": "b0f4b7b44e723d531b0a3f71fb1dff298dc3ead70fc01a0f56935e8a5a6f5099",
+      "source": "index.html",
+      "source_sha256": "c9f3780c846521d0309b5fe19ecb808bd05073cf384a9b09f72e161d4ee8bed9",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      }
+    },
+    {
+      "image": "catalogue-search.png",
+      "image_sha256": "7e440aa95be94db73435bf32298a496c40f9ef4304fb0122a480bfabd25d5583",
+      "source": "index.html",
+      "source_sha256": "c9f3780c846521d0309b5fe19ecb808bd05073cf384a9b09f72e161d4ee8bed9",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      }
+    },
+    {
+      "image": "catalogue-mobile.png",
+      "image_sha256": "a3fd865a964a9994a67d5546faa6a82fe79cc0fa7d006e65fdf9f50d0ada1b88",
+      "source": "index.html",
+      "source_sha256": "c9f3780c846521d0309b5fe19ecb808bd05073cf384a9b09f72e161d4ee8bed9",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "image": "credit-workflow.png",
+      "image_sha256": "425603058f0385e53b2df0d67fb3b988428b7e719d82b86c34bcd81791e0a8d6",
+      "source": "032.html",
+      "source_sha256": "b52718d7270c364ec853a631e298813b9c9645ef20a638243af296cc7bcd3014",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      }
+    },
+    {
+      "image": "credit-memo.png",
+      "image_sha256": "54cde041b34d9b5bc16644ba76dce45584d23f8c2d73c8afd44234e978461a35",
+      "source": "examples/outputs/032/credit-memo.docx",
+      "source_sha256": "a6ebc422d21240ac0c7fa45cf13b687eda6f8bd9e25e8f6cdcb7bcb858e4da22",
+      "tool": "macOS Quick Look; first page only"
+    }
+  ]
+}

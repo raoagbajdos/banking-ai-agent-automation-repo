@@ -12,3 +12,12 @@ client-data/
 runs/
 dist/
 .coverage
+.ruff_cache/
+htmlcov/
+coverage.xml
+node_modules/
+*.tgz
+npm-debug.log*
+.azure/
+.foundry/
+.aws/

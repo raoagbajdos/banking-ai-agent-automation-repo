@@ -21,3 +21,9 @@ Python 3.10+ and locked dependencies; no key or cloud. Only the explicit industr
 ## Installation and extension
 
 Local route above is available. Personal skill export is a separate target and is not a verified Copilot installation. Runtime business rules are in `instruction.md`; calculation implementation is in `src/banking_agents/credit.py` in the checkout. See `references/definitions.md`.
+
+## Other routes and development
+
+[Run and inspect outputs](../../../docs/quickstart.md) · [Extend this workflow](../../../docs/guides/extending.md) · [Copilot](../../../docs/copilot.md) · [Foundry](../../../docs/guides/foundry.md) · [AWS](../../../docs/guides/aws.md) · [Teams sharing](../../../docs/guides/teams.md) · [Local npx launcher](../../../packages/cli/README.md).
+
+Cloud and tenant routes are documented integration paths; this package has no verified host installation.

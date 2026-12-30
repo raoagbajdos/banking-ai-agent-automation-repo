@@ -1,7 +1,7 @@
 import re
 from pathlib import Path
 
-from .common import read_json, WorkflowError
+from .common import WorkflowError, read_json
 
 
 def catalogue(root: Path):

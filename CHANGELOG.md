@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0 — repository and documentation preview, 2026-12-30
+
+- Consolidated original design material under docs/design, preserving the 0.1.0 archives.
+- Added Ruff checks/formatting, a generated-schema check, local documentation-link checks,
+  editor conventions and expanded offline CI definitions.
+- Added inventory and capability-report commands and a private, dependency-free Node/npx launcher.
+- Added guided usage/extension, Copilot, Foundry, AWS and Teams documentation with Mermaid diagrams
+  and reproducible screenshots of the actual local catalogue and synthetic Word example.
+- Catalogue cards distinguish available artifact formats from proposed formats; PDF is no longer
+  presented as available for the credit demo.
+- Coverage remains ten deterministic demos; no cloud, Teams or live-model integration is added.
+
 ## 0.1.0 — local engineering preview, 2026-12-30
 
 - Preserved all 100 original catalogue IDs and ten departmental groups.

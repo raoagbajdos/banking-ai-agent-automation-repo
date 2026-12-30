@@ -1,9 +1,10 @@
 """Fictional industrial-corporate definition set only. Arithmetic never uses a model."""
+
 import csv
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
-from .common import WorkflowError, digest, read_json, bounded_text
+from .common import WorkflowError, bounded_text, digest, read_json
 from .contracts import Check, Evidence, Metric, Result
 
 DEFINITIONS = {
@@ -34,9 +35,13 @@ def calculate_credit_metrics(data: dict, source_dir: Path) -> Result:
     if terms["borrower"] != data["borrower"] or terms["period"] != data["period"]:
         raise WorkflowError("Covenant entity or test period mismatch")
     if terms["definitions"] != data["definitions"]:
-        raise WorkflowError("Conflicting covenant evidence: supplied definitions differ from terms.json")
+        raise WorkflowError(
+            "Conflicting covenant evidence: supplied definitions differ from terms.json"
+        )
     if any(data["definitions"][key] != value for key, value in DEFINITIONS.items()):
-        raise WorkflowError("Unsupported covenant definition; clarification and a new calculation implementation required")
+        raise WorkflowError(
+            "Unsupported covenant definition; clarification and a new calculation implementation required"
+        )
     evidence = []
     facts = {}
     for name, fact in data["facts"].items():
@@ -53,43 +58,127 @@ def calculate_credit_metrics(data: dict, source_dir: Path) -> Result:
         facts[name] = Decimal(fact["amount"])
         if not facts[name].is_finite():
             raise WorkflowError(f"Non-finite financial amount: {name}")
-        if name in ("total_debt", "unrestricted_cash", "interest_expense", "revenue") and facts[name] < 0:
+        if (
+            name in ("total_debt", "unrestricted_cash", "interest_expense", "revenue")
+            and facts[name] < 0
+        ):
             raise WorkflowError(f"Negative {name} needs clarification; no sign reversal is applied")
-        evidence.append(Evidence(source_id=fact["source_id"], document=csv_path.name,
-                                 version=row["source_version"], locator=f"row {line}, measure {name}", sha256=digest(csv_path)))
+        evidence.append(
+            Evidence(
+                source_id=fact["source_id"],
+                document=csv_path.name,
+                version=row["source_version"],
+                locator=f"row {line}, measure {name}",
+                sha256=digest(csv_path),
+            )
+        )
     definition_id = data["definitions"]["source_id"]
     if definition_id in by_id:
         raise WorkflowError("Definition source ID collides with a financial source ID")
-    evidence.append(Evidence(source_id=definition_id, document=terms_path.name, version=terms["version"],
-                             locator="/definitions", sha256=digest(terms_path), kind="assumed"))
+    evidence.append(
+        Evidence(
+            source_id=definition_id,
+            document=terms_path.name,
+            version=terms["version"],
+            locator="/definitions",
+            sha256=digest(terms_path),
+            kind="assumed",
+        )
+    )
     f = data["facts"]
+
     def metric(name, value, unit, formula, keys, reason=None):
-        return Metric(name=name, value=rounded(value) if value is not None else None, unit=unit,
-                      status="computed" if value is not None else "unavailable", formula=formula,
-                      source_ids=[f[key]["source_id"] for key in keys] + [definition_id], reason=reason)
+        return Metric(
+            name=name,
+            value=rounded(value) if value is not None else None,
+            unit=unit,
+            status="computed" if value is not None else "unavailable",
+            formula=formula,
+            source_ids=[f[key]["source_id"] for key in keys] + [definition_id],
+            reason=reason,
+        )
+
     debt = facts["total_debt"] - facts["unrestricted_cash"]
     leverage = debt / facts["ebitda"] if facts["ebitda"] > 0 else None
     coverage = facts["ebit"] / facts["interest_expense"] if facts["interest_expense"] > 0 else None
     maximum = Decimal(data["definitions"]["max_net_leverage"])
     metrics = [
-        metric("net_debt", debt, data["currency"], "total_debt - unrestricted_cash", ["total_debt", "unrestricted_cash"]),
-        metric("net_leverage", leverage, "x", "(total_debt - unrestricted_cash) / ebitda", ["total_debt", "unrestricted_cash", "ebitda"],
-               "Non-positive EBITDA; net leverage unavailable" if leverage is None else None),
-        metric("interest_coverage", coverage, "x", "ebit / interest_expense", ["ebit", "interest_expense"],
-               "Zero interest expense; coverage unavailable" if coverage is None else None),
-        metric("ratio_headroom", maximum - leverage if leverage is not None else None, "x", "max_net_leverage - net_leverage",
-               ["total_debt", "unrestricted_cash", "ebitda"], "Leverage unavailable" if leverage is None else None),
+        metric(
+            "net_debt",
+            debt,
+            data["currency"],
+            "total_debt - unrestricted_cash",
+            ["total_debt", "unrestricted_cash"],
+        ),
+        metric(
+            "net_leverage",
+            leverage,
+            "x",
+            "(total_debt - unrestricted_cash) / ebitda",
+            ["total_debt", "unrestricted_cash", "ebitda"],
+            "Non-positive EBITDA; net leverage unavailable" if leverage is None else None,
+        ),
+        metric(
+            "interest_coverage",
+            coverage,
+            "x",
+            "ebit / interest_expense",
+            ["ebit", "interest_expense"],
+            "Zero interest expense; coverage unavailable" if coverage is None else None,
+        ),
+        metric(
+            "ratio_headroom",
+            maximum - leverage if leverage is not None else None,
+            "x",
+            "max_net_leverage - net_leverage",
+            ["total_debt", "unrestricted_cash", "ebitda"],
+            "Leverage unavailable" if leverage is None else None,
+        ),
     ]
-    checks = [Check(name="source_reconciliation", status="pass", detail="All six amounts match the supplied source rows and scope", source_ids=list(by_id))]
-    checks.append(Check(name="fictional_limit_comparison", status="unavailable" if leverage is None else "pass" if leverage <= maximum else "warning",
-                        detail="Unavailable" if leverage is None else "Within supplied fictional limit; other terms unassessed" if leverage <= maximum else "Exceeds supplied fictional limit; specialist review required",
-                        source_ids=[definition_id, f["total_debt"]["source_id"], f["unrestricted_cash"]["source_id"], f["ebitda"]["source_id"]]))
-    limitations = ["Deterministic synthetic demonstration; no model has drafted or evaluated this memo.",
-                   "Only the supplied industrial-corporate definition set is implemented; no universal covenant rule.",
-                   "No lending decision, internal rating or overall covenant compliance determination has been made.",
-                   *data["known_missing_information"]]
+    checks = [
+        Check(
+            name="source_reconciliation",
+            status="pass",
+            detail="All six amounts match the supplied source rows and scope",
+            source_ids=list(by_id),
+        )
+    ]
+    checks.append(
+        Check(
+            name="fictional_limit_comparison",
+            status="unavailable"
+            if leverage is None
+            else "pass"
+            if leverage <= maximum
+            else "warning",
+            detail="Unavailable"
+            if leverage is None
+            else "Within supplied fictional limit; other terms unassessed"
+            if leverage <= maximum
+            else "Exceeds supplied fictional limit; specialist review required",
+            source_ids=[
+                definition_id,
+                f["total_debt"]["source_id"],
+                f["unrestricted_cash"]["source_id"],
+                f["ebitda"]["source_id"],
+            ],
+        )
+    )
+    limitations = [
+        "Deterministic synthetic demonstration; no model has drafted or evaluated this memo.",
+        "Only the supplied industrial-corporate definition set is implemented; no universal covenant rule.",
+        "No lending decision, internal rating or overall covenant compliance determination has been made.",
+        *data["known_missing_information"],
+    ]
     for m in metrics:
         if m.reason:
             limitations.append(m.reason)
-    return Result(workflow_id="032", status="partial" if any(m.value is None for m in metrics) else "draft",
-                  subject=data["borrower"], metrics=metrics, checks=checks, evidence=evidence, limitations=limitations)
+    return Result(
+        workflow_id="032",
+        status="partial" if any(m.value is None for m in metrics) else "draft",
+        subject=data["borrower"],
+        metrics=metrics,
+        checks=checks,
+        evidence=evidence,
+        limitations=limitations,
+    )

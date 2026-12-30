@@ -1,7 +1,8 @@
 """Versioned observable results. No private model reasoning is recorded."""
-from typing import Literal
-from dataclasses import dataclass, asdict, field
+
 import json
+from dataclasses import asdict, dataclass, field
+from typing import Literal
 
 
 class Contract:
@@ -14,6 +15,7 @@ class Contract:
 
     def model_dump_json(self):
         return json.dumps(self.model_dump(), allow_nan=False)
+
 
 @dataclass(kw_only=True)
 class Evidence(Contract):

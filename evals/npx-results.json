@@ -1,0 +1,18 @@
+{
+  "checked_date": "2026-12-30",
+  "node": "v24.1.0",
+  "npm": "11.9.0",
+  "tarball_sha256": "dfe73f752c19b7eeb4cd935cae797f38482371d68074f2e49b92f705dc98a072",
+  "registry_publication": "none; private local tarball",
+  "npm_network": "--offline with isolated empty npm cache",
+  "checks": [
+    "private package",
+    "safe tarball paths",
+    "outside-checkout invocation",
+    "10 implemented entries",
+    "path containing spaces",
+    "actual DOCX",
+    "four independent credit metrics"
+  ],
+  "status": "passed"
+}

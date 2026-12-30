@@ -14,6 +14,11 @@ Domain-specific difficult cases live in tests/test_credit.py and tests/test_p0.p
 package's evals directory. Portable-validator correctness and distribution checks live in
 tests/test_distribution.py. No live model, host installation or banking-expert acceptance is implied.
 
+The 0.2.0 maintenance checks additionally record actual private-tarball execution in
+`npx-results.json` and clean non-editable wheel execution in `packaging-results.json`.
+Screenshot provenance is under `docs/screenshots/capture.json`. These local developer routes
+do not establish a Copilot, Teams, Foundry or AWS integration.
+
 Applicability:
 
 | Task | Material domain checks | Inapplicable or unsupported categories |

@@ -16,6 +16,7 @@ def digest(path: Path) -> str:
 def read_json(path: Path):
     if path.suffix != ".json" or path.stat().st_size > MAX_INPUT_BYTES:
         raise WorkflowError("Input must be a JSON file no larger than 1 MB")
+
     def unique_pairs(pairs):
         result = {}
         for key, value in pairs:
@@ -23,11 +24,14 @@ def read_json(path: Path):
                 raise WorkflowError(f"Conflicting duplicate JSON key: {key}")
             result[key] = value
         return result
+
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_pairs)
 
 
 def write_json(path: Path, value):
-    path.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8"
+    )
 
 
 def bounded_text(text: str, limit: int = 2000) -> str:

@@ -14,6 +14,10 @@ Do not copy confidential credit papers, client correspondence, proprietary ruleb
 
 ```sh
 uv sync --locked
+uv run ruff check .
+uv run ruff format --check .
+uv run python scripts/generate_schemas.py --check
+uv run python scripts/check_docs.py
 uv run pytest -q
 uv run banking-agent validate
 uv run python scripts/evaluate.py
@@ -30,5 +34,9 @@ A banking specialist must review financial/regulatory definitions and fixtures b
 is raised beyond a deterministic engineering demo. A contributor cannot certify an organisation's deployment.
 Record actual versions, fixture hashes, scope, reviewer and observed outcomes, including failures.
 
-Do not rerun the initial bootstrap/package-authoring scripts over existing packages;
+See the [developer guide](docs/guides/development.md) and [extension walkthrough](docs/guides/extending.md).
+Run the optional Node launcher tests with `node --test packages/cli/test/*.test.mjs` and the
+packed local npx check with `uv run python scripts/check_npx.py` after launcher changes.
+
+Do not rerun the archived initial bootstrap/package-authoring scripts over existing packages;
 they deliberately refuse overwrite. Change canonical sources and regenerate only their declared derivatives.

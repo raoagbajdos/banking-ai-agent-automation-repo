@@ -23,3 +23,9 @@ Domain review pending; no host installation verified. Personal skill exports are
 ## Engineering
 
 Runtime rules: instruction.md. Input/output contracts are local JSON schemas. Shared bounded implementation: src/banking_agents/workflows.py in the checkout.
+
+## Other routes and development
+
+[Run and inspect outputs](../../../docs/quickstart.md) · [Extend this workflow](../../../docs/guides/extending.md) · [Copilot](../../../docs/copilot.md) · [Foundry](../../../docs/guides/foundry.md) · [AWS](../../../docs/guides/aws.md) · [Teams sharing](../../../docs/guides/teams.md) · [Local npx launcher](../../../packages/cli/README.md).
+
+Cloud and tenant routes are documented integration paths; this package has no verified host installation.

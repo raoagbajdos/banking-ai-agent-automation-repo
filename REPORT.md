@@ -128,3 +128,43 @@ This checkpoint delivers the ten P0 deterministic demonstrations; it does not co
 100-workflow objective. Full Office layout/recalculation and human review remain pending;
 the next engineering milestone is the shared extension layer, followed by distinct batches
 for the 90 remaining catalogue entries. PLAN and STATUS retain those unfinished obligations.
+
+## Repository and documentation refresh — 0.2.0
+
+Consolidated user-supplied design files and the build pack under `docs/design/`; initial authoring
+scripts are historical material there. Updated the validator's baseline path and proved all
+23 original design files retain their exact bytes. The 0.1.0 archives remain unchanged.
+Current usage has a documentation index and shared guide links from all ten task READMEs.
+
+Added Ruff 0.17.8 formatting/lint rules, editor/newline conventions, Makefile commands,
+generated-schema drift checks, local documentation-link checks and expanded offline CI.
+Version metadata derives from the Python source; the private launcher version is checked
+against it. Formatting, strict zip length checks and explicit slide closure binding clarify
+existing invariants without changing banking formulas or independent expected metrics.
+
+Added inventory/capability commands and a module CLI. The dependency-free Node wrapper uses
+literal arguments without a shell and is `private: true`. Actual local-tarball `npx --offline`
+execution with an empty npm cache, outside the checkout, listed ten demos and produced the
+credit memo in a path containing spaces. It requires uv, Python and a trusted checkout and
+does not host an agent or grant cloud/tenant permissions.
+
+Added step-by-step usage, extension, developer, Copilot, Foundry, AWS/AgentCore and Teams guides;
+official sources; Mermaid diagrams; and five real Chrome/Quick Look screenshots with hashes.
+The Foundry skill setup stopped at missing `azd`; no deployment workflow was entered. Cloud
+guides describe required integration work without invented SDK calls or verification claims.
+
+Screenshot inspection found the credit card still listed proposed PDF output as available.
+Cards/filters now use actual generated formats, with proposals labelled separately. A regression
+test verifies DOCX/JSON for 032 while retaining the catalogue's original PDF proposal.
+
+Observed results: `make check` passed with 128 Python tests, 4 Node tests, Ruff lint/format,
+23 schema derivatives, 108 maintained Markdown documents and 100 catalogue IDs/ten packages.
+Ten fixture evaluations, ten isolated skill ZIP runs and real packed npx execution passed.
+Browser search/filter/mobile/download checks passed after the display correction. Node was
+v24.1.0/npm 11.9.0; Python 3.10.8 and uv 0.13.13. `uv build` produced 0.2.0 distributions;
+the wheel passed fresh non-editable installation and module/inventory/credit checks with an
+explicit checkout root. Exact observations are in evals and screenshot capture metadata.
+
+No cloud/tenant access, publication, billable provision, external Teams message or model run
+occurred. This completes the requested repository/docs refresh. Full Office layout/recalculation,
+domain and host review, the extension layer and the remaining 90 workflows remain open.

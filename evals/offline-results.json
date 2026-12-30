@@ -3,22 +3,24 @@
   "mode": "deterministic",
   "scope": "normal fixture arithmetic, evidence and structurally reopened artifacts; difficult cases separately in pytest",
   "code_sha256": {
-    "__init__.py": "0be10e5014b41b08d6731592ff02a33901fdeedc8c5f6aa7f8f152ca852f4237",
-    "artifacts.py": "702b0cf76c878e594699459cd929808d7e3eec225f95570b7644f362c9ecf452",
-    "cli.py": "cce896070bb302477b49c0bb9e838fb07e3dde3813292e079383a0bc0d0f0d04",
-    "common.py": "f8f30a23d2775c2a0a742f3f21fbdbb4b68ffb2b6d8c63940845d202c5b569f1",
-    "contracts.py": "2b5994d145ae4f8f9f8ce6ad986bf0458236cca24c131af51396d7a57040f64d",
-    "credit.py": "50839cf4551cb9de626d4b934b01e5217708e0915b2aa1070ed0381c0aeea225",
-    "exporter.py": "f6539d5c629a3dd1f00e17b159738227845c0a1b2f1ef6783982998b357d36bf",
-    "inputs.py": "84f47333d8840fd24e993ce74f07c6340cfb80a4f705a3f20b66e6d0053089a6",
-    "portable.py": "5a931ef02d72558cfa7dbe578ca3d124956060ad45932530a41af51ee412317c",
-    "registry.py": "01e80c0e7bb23e0d2b6c874e4b9a5528a6725540214baab32458c88ce2535f12",
-    "render.py": "4c3dc783c9c4ccd5e2a05df05b43a215d41c9dccf64202f5c800ff678595ccf0",
-    "runner.py": "2739e4ee3eb53c7b1430d03a3e559876c28a411967d83cea198e6d04b084d0bb",
-    "schema_subset.py": "5dd47029486c4346109493b53a4ae56230056e3ab04f77308cd3505f19e6b464",
-    "site.py": "32b34bb5df015d59d2c6d7d962a6acead32441313e0fab37b959f14d5824f256",
-    "validate.py": "4a9cad43fa7322ca5bf6a3151192ea703df821cbc76817a7d9dec07bd84cab4b",
-    "workflows.py": "e209c0d79ce01c55b31d75c5405e3c4f6662dd7f6a1d81b07d6bade9fa2da312"
+    "__init__.py": "8cca1220d7dd74e5c42ed7cf71577847b7fe7c25647816ee28342b9d7741bf35",
+    "__main__.py": "355c57f0c92d96c6f2eea0d7a77f928ff47cbdeb616189a4489c0c125b921b72",
+    "artifacts.py": "95e4d3dd73918a69df064bb4d68aee328f62305bb6f8db039e2a1fb2fbcda81e",
+    "cli.py": "ddcaf4d30aaa1a90790ebd80e4aef121ed6b0c68808f6c4fe3be18a775440924",
+    "common.py": "4bb2ba1117d3d13f17b87840918f19e01cb9d0c548ad457f9902d849707ec733",
+    "contracts.py": "b48d2a0332354d858d727784d883ef9e383a2d0c9ac3f232eb61bbf0b19899f1",
+    "credit.py": "fdcd28574bdbd1014a85469707a5a5293171189924b1b476e04a8a73c913268f",
+    "discovery.py": "e1837f805d0bf1d16b6d9bb1e32230cc7b530888dee47ee6eecf7184f387ba62",
+    "exporter.py": "d98742d3739e4824ecabf542881dd56cd095d98619d16de8a521072571e34cce",
+    "inputs.py": "62fee0c83bfe659620a3cdeb9c4cdb4bc38ea52276836bf436aa13f1cd2e9515",
+    "portable.py": "e0579455db109cee71f0be4abd295b669faee6a530dd223f5330ddf99ce0ff37",
+    "registry.py": "cea94b1f07b4aa7f16acc1557cb2b22f2974ada2e8e54aef48870f4aa24dfd8f",
+    "render.py": "56a8c99ae1fa515b9ca0d7d185b79449fec372280cba8c9f794681fe0215a5f4",
+    "runner.py": "0c1a624ee00d5764833189cd2d4fa29a5537094d438d6409ebbd0af4f703d153",
+    "schema_subset.py": "aaf6cf386cb08f32df8894c3ca361d824ef7f5c02a1e6b82c4626de0e3679611",
+    "site.py": "4dbd53c880e66228062583b6ff84350bbd92a807b3bddf0fb6d2f03e4562537f",
+    "validate.py": "a9d49edb8171ec81324dcd264cf348e6f2d98110b694628c7771ca1fd66312c6",
+    "workflows.py": "25cd293cc4dab20b82946e4ac105e78dcd91a3b648bceecf1940586b71cb721c"
   },
   "results": [
     {
@@ -38,7 +40,7 @@
         "docx",
         "xlsx"
       ],
-      "duration_seconds": 0.14430182799696922,
+      "duration_seconds": 0.12862329185009003,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -60,7 +62,7 @@
         "docx",
         "html"
       ],
-      "duration_seconds": 0.09888747800141573,
+      "duration_seconds": 0.09437967999838293,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -82,7 +84,7 @@
         "docx",
         "xlsx"
       ],
-      "duration_seconds": 0.15677076997235417,
+      "duration_seconds": 0.15826361812651157,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -104,7 +106,7 @@
         "pptx",
         "docx"
       ],
-      "duration_seconds": 0.21111660497263074,
+      "duration_seconds": 0.22458586003631353,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -132,7 +134,7 @@
         "pptx",
         "docx"
       ],
-      "duration_seconds": 0.1881992700509727,
+      "duration_seconds": 0.22492615296505392,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -158,7 +160,7 @@
         "pptx",
         "xlsx"
       ],
-      "duration_seconds": 0.149717316031456,
+      "duration_seconds": 0.1740534990094602,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -191,7 +193,7 @@
       "artifact_formats": [
         "xlsx"
       ],
-      "duration_seconds": 0.04643468209542334,
+      "duration_seconds": 0.04557930096052587,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -218,7 +220,7 @@
       "artifact_formats": [
         "docx"
       ],
-      "duration_seconds": 0.10406980500556529,
+      "duration_seconds": 0.10857989802025259,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -246,7 +248,7 @@
         "docx",
         "xlsx"
       ],
-      "duration_seconds": 0.1321865210775286,
+      "duration_seconds": 0.15050037088803947,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -268,7 +270,7 @@
         "docx",
         "xlsx"
       ],
-      "duration_seconds": 0.128270705929026,
+      "duration_seconds": 0.17463123286142945,
       "provider": "none",
       "model": "none",
       "model_cost": null,

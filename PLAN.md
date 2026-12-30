@@ -44,3 +44,14 @@ The original 100-workflow objective remains the backlog. Catalogue coverage is n
 `ACCEPTANCE_CRITERIA.md` is the minimum contract. Record automated correctness,
 visual artifact review, live model, host validation and human domain review independently.
 No deterministic demonstration is a validated working agent.
+
+## Repository and documentation refresh — 0.2.0
+
+- [x] Consolidate original design files without changing catalogue IDs or banking definitions.
+- [x] Add Python formatter/linter, schema/documentation checks and repeatable developer commands.
+- [x] Add inventory/capability commands and a private local Node/npx launcher.
+- [x] Write linked usage, extension, Copilot, Foundry, AgentCore and Teams guides.
+- [x] Add Mermaid diagrams and real, reproducible local screenshots with capture provenance.
+- [x] Complete final Python/Node/npx/ZIP/build checks and record exact results.
+
+This refresh does not replace the remaining workflow, model, domain or host milestones above.

@@ -20,7 +20,8 @@ function displayCatalogue() {
     maturity.className = "badge";
     maturity.textContent = row.maturity;
     const outputs = document.createElement("p");
-    outputs.textContent = `Outputs: ${row.output_format}`;
+    const outputLabel = row.maturity === "deterministic-demo" ? "Available outputs" : "Proposed outputs";
+    outputs.textContent = `${outputLabel}: ${row.output_format}`;
     const link = document.createElement("a");
     link.href = `${row.id}.html`;
     link.textContent = row.maturity === "deterministic-demo" ? "View example and evidence →" : "View proposed workflow →";

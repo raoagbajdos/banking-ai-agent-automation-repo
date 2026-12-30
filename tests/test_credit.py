@@ -1,4 +1,5 @@
 """Independent arithmetic oracles and domain-specific difficult cases."""
+
 import csv
 import json
 import shutil
@@ -43,15 +44,24 @@ def test_original_expected_arithmetic_and_lineage(fixture):
     data, source = fixture
     result = calculate_credit_metrics(data, source)
     expected = read_json(source / "expected-metrics.json")["metrics"]
-    for actual, oracle in zip(result.metrics, expected):
-        assert actual.model_dump(exclude={"reason", "source_ids"}) == {k: v for k, v in oracle.items() if k != "source_ids"}
+    for actual, oracle in zip(result.metrics, expected, strict=True):
+        assert actual.model_dump(exclude={"reason", "source_ids"}) == {
+            k: v for k, v in oracle.items() if k != "source_ids"
+        }
         assert set(actual.source_ids) == set(oracle["source_ids"])
     ids = {e.source_id for e in result.evidence}
     assert all(set(m.source_ids) <= ids for m in result.metrics)
     assert result.review_required and result.mode == "deterministic"
 
 
-@pytest.mark.parametrize("name,value,unavailable", [("ebitda", "0.00", "net_leverage"), ("ebitda", "-1.00", "net_leverage"), ("interest_expense", "0.00", "interest_coverage")])
+@pytest.mark.parametrize(
+    "name,value,unavailable",
+    [
+        ("ebitda", "0.00", "net_leverage"),
+        ("ebitda", "-1.00", "net_leverage"),
+        ("interest_expense", "0.00", "interest_coverage"),
+    ],
+)
 def test_unavailable_denominators(fixture, name, value, unavailable):
     data, source = fixture
     change_amount(data, source, name, value)
@@ -69,7 +79,15 @@ def test_negative_amounts_not_silently_normalised(fixture, name):
         calculate_credit_metrics(data, source)
 
 
-@pytest.mark.parametrize("field,value", [("currency", "USD"), ("period", "FY2025"), ("unit", "thousands"), ("borrower", "Another fictional entity")])
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("currency", "USD"),
+        ("period", "FY2025"),
+        ("unit", "thousands"),
+        ("borrower", "Another fictional entity"),
+    ],
+)
 def test_scope_mismatch(fixture, field, value):
     data, source = fixture
     data[field] = value
@@ -117,6 +135,7 @@ def test_actual_docx_evidence_and_pdf_partial(fixture, tmp_path):
     out = tmp_path / "out"
     result = run(ROOT, "032", source / "input.json", out, mode="deterministic")
     from docx import Document
+
     doc = Document(out / "credit-memo.docx")
     assert doc.tables[0].rows[1].cells[1].text == "120000000.00"
     assert "2.50 x" in "\n".join(p.text for p in doc.paragraphs)

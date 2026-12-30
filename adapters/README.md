@@ -4,6 +4,11 @@ No provider or cloud-host adapter is implemented in this checkpoint.
 The deterministic local runner and standalone personal-skill exporter are exercised separately.
 Selecting live mode fails clearly instead of falling back to mock success.
 
+Start with the [Copilot guide](../docs/copilot.md), [Foundry guide](../docs/guides/foundry.md),
+[AWS guide](../docs/guides/aws.md) or [Teams guide](../docs/guides/teams.md).
+The [local Node/npx launcher](../packages/cli/README.md) delegates to the Python checkout;
+it is available developer tooling rather than a provider or cloud-host adapter.
+
 | Target | Implementation | Live model evaluation | Host validation | Missing evidence |
 | --- | --- | --- | --- | --- |
 | Microsoft 365 personal skill | ZIP exporter and portable scripts | None | Unverified | Eligible tenant, installation/discovery/invocation and real output review |
