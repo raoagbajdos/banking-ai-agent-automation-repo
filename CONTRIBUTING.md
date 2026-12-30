@@ -40,3 +40,24 @@ packed local npx check with `uv run python scripts/check_npx.py` after launcher 
 
 Do not rerun the archived initial bootstrap/package-authoring scripts over existing packages;
 they deliberately refuse overwrite. Change canonical sources and regenerate only their declared derivatives.
+
+
+## Refresh generated examples and featured screenshots
+
+When changing a featured workflow, renderer, branding or native template definition, regenerate
+its completed examples and affected captures in the same PR. Do not edit expected numbers to
+match the implementation: preserve independent oracles and review calculation differences.
+
+```sh
+uv run python scripts/build_templates.py
+uv run python scripts/refresh_examples.py
+uv run banking-agent build-site --output dist/catalogue
+uv run --group browser python scripts/check_browser.py --site dist/catalogue --screenshots docs/screenshots --office-preview
+```
+
+Use a fresh site output directory when needed. Omit `--office-preview` off macOS and retain the
+previously labelled Word capture; never replace it with an unlabelled approximation. Review new
+images for clipping and readability. Capture metadata binds native and image hashes and records
+whether a view is HTML or native Quick Look. Run the export smoke checks after asset changes.
+[Template fields](templates/README.md) and [branding rules](branding/README.md) explain editable
+masters versus generated outputs. No external Office recalculation or host certification is implied.

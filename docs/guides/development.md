@@ -24,7 +24,7 @@ The private Node launcher version must match it when a new preview is prepared.
 ```text
 agents/                Canonical runtime packages and business-facing task guides
 src/banking_agents/    Python calculations, contracts, runners, renderers and exporters
-catalogue/             Active 100-entry catalogue and browser behaviour
+catalogue/             Active additive 104-entry catalogue and browser behaviour
 schemas/               Versioned contracts; generated and hand-authored sources documented
 tests/                 Independent oracles, failure paths and distribution contracts
 evals/                 Observed evaluation records and review limitations

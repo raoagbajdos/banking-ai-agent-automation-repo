@@ -12,6 +12,7 @@ import yaml
 
 from . import __version__
 from .artifacts import render_outputs
+from .branding import brand_signature, load_brand
 from .common import WorkflowError, digest, read_json, write_json
 from .contracts import Artifact, RunEvent, RunRecord
 from .credit import calculate_credit_metrics
@@ -36,12 +37,14 @@ def run(
     *,
     mode: str,
     source_dir: Path | None = None,
+    brand_path: Path | None = None,
 ):
     if mode != "deterministic":
         raise WorkflowError(
             "Live mode is unavailable: no evaluated provider adapter is configured. Select --mode deterministic for the labelled local demo."
         )
     pkg = package(root, workflow_id)
+    brand = load_brand(brand_path, root)
     manifest = yaml.safe_load((pkg / "agent.yaml").read_text())
     if manifest["status"]["implementation"] != "implemented":
         raise WorkflowError(f"Workflow {workflow_id} is not implemented")
@@ -68,6 +71,7 @@ def run(
         started_at=datetime.now(timezone.utc).isoformat(),
         duration_seconds=0.0,
         versions={
+            "brand_sha256": brand_signature(brand),
             "code": __version__,
             "workflow": manifest["version"],
             "business_definition": manifest["business_definition_version"],
@@ -109,7 +113,7 @@ def run(
                     "Requested PDF unavailable: no supported PDF converter is configured. Editable DOCX and JSON remain available."
                 )
             if workflow_id == "032":
-                render_credit_memo(result, data, template, stage / "credit-memo.docx")
+                render_credit_memo(result, data, template, stage / "credit-memo.docx", brand=brand)
                 inspect_docx(stage / "credit-memo.docx")
             else:
                 render_outputs(
@@ -119,6 +123,7 @@ def run(
                     manifest["slug"].replace("-", " ").title(),
                     manifest["outputs"],
                     stage,
+                    brand=brand,
                 )
             for artifact_path in stage.iterdir():
                 ext = artifact_path.suffix[1:]

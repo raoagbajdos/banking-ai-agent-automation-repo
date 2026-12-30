@@ -1,13 +1,14 @@
 {
   "schema_version": "1.0",
-  "run_id": "30ab87f6-35bf-4ae8-a86c-28f85bdae01c",
+  "run_id": "cac70e59-3124-4201-a3e1-d3bb286f1fa7",
   "workflow_id": "001",
   "mode": "deterministic",
   "status": "draft",
-  "started_at": "2026-12-30T15:39:19.344788+00:00",
-  "duration_seconds": 0.16406183084473014,
+  "started_at": "2026-12-30T18:14:10.195328+00:00",
+  "duration_seconds": 0.2064913189969957,
   "versions": {
-    "code": "0.1.0",
+    "brand_sha256": "d9480f373e4639beb964fdc67a52ff337461168d8a174b4b4fb2348c3f770324",
+    "code": "0.3.0",
     "workflow": "0.1.0",
     "business_definition": "fictional-reconciliation-break-triage-v1",
     "python-docx": "1.2.0",

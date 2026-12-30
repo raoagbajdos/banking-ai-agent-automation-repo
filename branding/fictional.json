@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "display_name": "Harbour Example Treasury (fictional)",
+  "short_name": "Harbour Example",
+  "logo": "assets/your-logo.png",
+  "colours": {
+    "primary": "#542963",
+    "accent": "#B35A24",
+    "text": "#30283A",
+    "background": "#FAF6FC"
+  },
+  "font_family": "Calibri",
+  "font_fallback": "Arial",
+  "footer": "Fictional training organisation · reviewer required",
+  "website": "example.invalid",
+  "contact": "Synthetic training desk"
+}

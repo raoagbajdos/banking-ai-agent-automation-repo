@@ -1,0 +1,66 @@
+[
+  {
+    "source_id": "INPUT:/observations/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/observations/0",
+    "sha256": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/events/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/events/0",
+    "sha256": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/snapshots/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/snapshots/0",
+    "sha256": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/snapshots/1",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/snapshots/1",
+    "sha256": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/actions/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/actions/0",
+    "sha256": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/observations",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/observations",
+    "sha256": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/max_observation_age_seconds",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/max_observation_age_seconds",
+    "sha256": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/reported_at",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/reported_at",
+    "sha256": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc",
+    "kind": "observed"
+  }
+]

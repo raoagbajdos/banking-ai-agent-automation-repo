@@ -33,5 +33,10 @@
     "external_action_tools_included": false
   },
   "supported_hosts": [],
-  "execution_mode": "read-only-and-draft"
+  "execution_mode": "read-only-and-draft",
+  "native_templates": {
+    "docx": "assets/template.docx",
+    "pptx": "assets/template.pptx"
+  },
+  "field_dictionary": "assets/fields.md"
 }

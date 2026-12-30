@@ -1,0 +1,50 @@
+[
+  {
+    "source_id": "INPUT:/orders/0/fills/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/orders/0/fills/0",
+    "sha256": "0c5acd049fb71cc8a91ff0f673a08106d4d6de8785227170735bb5944044b27c",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/orders/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/orders/0",
+    "sha256": "0c5acd049fb71cc8a91ff0f673a08106d4d6de8785227170735bb5944044b27c",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/max_benchmark_age_seconds",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/max_benchmark_age_seconds",
+    "sha256": "0c5acd049fb71cc8a91ff0f673a08106d4d6de8785227170735bb5944044b27c",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/orders/1/fills/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/orders/1/fills/0",
+    "sha256": "0c5acd049fb71cc8a91ff0f673a08106d4d6de8785227170735bb5944044b27c",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/orders/1",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/orders/1",
+    "sha256": "0c5acd049fb71cc8a91ff0f673a08106d4d6de8785227170735bb5944044b27c",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/orders",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/orders",
+    "sha256": "0c5acd049fb71cc8a91ff0f673a08106d4d6de8785227170735bb5944044b27c",
+    "kind": "observed"
+  }
+]

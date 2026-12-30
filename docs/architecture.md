@@ -88,7 +88,7 @@ host work. Sharing a draft is independent of deploying a conversational agent.
 
 | Capability | Observed local support | Limits |
 | --- | --- | --- |
-| Calculations and matching | Ten P0 functions; independent oracles | Synthetic definitions, pending domain review |
+| Calculations and matching | Ten P0 plus eight treasury/trading functions; independent oracles | Synthetic definitions, pending domain review |
 | DOCX / XLSX / PPTX / HTML | Generated and reopened | Full visual/pagination acceptance pending |
 | Workbook formulas | Trusted formulas with checked Python caches | External recalculation after edits unverified |
 | PDF | Explicit unavailable capability | No configured converter |
@@ -100,3 +100,29 @@ host work. Sharing a draft is independent of deploying a conversational agent.
 | External actions | Absent | Must add backend authorisation and replay protections before any effects |
 
 No default telemetry, cloud infrastructure or public artifact links are created.
+
+
+## Treasury, trading and document configuration
+
+The additive [catalogue migration](../catalogue/README.md) preserves the ordered original 100
+identities. Inventory, catalogue display and distribution checks derive their counts from active
+rows and complete packages. Independent tests require the eight new implementations and the
+measured 104 entries / 18 demos / 86 specifications.
+
+```mermaid
+flowchart LR
+    A[Strict market input contracts] --> B[Treasury or trading functions]
+    B --> C[Decimal calculations and evidence]
+    C --> D[Shared Office renderers]
+    E[Validated local JSON branding] --> D
+    D --> F[Editable files and separate run records]
+    F --> G[Labelled HTML content previews]
+```
+
+`market_inputs.py` validates developer-side inputs; `workflow_registry.py` supplies the standalone
+handler closure. Runtime modules use standard-library contracts plus documented Office libraries;
+branding adds no Pydantic/YAML/network requirement. `branding.py` validates local PNG paths,
+text and colours. `artifacts.py` and the separate credit renderer both apply the profile. Brand
+identity is recorded in run versions while financial results and review decisions remain identical.
+[Native masters](../templates/README.md) are manual editable starting points. Python and bundled
+Markdown control future output generation; editing an Office master does not change the runner.

@@ -1,0 +1,47 @@
+{
+  "synthetic": true,
+  "entity": "Northbridge Components Ltd (fictional)",
+  "as_of": "2026-12-30",
+  "currency": "GBP",
+  "unit": "ones",
+  "reported_at": "2026-12-30T09:00:00Z",
+  "prepared_by": "Synthetic analyst",
+  "reviewer": "Pending accountable reviewer",
+  "reference_number": "SYNTHETIC-TRAINING",
+  "aggregation_rule": "account-only",
+  "cutoff": "2026-12-30T17:00:00Z",
+  "max_balance_age_seconds": 3600,
+  "accounts": [
+    {
+      "id": "A1",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "currency": "GBP",
+      "buffer": "90.00",
+      "undrawn_facility": "1000.00"
+    }
+  ],
+  "balances": [],
+  "flows": [
+    {
+      "id": "F1",
+      "account_id": "A1",
+      "at": "2026-12-30T10:00:00Z",
+      "amount": "30.00",
+      "included_in_balance": false
+    },
+    {
+      "id": "F2",
+      "account_id": "A1",
+      "at": "2026-12-30T11:00:00Z",
+      "amount": "-50.00",
+      "included_in_balance": false
+    },
+    {
+      "id": "F-ALREADY",
+      "account_id": "A1",
+      "at": "2026-12-30T08:30:00Z",
+      "amount": "10.00",
+      "included_in_balance": true
+    }
+  ]
+}

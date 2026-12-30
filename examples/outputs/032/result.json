@@ -157,13 +157,14 @@
     "Requested PDF unavailable: no supported PDF converter is configured. Editable DOCX and JSON remain available."
   ],
   "entries": [],
+  "tables": [],
   "review_required": true,
   "artifacts": [
     {
       "name": "credit-memo.docx",
       "format": "docx",
       "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-      "sha256": "a6ebc422d21240ac0c7fa45cf13b687eda6f8bd9e25e8f6cdcb7bcb858e4da22"
+      "sha256": "3027651edffcadbb7f601e854e5407cf93e9f1bb32a0cdc4368579dc216dcd47"
     }
   ]
 }

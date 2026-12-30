@@ -63,6 +63,21 @@ class Entry(Contract):
 
 
 @dataclass(kw_only=True)
+class TableRow(Contract):
+    values: list[str | None]
+    source_ids: list[str]
+    formulas: dict[str, str] = field(default_factory=dict)
+
+
+@dataclass(kw_only=True)
+class Table(Contract):
+    name: str
+    columns: list[str]
+    numeric_columns: list[int]
+    rows: list[TableRow] = field(default_factory=list)
+
+
+@dataclass(kw_only=True)
 class Result(Contract):
     schema_version: Literal["1.0"] = "1.0"
     workflow_id: str
@@ -75,6 +90,7 @@ class Result(Contract):
     evidence: list[Evidence]
     limitations: list[str]
     entries: list[Entry] = field(default_factory=list)
+    tables: list[Table] = field(default_factory=list)
     review_required: Literal[True] = True
     artifacts: list[Artifact] = field(default_factory=list)
 

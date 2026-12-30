@@ -235,13 +235,14 @@
       ]
     }
   ],
+  "tables": [],
   "review_required": true,
   "artifacts": [
     {
       "name": "draft.xlsx",
       "format": "xlsx",
       "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "sha256": "e53b75df31eea86530cc91bbcb4126ab188b4536df992b85a5be4cdedcedf641"
+      "sha256": "96f95a93c0937f2b3b3ee53a049e35b988d2713227c9930d72d770d9c1e5dbf4"
     }
   ]
 }

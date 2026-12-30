@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0 — treasury, trading, templates and branding preview, 2026-12-30
+
+- Implemented four existing treasury workflows and four P1 trading workflows with strict contracts,
+  Decimal calculations, original synthetic fixtures and independent domain assertions.
+- Migrated the catalogue additively: original ordered core preserved; 104 entries, 18 deterministic
+  demos and 86 specifications. Counts in inventory, browser and distribution checks are derived.
+- Added 33 editable Office masters, field dictionaries, completed examples and a template gallery.
+- Added validated local JSON branding across all renderers, catalogue, exports and standalone runner.
+- Expanded portable dependency closure and native-content preview/capture tooling; documented
+  editable-master boundaries and honest HTML versus native Office preview limitations.
+- No live model, new host integration, domain approval or external Office recalculation is claimed.
+
 ## 0.2.0 — repository and documentation preview, 2026-12-30
 
 - Consolidated original design material under docs/design, preserving the 0.1.0 archives.

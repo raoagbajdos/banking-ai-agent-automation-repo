@@ -1,0 +1,11 @@
+{
+  "fixture_status": "independently-authored-original-synthetic-oracle",
+  "metrics": {
+    "A1_opening_available": "100.00",
+    "A1_restricted_cash": "30.00",
+    "A1_inflows": "30.00",
+    "A1_outflows": "50.00",
+    "A1_projected_cash": "80.00",
+    "A1_buffer_headroom": "-10.00"
+  }
+}

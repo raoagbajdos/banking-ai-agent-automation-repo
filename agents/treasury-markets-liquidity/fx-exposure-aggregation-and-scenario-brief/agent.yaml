@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "id": "085",
+  "slug": "fx-exposure-aggregation-and-scenario-brief",
+  "version": "0.3.0",
+  "business_definition_version": "original-synthetic-v1",
+  "department": "Treasury, markets & liquidity",
+  "status": {
+    "implementation": "implemented",
+    "offline_validation": "pending",
+    "live_model_validation": "not-tested",
+    "domain_review": "pending",
+    "host_validation": {}
+  },
+  "contracts": {
+    "input": "input.schema.json",
+    "output": "output.schema.json"
+  },
+  "instructions": "instruction.md",
+  "skill": "SKILL.md",
+  "template": "assets/document-template.md",
+  "required_tools": [
+    "fx_scenarios",
+    "render_outputs"
+  ],
+  "outputs": [
+    "xlsx",
+    "pptx"
+  ],
+  "review": {
+    "required": true,
+    "owner": "Treasury determines hedge decisions and executes trades through authorised systems.",
+    "external_action_tools_included": false
+  },
+  "supported_hosts": [],
+  "execution_mode": "read-only-and-draft",
+  "native_templates": {
+    "xlsx": "assets/template.xlsx",
+    "pptx": "assets/template.pptx"
+  },
+  "field_dictionary": "assets/fields.md"
+}

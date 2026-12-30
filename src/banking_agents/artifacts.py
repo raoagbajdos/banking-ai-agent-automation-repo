@@ -1,6 +1,7 @@
 """Local Office/HTML renderers. User strings never become formulas or hyperlinks."""
 
 import html
+import re
 import textwrap
 from collections import defaultdict
 from decimal import Decimal
@@ -14,6 +15,7 @@ from pptx.dml.color import RGBColor
 from pptx.util import Inches as SlideInches
 from pptx.util import Pt as SlidePt
 
+from .branding import apply_docx_brand, brand_footer, brand_html_header, css_brand, load_brand
 from .common import WorkflowError
 
 LABEL = "SYNTHETIC • DRAFT • DETERMINISTIC"
@@ -32,7 +34,7 @@ def sections(result, template):
     return [(heading, groups[heading]) for heading in headings]
 
 
-def render_docx(result, data, template, title, path):
+def render_docx(result, data, template, title, path, brand=None):
     doc = Document()
     section = doc.sections[0]
     section.left_margin = section.right_margin = Inches(0.7)
@@ -45,6 +47,9 @@ def render_docx(result, data, template, title, path):
     doc.add_heading(title, 0)
     doc.add_paragraph(result.subject, "Subtitle")
     doc.add_paragraph(f"As of {data['as_of']} • {data['currency']} • {data['unit']}")
+    doc.add_paragraph(
+        f"Prepared by: {data.get('prepared_by', 'not supplied')} | Reviewer: {data.get('reviewer', 'pending')} | Reference: {data.get('reference_number', 'not supplied')}"
+    )
     for heading, lines in sections(result, template):
         doc.add_heading(heading, 1)
         for line in lines or ["No items in this section for the supplied fixture."]:
@@ -94,6 +99,7 @@ def render_docx(result, data, template, title, path):
     doc.add_paragraph(
         "Reviewer: pending. Validate source identity, definitions, computations and outstanding issues before use."
     )
+    apply_docx_brand(doc, brand)
     doc.save(path)
     reopened = Document(path)
     if not reopened.tables:
@@ -165,19 +171,65 @@ def spreadsheet_plan(result, data):
             "total_exposure": f'=SUMIF(Inputs!C2:C{end},"exposure",Inputs!B2:B{end})',
             "service_incidents": f'=SUMIF(Inputs!C2:C{end},"incidents",Inputs!B2:B{end})',
         }
+    elif workflow_id == "101":
+        for i, component in enumerate(data["components"]):
+            add(component["id"], component["amount"], component["category"], f"/components/{i}")
+        end = len(rows) + 1
+        reported = add("reported_pnl", data["reported_pnl"], "reported", "/reported_pnl")
+        formulas = {
+            "reported_pnl": f"={reported}",
+            "component_sum": f"=SUM(Inputs!B2:B{end})",
+            "fees": f'=SUMIF(Inputs!C2:C{end},"fees",Inputs!B2:B{end})',
+            "unexplained_residual": "=B2-B3",
+        }
+    elif result.tables:
+
+        def flatten(node, pointer=""):
+            if isinstance(node, dict):
+                for key, value in node.items():
+                    flatten(value, pointer + "/" + key)
+            elif isinstance(node, list):
+                for i, value in enumerate(node):
+                    flatten(value, pointer + "/" + str(i))
+            elif isinstance(node, str) and re.fullmatch(r"-?[0-9]+(?:\.[0-9]+)?", node):
+                add(pointer, node, "supplied", pointer)
+
+        flatten(data)
     return rows, formulas
 
 
-def render_xlsx(result, data, path):
+def render_xlsx(result, data, path, brand=None, template_mode=False):
+    brand = brand or load_brand()
     rows, formulas = spreadsheet_plan(result, data)
     with xlsxwriter.Workbook(
         str(path), {"strings_to_formulas": False, "strings_to_urls": False}
     ) as book:
         head = book.add_format(
-            {"bold": True, "bg_color": "#153C57", "font_color": "white", "text_wrap": True}
+            {
+                "bold": True,
+                "bg_color": brand["colours"]["primary"],
+                "font_color": "white",
+                "text_wrap": True,
+                "font_name": brand.get("_font", brand["font_family"]),
+            }
         )
-        wrap = book.add_format({"text_wrap": True, "valign": "top"})
-        num = book.add_format({"num_format": "0.00"})
+        wrap = book.add_format(
+            {
+                "text_wrap": True,
+                "valign": "top",
+                "font_name": brand.get("_font", brand["font_family"]),
+                "font_color": brand["colours"]["text"],
+            }
+        )
+        num = book.add_format(
+            {
+                "num_format": "#,##0.00;[Red](#,##0.00)",
+                "font_name": brand.get("_font", brand["font_family"]),
+            }
+        )
+        book.set_properties(
+            {"author": brand["display_name"], "title": result.subject + " — " + LABEL}
+        )
 
         def sheet(name, headers):
             s = book.add_worksheet(name)
@@ -187,8 +239,9 @@ def render_xlsx(result, data, path):
             s.set_landscape()
             s.fit_to_pages(1, 0)
             s.repeat_rows(0)
-            s.set_header("&LBanking Agent Kit&R" + LABEL)
-            s.set_footer("&LAccountable reviewer required&RPage &P")
+            s.set_header("&L" + brand["short_name"].replace("&", "&&") + "&R" + LABEL)
+            s.set_footer("&L" + brand["footer"].replace("&", "&&") + "&RPage &P")
+            s.set_row(0, 36)
             return s
 
         metrics = sheet("Metrics", ["Measure", "Value", "Unit", "Formula definition", "Evidence"])
@@ -196,7 +249,10 @@ def render_xlsx(result, data, path):
             metrics.write_string(i, 0, m.name)
             if m.name in formulas:
                 cached = float(m.value) if m.value is not None else "UNAVAILABLE"
-                metrics.write_formula(i, 1, formulas[m.name], num, cached)
+                formula = formulas[m.name]
+                if template_mode:
+                    formula = f'=IF(COUNT(Inputs!B2:B{len(rows) + 1})={len(rows)},{formula[1:]},"UNAVAILABLE")'
+                metrics.write_formula(i, 1, formula, num, cached)
             elif m.value is not None:
                 metrics.write_number(i, 1, float(m.value), num)
             else:
@@ -207,7 +263,10 @@ def render_xlsx(result, data, path):
         )
         for i, (key, value, group, pointer) in enumerate(rows, 1):
             inputs.write_string(i, 0, key)
-            inputs.write_number(i, 1, float(value), num)
+            if template_mode or value is None:
+                inputs.write_blank(i, 1, None, num)
+            else:
+                inputs.write_number(i, 1, float(value), num)
             inputs.write_string(i, 2, group)
             inputs.write_string(i, 3, pointer)
         register = sheet("Register", ["Section", "Item", "Detail", "Evidence"])
@@ -237,6 +296,88 @@ def render_xlsx(result, data, path):
         for i, text in enumerate(result.limitations, 4):
             notes.write_row(i, 0, ["Limitation", text])
             notes.set_row(i, 45)
+        notes.write_row(len(result.limitations) + 5, 0, ["Organisation", brand["display_name"]])
+        notes.write_row(
+            len(result.limitations) + 6,
+            0,
+            [
+                "Report / reviewer",
+                f"{data.get('reference_number', 'not supplied')} / {data.get('reviewer', 'pending')}",
+            ],
+        )
+        notes.write_row(
+            len(result.limitations) + 7,
+            0,
+            [
+                "Customisation",
+                "Downloaded native templates are editable working documents. Python and section definitions control future runs; editing a native copy does not change the renderer.",
+            ],
+        )
+        if brand.get("_logo_path"):
+            notes.insert_image("D2", brand["_logo_path"], {"x_scale": 0.5, "y_scale": 0.5})
+        calculations = sheet(
+            "Calculations",
+            ["Metric", "Formula / definition", "Displayed result", "Source references"],
+        )
+        for i, m in enumerate(result.metrics, 1):
+            calculations.write_row(
+                i,
+                0,
+                [
+                    m.name,
+                    m.formula,
+                    m.value if m.value is not None else "UNAVAILABLE",
+                    ", ".join(m.source_ids),
+                ],
+            )
+        for schedule in result.tables:
+            if len(schedule.name) > 31 or re.search(r"[\[\]:*?/\\]", schedule.name):
+                raise WorkflowError("Unsafe schedule name")
+            s = sheet(schedule.name, schedule.columns + ["Evidence"])
+            for i, row in enumerate(schedule.rows, 1):
+                for j, value in enumerate(row.values):
+                    if str(j) in row.formulas:
+                        formula = row.formulas[str(j)]
+                        if template_mode and not formula.startswith("=IF("):
+                            refs = sorted(set(re.findall(r"\b[A-Z]+[0-9]+\b", formula)))
+                            if refs:
+                                formula = f'=IF(COUNT({",".join(refs)})={len(refs)},{formula[1:]},"UNAVAILABLE")'
+                        if (
+                            not formula.startswith("=")
+                            or "[" in formula
+                            or "HYPERLINK" in formula.upper()
+                        ):
+                            raise WorkflowError("Unsafe generated formula")
+                        s.write_formula(
+                            i, j, formula, num, float(value) if value is not None else "UNAVAILABLE"
+                        )
+                    elif j in schedule.numeric_columns:
+                        if value is None:
+                            s.write_blank(i, j, None, num)
+                        else:
+                            s.write_number(i, j, float(value), num)
+                    else:
+                        s.write_string(i, j, value if value is not None else "UNAVAILABLE")
+                s.write_string(i, len(schedule.columns), ", ".join(row.source_ids))
+                s.set_row(i, 45)
+            s.autofilter(0, 0, max(1, len(schedule.rows)), len(schedule.columns) - 1)
+        for worksheet in book.worksheets():
+            worksheet.print_area(0, 0, max(worksheet.dim_rowmax or 0, 1), worksheet.dim_colmax or 1)
+        if rows:
+            inputs.data_validation(
+                1,
+                1,
+                len(rows),
+                1,
+                {
+                    "validate": "decimal",
+                    "criteria": "between",
+                    "minimum": -9999999999999,
+                    "maximum": 9999999999999,
+                    "input_title": "Supplied value",
+                    "input_message": "Keep units, date, sign and evidence; blank is unavailable.",
+                },
+            )
     inspect_xlsx(path, result)
 
 
@@ -256,7 +397,8 @@ def inspect_xlsx(path, result):
     cached.close()
 
 
-def render_pptx(result, data, template, title, path):
+def render_pptx(result, data, template, title, path, brand=None, template_mode=False):
+    brand = brand or load_brand()
     prs = Presentation()
     prs.slide_width, prs.slide_height = SlideInches(13.333), SlideInches(7.5)
     chunks = [
@@ -264,8 +406,10 @@ def render_pptx(result, data, template, title, path):
             "Draft overview",
             [
                 result.subject,
+                brand["display_name"],
                 f"As of {data['as_of']} | {data['currency']} | {data['unit']}",
                 "Accountable reviewer required; no approval or external action.",
+                f"Prepared by {data.get('prepared_by', 'not supplied')}; reviewer {data.get('reviewer', 'pending')}; ref {data.get('reference_number', 'not supplied')}",
             ],
         )
     ]
@@ -290,6 +434,10 @@ def render_pptx(result, data, template, title, path):
         ]
         for start in range(0, len(lines), 8):
             slide = prs.slides.add_slide(prs.slide_layouts[6])
+            slide.background.fill.solid()
+            slide.background.fill.fore_color.rgb = RGBColor.from_string(
+                brand["colours"]["background"][1:]
+            )
 
             def box(x, y, w, h, text, size, color, bold=False, *, target_slide=slide):
                 tf = target_slide.shapes.add_textbox(
@@ -300,25 +448,145 @@ def render_pptx(result, data, template, title, path):
                     p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
                     p.text = line
                     p.font.size = SlidePt(size)
+                    p.font.name = brand.get("_font", brand["font_family"])
                     p.font.bold = bold
                     p.font.color.rgb = RGBColor.from_string(color)
                     p.space_after = SlidePt(8)
 
-            box(0.5, 0.2, 12.3, 0.4, LABEL, 12, "557080", True)
-            box(0.5, 0.8, 12.3, 0.8, heading, 30, "153C57", True)
-            box(0.6, 1.8, 12.1, 4.8, "\n".join(lines[start : start + 8]), 18, "253747")
+            box(
+                0.5,
+                0.2,
+                11.4,
+                0.4,
+                brand["short_name"] + " / " + LABEL,
+                11,
+                brand["colours"]["accent"][1:],
+                True,
+            )
+            box(0.5, 0.8, 12.3, 0.8, heading, 30, brand["colours"]["primary"][1:], True)
+            box(
+                0.6,
+                1.8,
+                12.1,
+                4.8,
+                "\n".join(lines[start : start + 8]),
+                18,
+                brand["colours"]["text"][1:],
+            )
+            if brand.get("_logo_path"):
+                slide.shapes.add_picture(
+                    brand["_logo_path"], SlideInches(12), SlideInches(0.15), width=SlideInches(0.8)
+                )
             box(
                 0.5,
                 7.0,
                 12.3,
                 0.3,
-                f"Banking Agent Kit | Workflow {result.workflow_id} | {len(prs.slides)}",
+                f"{brand['short_name']} | Workflow {result.workflow_id} | {len(prs.slides)} | {brand['footer'][:80]}",
                 10,
                 "557080",
             )
             slide.notes_slide.notes_text_frame.text = (
                 title + "\n" + "\n".join(lines[start : start + 8])
             )
+    # Native editable summary table and chart, with source/definition notes.
+    slide = prs.slides.add_slide(prs.slide_layouts[5])
+    slide.shapes.title.text = "Validated figures — " + data["currency"] + " (not additive)"
+    selected = [m for m in result.metrics if m.value is not None and m.unit == data["currency"]][:4]
+    t = slide.shapes.add_table(
+        min(len(result.metrics), 6) + 1,
+        3,
+        SlideInches(0.5),
+        SlideInches(1.7),
+        SlideInches(6),
+        SlideInches(3.8),
+    ).table
+    for cell, label in zip(t.rows[0].cells, ["Measure", "Value", "Unit"], strict=True):
+        cell.text = label
+    for row, m in zip(list(t.rows)[1:], result.metrics[:6], strict=True):
+        for cell, value in zip(row.cells, [m.name, m.value or "UNAVAILABLE", m.unit], strict=True):
+            cell.text = value
+    if selected:
+        from pptx.chart.data import CategoryChartData
+        from pptx.enum.chart import XL_CHART_TYPE
+
+        chart = CategoryChartData()
+        chart.categories = [m.name.replace("_", " ") for m in selected]
+        chart.add_series(data["currency"], [float(m.value) for m in selected])
+        slide.shapes.add_chart(
+            XL_CHART_TYPE.COLUMN_CLUSTERED,
+            SlideInches(7),
+            SlideInches(1.7),
+            SlideInches(5.7),
+            SlideInches(4.4),
+            chart,
+        )
+    slide.notes_slide.notes_text_frame.text = (
+        LABEL
+        + "\n"
+        + "\n".join(f"{m.name}: {m.formula}; sources {m.source_ids}" for m in result.metrics[:6])
+    )
+    if template_mode and not selected and result.metrics:
+        from pptx.chart.data import CategoryChartData
+        from pptx.enum.chart import XL_CHART_TYPE
+
+        chart = CategoryChartData()
+        chart.categories = [m.name for m in result.metrics[:4]]
+        chart.add_series("Complete validated input data", [None] * len(chart.categories))
+        slide.shapes.add_chart(
+            XL_CHART_TYPE.COLUMN_CLUSTERED,
+            SlideInches(7),
+            SlideInches(1.7),
+            SlideInches(5.7),
+            SlideInches(4.4),
+            chart,
+        )
+    summary = prs.slides[-1]
+    tf = summary.shapes.add_textbox(
+        SlideInches(0.5), SlideInches(0.15), SlideInches(11), SlideInches(0.35)
+    ).text_frame
+    tf.text = brand["short_name"] + " / " + LABEL
+    tf.paragraphs[0].font.size = SlidePt(10)
+    tf = summary.shapes.add_textbox(
+        SlideInches(0.5), SlideInches(7), SlideInches(12), SlideInches(0.3)
+    ).text_frame
+    tf.text = brand["footer"][:100] + " | Banking Agent Kit"
+    tf.paragraphs[0].font.size = SlidePt(9)
+    if brand.get("_logo_path"):
+        summary.shapes.add_picture(
+            brand["_logo_path"], SlideInches(12), SlideInches(0.15), width=SlideInches(0.8)
+        )
+    for slide in prs.slides:
+        slide.background.fill.solid()
+        slide.background.fill.fore_color.rgb = RGBColor.from_string(
+            brand["colours"]["background"][1:]
+        )
+        for shape in slide.shapes:
+            if shape.has_table:
+                for ri, row in enumerate(shape.table.rows):
+                    for cell in row.cells:
+                        cell.fill.solid()
+                        cell.fill.fore_color.rgb = RGBColor.from_string(
+                            brand["colours"]["primary" if ri == 0 else "background"][1:]
+                        )
+                        for p in cell.text_frame.paragraphs:
+                            p.font.size = SlidePt(12)
+                            p.font.name = brand.get("_font", brand["font_family"])
+                            p.font.color.rgb = RGBColor.from_string(
+                                "FFFFFF" if ri == 0 else brand["colours"]["text"][1:]
+                            )
+            if shape.has_chart:
+                for series in shape.chart.series:
+                    series.format.fill.solid()
+                    series.format.fill.fore_color.rgb = RGBColor.from_string(
+                        brand["colours"]["accent"][1:]
+                    )
+            if shape.has_text_frame:
+                for p in shape.text_frame.paragraphs:
+                    p.font.name = brand.get("_font", brand["font_family"])
+                    if shape == slide.shapes.title:
+                        p.font.color.rgb = RGBColor.from_string(brand["colours"]["primary"][1:])
+    prs.core_properties.author = brand["display_name"]
     prs.save(path)
     reopened = Presentation(path)
     for slide in reopened.slides:
@@ -332,10 +600,12 @@ def render_pptx(result, data, template, title, path):
                 raise WorkflowError("Slide shape exceeds slide bounds")
 
 
-def render_html(result, data, template, title, path):
+def render_html(result, data, template, title, path, brand=None):
+    brand = brand or load_brand()
     esc = html.escape
     body = [
-        f"<h1>{esc(title)}</h1><p>{LABEL}</p><p>{esc(result.subject)} • {esc(data['as_of'])}</p>"
+        brand_html_header(brand),
+        f"<h1>{esc(title)}</h1><p>{LABEL}</p><p>{esc(result.subject)} • {esc(data['as_of'])}</p>",
     ]
     for heading, lines in sections(result, template):
         body.append(
@@ -360,7 +630,13 @@ def render_html(result, data, template, title, path):
         '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>'
         + esc(title)
         + "</title><style>body{max-width:65em;margin:3em auto;font:18px/1.6 system-ui;padding:1em;color:#153c57}li{margin:.6em 0}</style>"
+        + "<style>"
+        + css_brand(brand)
+        + "</style>"
         + "".join(body)
+        + "<footer>"
+        + esc(brand_footer(brand))
+        + "</footer>"
         + "</html>"
     )
 
@@ -368,12 +644,12 @@ def render_html(result, data, template, title, path):
 RENDERERS = {"docx": render_docx, "pptx": render_pptx, "html": render_html}
 
 
-def render_outputs(result, data, template, title, formats, directory):
+def render_outputs(result, data, template, title, formats, directory, brand=None):
     for fmt in formats:
         if fmt == "json":
             continue
         path = directory / f"draft.{fmt}"
         if fmt == "xlsx":
-            render_xlsx(result, data, path)
+            render_xlsx(result, data, path, brand=brand)
         else:
-            RENDERERS[fmt](result, data, template, title, path)
+            RENDERERS[fmt](result, data, template, title, path, brand=brand)

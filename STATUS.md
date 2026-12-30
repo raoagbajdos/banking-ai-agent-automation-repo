@@ -1,18 +1,49 @@
 # Actual status
 
 Started 2026-12-30. This is an implementation in progress, not a release of 100 runnable agents.
-Current source/package preview: **0.2.0**. The repository/documentation refresh is complete;
-the remaining product milestones below are unchanged.
+Current source/package preview: **0.3.0**. Treasury/trading implementation is complete;
+final distribution checks and the authorised feature-branch push are in progress.
 
 | Dimension | Observed state |
 | --- | --- |
-| Catalogue | 100 supplied specifications; ten departments |
-| Implementation | Ten P0 deterministic demos implemented; remaining 90 catalogue-only |
-| Offline validation | 128 Python tests; ten own-fixture and isolated ZIP runs passed |
-| Live model evaluations | 0 |
+| Catalogue | 104 specifications; 11 departments; ordered original 100 identities preserved |
+| Implementation | 18 deterministic demos; 86 catalogue-only specifications |
+| Native documents | 33 editable masters, 18 field dictionaries, completed own-fixture examples |
+| Offline validation | 232 Python tests, 4 Node tests, 18 normal-fixture evaluations; 22 isolated ZIP/brand runs |
+| Live model evaluations | 0 provider/model combinations |
 | Domain review | Pending; no banking specialist supplied |
-| Host integration | No tenant/cloud/developer-host installation exercised |
+| Host integration | 0 tenant/cloud/developer-host installations exercised |
 | First-use observation | No non-engineer tester available; ten-minute target unmeasured |
+
+## 0.3.0 treasury/trading verification
+
+Implemented **081, 082, 085, 090, 101, 102, 103, 104**, alongside the original ten P0 demos.
+New trading entries are P1; existing 090 remains P2. Priority and implementation status are separate.
+The [task guide](docs/guides/treasury-trading.md) contains input contracts, output links and exact commands.
+
+- All 18 normal fixtures passed independent metric evaluation, with hashes and observed durations
+  in `evals/offline-results.json`. Synthetic snapshots are supplied records, not invented upstream runs.
+- Native DOCX/XLSX/PPTX files reopened, workbook formula caches checked and editable tables/charts
+  inspected structurally. Blank masters preserve missing values as unavailable rather than zero.
+- Default and fictional profiles produce identical financial results for every implemented workflow.
+  Tests cover long names, absent optional logos, path traversal and text/HTML/formula escaping.
+- Eleven actual local screenshots captured with Chrome/Playwright and macOS Quick Look. Four new
+  document images are explicitly labelled HTML views parsed from native contents. Source and image
+  hashes, parser version, viewport and source slide are recorded in `docs/screenshots/capture.json`.
+- Representative liquidity, P&L, committee-slide, branding and catalogue images inspected for clipping
+  and readability. This is not full native Office pagination/font acceptance or external recalculation.
+- `make check`: Ruff lint/format, local Markdown links/images, **232 Python tests**, **4 Node tests**,
+  39 generated schemas and all 104 catalogue IDs / 18 packages passed.
+- `scripts/smoke_exports.py`: **22 isolated runs passed** with only documented Office libraries:
+  all 18 default ZIPs, custom-brand ZIPs for 081/101, and explicit standalone brand overrides for
+  those two default ZIPs. Native masters, dictionaries, branding, LICENSE and NOTICE are present.
+- `scripts/check_npx.py`: private 0.3.0 tarball passed actual offline npx inventory and credit output
+  checks outside the checkout, with an empty npm cache. Nothing was published to npm.
+- Source/wheel build and clean-wheel verification are the final pending distribution checks.
+
+Limits: credit memo 032 remains partial because requested PDF conversion is unavailable. Native
+files remain usable. No new Copilot, Foundry, AWS, Teams or MCP integration is claimed. Platform
+guides and local private npx remain honest extension routes; no npm publication occurred.
 
 ## 0.2.0 repository and documentation verification
 
@@ -37,7 +68,7 @@ the remaining product milestones below are unchanged.
 The CI definition includes quality checks and Python 3.10/3.12 jobs; it has not run on GitHub.
 No cloud SDK, hosted agent, Teams publication, Copilot installation or live model is verified.
 
-Implemented IDs: **001, 008, 012, 021, 022, 027, 031, 032, 033, 091**.
+Historical 0.2.0 implemented IDs: **001, 008, 012, 021, 022, 027, 031, 032, 033, 091**.
 Each has its own input/output contract, normal/difficult fixture, independent expected metrics,
 business rules, package instructions and actual generated artifacts under `examples/outputs/<id>`.
 DOCX, XLSX, PPTX and HTML formats follow each task. Credit memo 032 correctly reports partial
@@ -59,7 +90,7 @@ These record the earlier milestone; current source verification is above.
 
 Milestone A is an implemented engineering slice. Milestone B's ten local demonstrations,
 catalogue and exporter are implemented and locally checked; tenant/domain/non-engineer acceptance
-remains pending. C and D are unimplemented. E has community documentation, local builds,
+remains pending. C remains unimplemented; D now includes the eight-workflow engineering batch above. E has community documentation, local builds,
 versioned assets and clean-source checks; full release acceptance and public publication remain incomplete.
 
 Next actionable work: complete document layout/recalculation review, then milestone C's narrow

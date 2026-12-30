@@ -1,0 +1,10 @@
+{
+  "fixture_status": "independently-authored-original-synthetic-oracle",
+  "metrics": {
+    "snapshot_P1": "125.00",
+    "snapshot_R1": "10.00",
+    "observation_count": "1.00",
+    "stale_observation_count": "0.00",
+    "conflicting_topic_count": "0.00"
+  }
+}

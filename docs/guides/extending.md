@@ -27,6 +27,8 @@ to make a changed formula pass. Calculate the independent expected values from t
 | P0 typed inputs | [inputs.py](../../src/banking_agents/inputs.py) |
 | Credit calculation and CSV/term reconciliation | [credit.py](../../src/banking_agents/credit.py) |
 | Other P0 business functions and dispatch | [workflows.py](../../src/banking_agents/workflows.py) |
+| Treasury/trading input models | [market_inputs.py](../../src/banking_agents/market_inputs.py) |
+| Treasury and trading functions | [treasury.py](../../src/banking_agents/treasury.py), [trading.py](../../src/banking_agents/trading.py) |
 | Structured results, evidence, events | [contracts.py](../../src/banking_agents/contracts.py) |
 | Shared Office/HTML renderers | [artifacts.py](../../src/banking_agents/artifacts.py) |
 | Credit Word renderer | [render.py](../../src/banking_agents/render.py) |
@@ -51,15 +53,16 @@ hand-authored. Edit them deliberately; the generator does not replace them.
 
 ## Implement another catalogue entry
 
-Use one of the existing 90 unimplemented IDs from [the active catalogue](../../catalogue/catalogue.json).
-The validator preserves all 100 identities; adding a 101st entry requires an explicit catalogue migration.
+Use one of the remaining 86 unimplemented IDs from [the active catalogue](../../catalogue/catalogue.json).
+The validator preserves the ordered original 100 identities. The [additive migration](../../catalogue/README.md)
+permits validated new IDs without renumbering that immutable core.
 
 1. Define a distinct objective, named reviewer, source permissions and editable deliverable.
 2. Create `agents/<department-slug>/<catalogue-slug>/` with all files required by
    [the acceptance contract](../../ACCEPTANCE_CRITERIA.md).
 3. Add a strict input model, a bounded business function, source-linked entries/metrics and
    an explicit handler. Add original normal/difficult fixtures with independently derived expectations.
-4. Register the handler in `HANDLERS` and the input model in `INPUTS`, using the stable ID.
+4. Register the handler through `workflow_registry.py` and the input model through `input_registry.py`, using the stable ID.
    The credit route 032 is intentionally separate because it reconciles distinct source files.
 5. Declare actual implemented function names in `agent.yaml`; nonexistent functions fail validation.
    Keep supported hosts empty until that exact host route is exercised.
@@ -110,3 +113,7 @@ uv run python scripts/smoke_exports.py
 
 Review actual documents and keep implementation, offline, model, domain and host statuses separate.
 See [contributing](../../CONTRIBUTING.md) for the PR evidence expected from each contributor.
+
+For native-master, branding and featured-renderer changes, follow the regeneration procedure in
+[CONTRIBUTING.md](../../CONTRIBUTING.md). [Templates](../../templates/README.md) are editable
+manual starting points; future outputs use Python renderers and the selected JSON brand profile.

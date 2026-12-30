@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "101",
+  "status": "draft",
+  "mode": "deterministic",
+  "synthetic": true,
+  "subject": "Northbridge Components Ltd (fictional)",
+  "metrics": [
+    {
+      "name": "reported_pnl",
+      "value": "125.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "supplied reported desk P&L",
+      "source_ids": [
+        "INPUT:/reported_pnl",
+        "INPUT:/reported_source_ref"
+      ],
+      "reason": null
+    },
+    {
+      "name": "component_sum",
+      "value": "120.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "sum signed approved components",
+      "source_ids": [
+        "INPUT:/components"
+      ],
+      "reason": null
+    },
+    {
+      "name": "fees",
+      "value": "-10.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "sum components with category fees; signed P&L convention",
+      "source_ids": [
+        "INPUT:/components"
+      ],
+      "reason": null
+    },
+    {
+      "name": "unexplained_residual",
+      "value": "5.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "reported P&L - component sum",
+      "source_ids": [
+        "INPUT:/reported_pnl",
+        "INPUT:/components"
+      ],
+      "reason": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "residual_tolerance",
+      "status": "warning",
+      "detail": "Absolute unexplained residual compared with supplied tolerance; no cause inferred",
+      "source_ids": [
+        "INPUT:/reported_pnl",
+        "INPUT:/components",
+        "INPUT:/residual_tolerance"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "source_id": "INPUT:/components/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/components/0",
+      "sha256": "7f2d1fa0560ce08d75286e4da9de165025586f30480a03a337883c2b2f05f7ea",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/components/1",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/components/1",
+      "sha256": "7f2d1fa0560ce08d75286e4da9de165025586f30480a03a337883c2b2f05f7ea",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/components/2",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/components/2",
+      "sha256": "7f2d1fa0560ce08d75286e4da9de165025586f30480a03a337883c2b2f05f7ea",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/reported_pnl",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/reported_pnl",
+      "sha256": "7f2d1fa0560ce08d75286e4da9de165025586f30480a03a337883c2b2f05f7ea",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/reported_source_ref",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/reported_source_ref",
+      "sha256": "7f2d1fa0560ce08d75286e4da9de165025586f30480a03a337883c2b2f05f7ea",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/components",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/components",
+      "sha256": "7f2d1fa0560ce08d75286e4da9de165025586f30480a03a337883c2b2f05f7ea",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/residual_tolerance",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/residual_tolerance",
+      "sha256": "7f2d1fa0560ce08d75286e4da9de165025586f30480a03a337883c2b2f05f7ea",
+      "kind": "observed"
+    }
+  ],
+  "limitations": [
+    "Original synthetic deterministic demonstration; no live model evaluation.",
+    "Draft for accountable human review; no external action or approval tools.",
+    "Domain review pending; no host integration has been exercised.",
+    "Reconciles supplied approved components only; no independent book valuation, Greek attribution or trade booking."
+  ],
+  "entries": [
+    {
+      "category": "Approved components",
+      "item": "C1",
+      "detail": "100.00 GBP; supplied note: Original supplied explanation for C1 [SYNTHETIC-PNL-C1]",
+      "source_ids": [
+        "INPUT:/components/0"
+      ]
+    },
+    {
+      "category": "Approved components",
+      "item": "C2",
+      "detail": "30.00 GBP; supplied note: Original supplied explanation for C2 [SYNTHETIC-PNL-C2]",
+      "source_ids": [
+        "INPUT:/components/1"
+      ]
+    },
+    {
+      "category": "Approved components",
+      "item": "C3",
+      "detail": "-10.00 GBP; supplied note: Original supplied explanation for C3 [SYNTHETIC-PNL-C3]",
+      "source_ids": [
+        "INPUT:/components/2"
+      ]
+    },
+    {
+      "category": "Residual review",
+      "item": "Unexplained",
+      "detail": "Residual 5.00; supplied tolerance 2.00; reviewer investigates; no valuation attribution invented",
+      "source_ids": [
+        "INPUT:/reported_pnl",
+        "INPUT:/components",
+        "INPUT:/residual_tolerance"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "name": "PnL bridge",
+      "columns": [
+        "Component",
+        "Category",
+        "Amount",
+        "Supplied commentary",
+        "Source"
+      ],
+      "numeric_columns": [
+        2
+      ],
+      "rows": [
+        {
+          "values": [
+            "C1",
+            "trading",
+            "100.00",
+            "Original supplied explanation for C1",
+            "SYNTHETIC-PNL-C1"
+          ],
+          "source_ids": [
+            "INPUT:/components/0"
+          ],
+          "formulas": {}
+        },
+        {
+          "values": [
+            "C2",
+            "other",
+            "30.00",
+            "Original supplied explanation for C2",
+            "SYNTHETIC-PNL-C2"
+          ],
+          "source_ids": [
+            "INPUT:/components/1"
+          ],
+          "formulas": {}
+        },
+        {
+          "values": [
+            "C3",
+            "fees",
+            "-10.00",
+            "Original supplied explanation for C3",
+            "SYNTHETIC-PNL-C3"
+          ],
+          "source_ids": [
+            "INPUT:/components/2"
+          ],
+          "formulas": {}
+        }
+      ]
+    }
+  ],
+  "review_required": true,
+  "artifacts": [
+    {
+      "name": "draft.docx",
+      "format": "docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "25cc4fed3ccb17482b79387c8691287f21163e38e183bdd124902694f4845216"
+    },
+    {
+      "name": "draft.xlsx",
+      "format": "xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sha256": "9f1f09ae92c39f1af93b2a62142ee11101b369f2057c5f32dd3e6ce63cf0a054"
+    }
+  ]
+}

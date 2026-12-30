@@ -1,8 +1,8 @@
 {
-  "title": "Banking Agent Kit: 100 Candidate Workflows",
-  "version": "0.1.0",
+  "title": "Banking Agent Kit workflow catalogue",
+  "version": "0.3.0",
   "created_date": "2026-12-30",
-  "description": "100 specified banking workflows: ten original synthetic deterministic P0 demonstrations and 90 catalogue-only proposals. No live model, host or domain acceptance is implied.",
+  "description": "Immutable original 001\u2013100 identities plus validated additive entries. Implementation, priority and host evidence are independent.",
   "priority_definitions": {
     "P0": "Proposed initial reference workflow; exactly ten candidates. This does not mean implemented or production ready.",
     "P1": "Proposed expansion after reference workflows establish reusable components and measured usefulness.",
@@ -57,6 +57,10 @@
     {
       "name": "Compliance, controls & reporting",
       "count": 10
+    },
+    {
+      "name": "Trading & desk support",
+      "count": 4
     }
   ],
   "use_cases": [
@@ -2853,7 +2857,7 @@
       ],
       "human_review_boundary": "Treasury confirms the position and authorises all funding or investment actions.",
       "priority": "P1",
-      "implementation_status": "catalogue-only",
+      "implementation_status": "deterministic-demo",
       "default_execution_mode": "read-only-and-draft",
       "demo_data_policy": "original-synthetic-only"
     },
@@ -2887,7 +2891,7 @@
       ],
       "human_review_boundary": "Treasury validates explanations and approves revised assumptions.",
       "priority": "P1",
-      "implementation_status": "catalogue-only",
+      "implementation_status": "deterministic-demo",
       "default_execution_mode": "read-only-and-draft",
       "demo_data_policy": "original-synthetic-only"
     },
@@ -2991,7 +2995,7 @@
       ],
       "human_review_boundary": "Treasury determines hedge decisions and executes trades through authorised systems.",
       "priority": "P1",
-      "implementation_status": "catalogue-only",
+      "implementation_status": "deterministic-demo",
       "default_execution_mode": "read-only-and-draft",
       "demo_data_policy": "original-synthetic-only"
     },
@@ -3164,7 +3168,7 @@
       ],
       "human_review_boundary": "Treasury leadership signs off conclusions, decisions and distribution.",
       "priority": "P2",
-      "implementation_status": "catalogue-only",
+      "implementation_status": "deterministic-demo",
       "default_execution_mode": "read-only-and-draft",
       "demo_data_policy": "original-synthetic-only"
     },
@@ -3514,6 +3518,139 @@
       "implementation_status": "catalogue-only",
       "default_execution_mode": "read-only-and-draft",
       "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "101",
+      "slug": "daily-desk-pnl-reconciliation-and-commentary",
+      "name": "Daily desk P&L reconciliation and commentary",
+      "department": "Trading & desk support",
+      "inputs": [
+        "Approved reported P&L",
+        "signed components",
+        "tolerance"
+      ],
+      "outputs": [
+        {
+          "name": "Daily desk P&L reconciliation and commentary draft",
+          "format": "xlsx"
+        },
+        {
+          "name": "Daily desk P&L reconciliation and commentary draft",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Bounded deterministic desk support",
+        "evidence capture"
+      ],
+      "retrieval_sources": [
+        "Supplied original synthetic records only"
+      ],
+      "human_review_boundary": "An accountable desk reviewer confirms figures, exceptions and distribution. No trade booking, settlement or trading recommendation.",
+      "priority": "P1",
+      "implementation_status": "deterministic-demo",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "102",
+      "slug": "trade-blotter-reconciliation",
+      "name": "Trade-blotter reconciliation",
+      "department": "Trading & desk support",
+      "inputs": [
+        "Two trade exports",
+        "stable trade/revision IDs",
+        "field mapping and tolerances"
+      ],
+      "outputs": [
+        {
+          "name": "Trade-blotter reconciliation draft",
+          "format": "xlsx"
+        },
+        {
+          "name": "Trade-blotter reconciliation draft",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Bounded deterministic desk support",
+        "evidence capture"
+      ],
+      "retrieval_sources": [
+        "Supplied original synthetic records only"
+      ],
+      "human_review_boundary": "An accountable desk reviewer confirms figures, exceptions and distribution. No trade booking, settlement or trading recommendation.",
+      "priority": "P1",
+      "implementation_status": "deterministic-demo",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "103",
+      "slug": "execution-benchmark-comparison",
+      "name": "Execution benchmark comparison",
+      "department": "Trading & desk support",
+      "inputs": [
+        "Orders and fills",
+        "supplied benchmark",
+        "fees and freshness rules"
+      ],
+      "outputs": [
+        {
+          "name": "Execution benchmark comparison draft",
+          "format": "xlsx"
+        },
+        {
+          "name": "Execution benchmark comparison draft",
+          "format": "docx"
+        }
+      ],
+      "tools": [
+        "Bounded deterministic desk support",
+        "evidence capture"
+      ],
+      "retrieval_sources": [
+        "Supplied original synthetic records only"
+      ],
+      "human_review_boundary": "An accountable desk reviewer confirms figures, exceptions and distribution. No trade booking, settlement or trading recommendation.",
+      "priority": "P1",
+      "implementation_status": "deterministic-demo",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
+    },
+    {
+      "id": "104",
+      "slug": "evidence-linked-desk-briefing",
+      "name": "Evidence-linked desk briefing",
+      "department": "Trading & desk support",
+      "inputs": [
+        "Timestamped synthetic observations",
+        "event calendar",
+        "approved snapshots and actions"
+      ],
+      "outputs": [
+        {
+          "name": "Evidence-linked desk briefing draft",
+          "format": "docx"
+        },
+        {
+          "name": "Evidence-linked desk briefing draft",
+          "format": "pptx"
+        }
+      ],
+      "tools": [
+        "Bounded deterministic desk support",
+        "evidence capture"
+      ],
+      "retrieval_sources": [
+        "Supplied original synthetic records only"
+      ],
+      "human_review_boundary": "An accountable desk reviewer confirms figures, exceptions and distribution. No trade booking, settlement or trading recommendation.",
+      "priority": "P1",
+      "implementation_status": "deterministic-demo",
+      "default_execution_mode": "read-only-and-draft",
+      "demo_data_policy": "original-synthetic-only"
     }
-  ]
+  ],
+  "schema_version": "2.0"
 }

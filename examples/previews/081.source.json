@@ -1,0 +1,8 @@
+{
+  "source_path": "examples/outputs/081/draft.xlsx",
+  "source_sha256": "7f21647cbb28670d7f91fe182bf249d75e3943cde2896c24bef908d58a6cde97",
+  "preview_kind": "HTML approximation of actual native contents; no Office pagination claim",
+  "slide_number": null,
+  "tool": "native file parser → explicitly labelled HTML preview",
+  "parser_version": "3.1.5"
+}

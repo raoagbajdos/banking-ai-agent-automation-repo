@@ -6,6 +6,7 @@ import shutil
 from pathlib import Path
 
 from . import __version__
+from .branding import brand_footer, css_brand, load_brand
 from .common import WorkflowError, read_json
 from .registry import catalogue, package
 
@@ -21,22 +22,43 @@ label{font-size:.8rem;font-weight:650}.grid{display:grid;grid-template-columns:r
 """
 
 
-def shell(title, body):
+def shell(title, body, brand=None):
+    brand = brand or load_brand()
+    logo = (
+        '<img src="brand-assets/logo.png" width="100" alt="Organisation logo">'
+        if brand.get("_logo_path")
+        else ""
+    )
+    body = (
+        '<div style="max-width:1180px;margin:20px auto;padding:0 30px;overflow-wrap:anywhere">'
+        + logo
+        + "<strong> "
+        + html.escape(brand["display_name"])
+        + "</strong></div>"
+        + body
+    )
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'
         + html.escape(title)
         + "</title><style>"
         + STYLE
+        + css_brand(brand)
         + "</style></head><body>"
         + body
-        + "<footer>Original synthetic examples · Drafts for human review · No default telemetry · No institution endorsement</footer></body></html>"
+        + "<footer>"
+        + html.escape(brand_footer(brand))
+        + " · Banking Agent Kit · Original synthetic examples · Human review required</footer></body></html>"
     )
 
 
-def build_site(root: Path, destination: Path):
+def build_site(root: Path, destination: Path, brand_path=None):
+    brand = load_brand(brand_path, root)
     if destination.exists():
         raise WorkflowError("Site destination exists; choose a new directory")
     destination.mkdir(parents=True)
+    if brand.get("_logo_path"):
+        (destination / "brand-assets").mkdir()
+        shutil.copyfile(brand["_logo_path"], destination / "brand-assets/logo.png")
     rows = catalogue(root)["use_cases"]
     records = []
     for row in rows:
@@ -106,7 +128,7 @@ def build_site(root: Path, destination: Path):
                 + ".</p></section><section><h2>Requirements, limitations and installation</h2><p>Implementation, original fixture, output contract, evaluation and domain review are still required. No installation route is available for this entry.</p></section>"
             )
         body += f"<section><h2>Starter request</h2><p>Help me with {esc(row['name'].lower())} using my authorised source records. Produce an editable draft with evidence and unresolved issues for review.</p></section><section><h2>Extension details</h2><p>Proposed business tools: {esc(', '.join(row['tools']))}. Retrieval only when needed: {esc(', '.join(row['retrieval_sources']))}. API, MCP and cloud routes remain independently unverified.</p></section></main>"
-        (destination / f"{workflow_id}.html").write_text(shell(row["name"], body))
+        (destination / f"{workflow_id}.html").write_text(shell(row["name"], body, brand))
 
     def options(values):
         return "".join(
@@ -114,7 +136,9 @@ def build_site(root: Path, destination: Path):
             for v in sorted(set(values))
         )
 
-    body = '<header><small>BANKING AGENT KIT / OPEN SOURCE REFERENCE DEMONSTRATIONS</small><h1>Start with a banking task.<br>Leave with an editable draft.</h1><p class="intro">Explore 100 workflow specifications. Try ten original synthetic demonstrations, inspect their evidence and adapt the business rules to your organisation.</p><div><span class="badge">100 specified</span><span class="badge">10 deterministic demos</span><span class="badge">0 live models evaluated</span><span class="badge">0 hosts verified</span></div><p class="notice">Demonstrations support calculation and document review. Domain review is pending. They make no credit decision, filing, ledger posting or client commitment.</p></header><main><div class="filters"><label>Task search<input id="search" type="search" placeholder="Try credit memo, reconciliation or KYC"></label>'
+    total_count = len(rows)
+    demo_count = sum(r["maturity"] == "deterministic-demo" for r in records)
+    body = f'<header><small>BANKING AGENT KIT / OPEN SOURCE REFERENCE DEMONSTRATIONS</small><h1>Start with a banking task.<br>Leave with an editable draft.</h1><p class="intro">Explore {total_count} workflow specifications. Try {demo_count} original synthetic demonstrations, inspect their evidence and adapt the business rules to your organisation.</p><div><span class="badge">{total_count} specified</span><span class="badge">{demo_count} deterministic demos</span><span class="badge">0 live models evaluated</span><span class="badge">0 hosts verified</span></div><p class="notice">Demonstrations support calculation and document review. Domain review is pending. They make no credit decision, filing, ledger posting or client commitment.</p></header><main><div class="filters"><label>Task search<input id="search" type="search" placeholder="Try credit memo, reconciliation or KYC"></label>'
     for key, label, vals in [
         ("department", "Department", [r["department"] for r in records]),
         ("input_format", "Input", ["JSON", "CSV", "documents"]),
@@ -136,6 +160,8 @@ def build_site(root: Path, destination: Path):
         + payload
         + '</script><script src="catalogue.js"></script>'
     )
-    (destination / "index.html").write_text(shell("Banking Agent Kit — task catalogue", body))
+    (destination / "index.html").write_text(
+        shell("Banking Agent Kit — task catalogue", body, brand)
+    )
     shutil.copyfile(root / "catalogue/catalogue.js", destination / "catalogue.js")
     return destination / "index.html"

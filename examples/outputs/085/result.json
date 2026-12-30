@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "085",
+  "status": "draft",
+  "mode": "deterministic",
+  "synthetic": true,
+  "subject": "Northbridge Components Ltd (fictional)",
+  "metrics": [
+    {
+      "name": "group_1_gross_positive",
+      "value": "1000.00",
+      "unit": "EUR",
+      "status": "computed",
+      "formula": "linear signed cash-flow exposure; reporting currency units per exposure unit",
+      "source_ids": [
+        "INPUT:/permitted_scopes/0",
+        "INPUT:/rates/0",
+        "INPUT:/quotation",
+        "INPUT:/exposures/0"
+      ],
+      "reason": null
+    },
+    {
+      "name": "group_1_gross_negative",
+      "value": "0.00",
+      "unit": "EUR",
+      "status": "computed",
+      "formula": "linear signed cash-flow exposure; reporting currency units per exposure unit",
+      "source_ids": [
+        "INPUT:/permitted_scopes/0",
+        "INPUT:/rates/0",
+        "INPUT:/quotation",
+        "INPUT:/exposures/0"
+      ],
+      "reason": null
+    },
+    {
+      "name": "group_1_net",
+      "value": "1000.00",
+      "unit": "EUR",
+      "status": "computed",
+      "formula": "linear signed cash-flow exposure; reporting currency units per exposure unit",
+      "source_ids": [
+        "INPUT:/permitted_scopes/0",
+        "INPUT:/rates/0",
+        "INPUT:/quotation",
+        "INPUT:/exposures/0"
+      ],
+      "reason": null
+    },
+    {
+      "name": "group_1_base_translation",
+      "value": "850.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "linear signed cash-flow exposure; reporting currency units per exposure unit",
+      "source_ids": [
+        "INPUT:/permitted_scopes/0",
+        "INPUT:/rates/0",
+        "INPUT:/quotation",
+        "INPUT:/exposures/0"
+      ],
+      "reason": null
+    },
+    {
+      "name": "group_1_scenario_1_translation",
+      "value": "935.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "net exposure * supplied rate * (1 + supplied shock)",
+      "source_ids": [
+        "INPUT:/permitted_scopes/0",
+        "INPUT:/rates/0",
+        "INPUT:/quotation",
+        "INPUT:/exposures/0",
+        "INPUT:/scenarios/0"
+      ],
+      "reason": null
+    },
+    {
+      "name": "group_1_scenario_1_change",
+      "value": "85.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "shocked translation - base translation",
+      "source_ids": [
+        "INPUT:/permitted_scopes/0",
+        "INPUT:/rates/0",
+        "INPUT:/quotation",
+        "INPUT:/exposures/0",
+        "INPUT:/scenarios/0"
+      ],
+      "reason": null
+    }
+  ],
+  "checks": [],
+  "evidence": [
+    {
+      "source_id": "INPUT:/permitted_scopes/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/permitted_scopes/0",
+      "sha256": "5683deba781666972b8d53784688cc1cd50d8999e1075942571a0a6b5d25fa56",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/rates/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/rates/0",
+      "sha256": "5683deba781666972b8d53784688cc1cd50d8999e1075942571a0a6b5d25fa56",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/quotation",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/quotation",
+      "sha256": "5683deba781666972b8d53784688cc1cd50d8999e1075942571a0a6b5d25fa56",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/exposures/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/exposures/0",
+      "sha256": "5683deba781666972b8d53784688cc1cd50d8999e1075942571a0a6b5d25fa56",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/scenarios/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/scenarios/0",
+      "sha256": "5683deba781666972b8d53784688cc1cd50d8999e1075942571a0a6b5d25fa56",
+      "kind": "observed"
+    }
+  ],
+  "limitations": [
+    "Original synthetic deterministic demonstration; no live model evaluation.",
+    "Draft for accountable human review; no external action or approval tools.",
+    "Domain review pending; no host integration has been exercised.",
+    "Linear cash-flow scenario translation, not a forecast, derivative valuation or hedge recommendation. Gross signs shown before permitted within-scope consolidation; no cross-scope netting."
+  ],
+  "entries": [
+    {
+      "category": "Scenarios",
+      "item": "Supplied +10% rate shock",
+      "detail": "Northbridge Components Ltd (fictional) / 30d / EUR: base 850.0000; translated 935.000000; change 85.000000 GBP; supplied shock 0.10",
+      "source_ids": [
+        "INPUT:/permitted_scopes/0",
+        "INPUT:/rates/0",
+        "INPUT:/quotation",
+        "INPUT:/exposures/0",
+        "INPUT:/scenarios/0"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "name": "FX scenarios",
+      "columns": [
+        "Entity",
+        "Bucket",
+        "Exposure currency",
+        "Gross positive",
+        "Gross negative",
+        "Net",
+        "Rate",
+        "Base translation",
+        "Scenario",
+        "Rate shock fraction",
+        "Shocked translation",
+        "Change"
+      ],
+      "numeric_columns": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11
+      ],
+      "rows": [
+        {
+          "values": [
+            "Northbridge Components Ltd (fictional)",
+            "30d",
+            "EUR",
+            "1000.00",
+            "0",
+            "1000.00",
+            "0.85",
+            "850.0000",
+            "Supplied +10% rate shock",
+            "0.10",
+            "935.000000",
+            "85.000000"
+          ],
+          "source_ids": [
+            "INPUT:/permitted_scopes/0",
+            "INPUT:/rates/0",
+            "INPUT:/quotation",
+            "INPUT:/exposures/0",
+            "INPUT:/scenarios/0"
+          ],
+          "formulas": {
+            "5": "=D2+E2",
+            "7": "=F2*G2",
+            "10": "=H2*(1+J2)",
+            "11": "=K2-H2"
+          }
+        }
+      ]
+    }
+  ],
+  "review_required": true,
+  "artifacts": [
+    {
+      "name": "draft.pptx",
+      "format": "pptx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "sha256": "f392746e255069134eebc911e5410d018bc4a4c22811aa3bf74b93889424f987"
+    },
+    {
+      "name": "draft.xlsx",
+      "format": "xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sha256": "b891a37b66955304f58956291b92445a43c56102205e62297d61963ab0eb9716"
+    }
+  ]
+}

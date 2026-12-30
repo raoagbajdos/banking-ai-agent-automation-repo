@@ -29,7 +29,7 @@ mkdir -p dist/npm
 npm pack ./packages/cli --pack-destination ./dist/npm --ignore-scripts
 ```
 
-This creates `dist/npm/banking-agent-kit-local-cli-0.2.0.tgz` containing the Node wrapper,
+This creates `dist/npm/banking-agent-kit-local-cli-0.3.0.tgz` containing the Node wrapper,
 README and licence. It does not contain Python, workflows or client files.
 The directory-creation command above uses a POSIX shell. In PowerShell use
 `New-Item -ItemType Directory -Force dist/npm` instead; the npm and npx commands are the same.
@@ -37,8 +37,8 @@ The directory-creation command above uses a POSIX shell. In PowerShell use
 ## 3. Run with npx
 
 ```sh
-npx --offline --yes --package ./dist/npm/banking-agent-kit-local-cli-0.2.0.tgz banking-agent list --implemented
-npx --offline --yes --package ./dist/npm/banking-agent-kit-local-cli-0.2.0.tgz banking-agent demo 032 --mode deterministic --output runs/npx-credit-01
+npx --offline --yes --package ./dist/npm/banking-agent-kit-local-cli-0.3.0.tgz banking-agent list --implemented
+npx --offline --yes --package ./dist/npm/banking-agent-kit-local-cli-0.3.0.tgz banking-agent demo 032 --mode deterministic --output runs/npx-credit-01
 ```
 
 `--offline` applies to npm's local-package execution. uv may need to download Python
@@ -46,7 +46,7 @@ dependencies if step 1 was skipped. No live model or cloud route is invoked.
 From an unrelated directory use absolute paths:
 
 ```text
-npx --offline --yes --package /absolute/path/to/banking-agent-kit-local-cli-0.2.0.tgz banking-agent --root /absolute/path/to/checkout list --implemented
+npx --offline --yes --package /absolute/path/to/banking-agent-kit-local-cli-0.3.0.tgz banking-agent --root /absolute/path/to/checkout list --implemented
 ```
 
 Replace those placeholders with your real local paths. Missing uv or a missing checkout fails

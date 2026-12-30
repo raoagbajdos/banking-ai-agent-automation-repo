@@ -1,0 +1,290 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "081",
+  "status": "draft",
+  "mode": "deterministic",
+  "synthetic": true,
+  "subject": "Northbridge Components Ltd (fictional)",
+  "metrics": [
+    {
+      "name": "A1_opening_available",
+      "value": "100.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "opening_available",
+      "source_ids": [
+        "INPUT:/accounts/0",
+        "INPUT:/reported_at",
+        "INPUT:/cutoff",
+        "INPUT:/balances/0",
+        "INPUT:/flows/0",
+        "INPUT:/flows/1",
+        "INPUT:/flows/2"
+      ],
+      "reason": null
+    },
+    {
+      "name": "A1_restricted_cash",
+      "value": "30.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "restricted_cash",
+      "source_ids": [
+        "INPUT:/accounts/0",
+        "INPUT:/reported_at",
+        "INPUT:/cutoff",
+        "INPUT:/balances/0",
+        "INPUT:/flows/0",
+        "INPUT:/flows/1",
+        "INPUT:/flows/2"
+      ],
+      "reason": null
+    },
+    {
+      "name": "A1_inflows",
+      "value": "30.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "inflows",
+      "source_ids": [
+        "INPUT:/accounts/0",
+        "INPUT:/reported_at",
+        "INPUT:/cutoff",
+        "INPUT:/balances/0",
+        "INPUT:/flows/0",
+        "INPUT:/flows/1",
+        "INPUT:/flows/2"
+      ],
+      "reason": null
+    },
+    {
+      "name": "A1_outflows",
+      "value": "50.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "outflows",
+      "source_ids": [
+        "INPUT:/accounts/0",
+        "INPUT:/reported_at",
+        "INPUT:/cutoff",
+        "INPUT:/balances/0",
+        "INPUT:/flows/0",
+        "INPUT:/flows/1",
+        "INPUT:/flows/2"
+      ],
+      "reason": null
+    },
+    {
+      "name": "A1_projected_cash",
+      "value": "80.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "opening available + subsequent inflows - subsequent outflows; restricted and undrawn facilities excluded",
+      "source_ids": [
+        "INPUT:/accounts/0",
+        "INPUT:/reported_at",
+        "INPUT:/cutoff",
+        "INPUT:/balances/0",
+        "INPUT:/flows/0",
+        "INPUT:/flows/1",
+        "INPUT:/flows/2"
+      ],
+      "reason": null
+    },
+    {
+      "name": "A1_buffer_headroom",
+      "value": "-10.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "buffer_headroom",
+      "source_ids": [
+        "INPUT:/accounts/0",
+        "INPUT:/reported_at",
+        "INPUT:/cutoff",
+        "INPUT:/balances/0",
+        "INPUT:/flows/0",
+        "INPUT:/flows/1",
+        "INPUT:/flows/2"
+      ],
+      "reason": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "A1_buffer",
+      "status": "warning",
+      "detail": "Compare only with supplied internal buffer",
+      "source_ids": [
+        "INPUT:/accounts/0",
+        "INPUT:/reported_at",
+        "INPUT:/cutoff",
+        "INPUT:/balances/0",
+        "INPUT:/flows/0",
+        "INPUT:/flows/1",
+        "INPUT:/flows/2"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "source_id": "INPUT:/flows/2",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/flows/2",
+      "sha256": "89a13aba8e892dbdf3be7b8d7bc92b7d0c226ac8cfd4471915265936789adfcc",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/balances/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/balances/0",
+      "sha256": "89a13aba8e892dbdf3be7b8d7bc92b7d0c226ac8cfd4471915265936789adfcc",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/cutoff",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/cutoff",
+      "sha256": "89a13aba8e892dbdf3be7b8d7bc92b7d0c226ac8cfd4471915265936789adfcc",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/accounts/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/accounts/0",
+      "sha256": "89a13aba8e892dbdf3be7b8d7bc92b7d0c226ac8cfd4471915265936789adfcc",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/reported_at",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/reported_at",
+      "sha256": "89a13aba8e892dbdf3be7b8d7bc92b7d0c226ac8cfd4471915265936789adfcc",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/flows/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/flows/0",
+      "sha256": "89a13aba8e892dbdf3be7b8d7bc92b7d0c226ac8cfd4471915265936789adfcc",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/flows/1",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/flows/1",
+      "sha256": "89a13aba8e892dbdf3be7b8d7bc92b7d0c226ac8cfd4471915265936789adfcc",
+      "kind": "observed"
+    }
+  ],
+  "limitations": [
+    "Original synthetic deterministic demonstration; no live model evaluation.",
+    "Draft for accountable human review; no external action or approval tools.",
+    "Domain review pending; no host integration has been exercised.",
+    "Account-only model: no cross-entity/currency consolidation, funding execution or facility availability inference. Opening means available cash at each supplied balance timestamp."
+  ],
+  "entries": [
+    {
+      "category": "Exceptions",
+      "item": "F-ALREADY",
+      "detail": "Excluded: before/in balance or beyond cutoff; never counted twice",
+      "source_ids": [
+        "INPUT:/flows/2",
+        "INPUT:/balances/0",
+        "INPUT:/cutoff"
+      ]
+    },
+    {
+      "category": "Liquidity position",
+      "item": "A1",
+      "detail": "Entity Northbridge Components Ltd (fictional); currency GBP; projected 80.00; restricted 30.00; buffer 90.00",
+      "source_ids": [
+        "INPUT:/accounts/0",
+        "INPUT:/reported_at",
+        "INPUT:/cutoff",
+        "INPUT:/balances/0",
+        "INPUT:/flows/0",
+        "INPUT:/flows/1",
+        "INPUT:/flows/2"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "name": "Liquidity",
+      "columns": [
+        "Account",
+        "Entity",
+        "Currency",
+        "Opening available",
+        "Restricted",
+        "Inflows",
+        "Outflows",
+        "Projected",
+        "Buffer",
+        "Headroom",
+        "Status"
+      ],
+      "numeric_columns": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rows": [
+        {
+          "values": [
+            "A1",
+            "Northbridge Components Ltd (fictional)",
+            "GBP",
+            "100.00",
+            "30.00",
+            "30.00",
+            "50.00",
+            "80.00",
+            "90.00",
+            "-10.00",
+            "Draft; human review"
+          ],
+          "source_ids": [
+            "INPUT:/accounts/0",
+            "INPUT:/reported_at",
+            "INPUT:/cutoff",
+            "INPUT:/balances/0",
+            "INPUT:/flows/0",
+            "INPUT:/flows/1",
+            "INPUT:/flows/2"
+          ],
+          "formulas": {
+            "7": "=IF(COUNT(D2,F2,G2)=3,D2+F2-G2,\"UNAVAILABLE\")",
+            "9": "=IF(COUNT(H2,I2)=2,H2-I2,\"UNAVAILABLE\")"
+          }
+        }
+      ]
+    }
+  ],
+  "review_required": true,
+  "artifacts": [
+    {
+      "name": "draft.docx",
+      "format": "docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "09e2a7a21bf4614f63a5ab3a991ccb59e86b44ce45e101dc64e5b5b24478112d"
+    },
+    {
+      "name": "draft.xlsx",
+      "format": "xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sha256": "7f21647cbb28670d7f91fe182bf249d75e3943cde2896c24bef908d58a6cde97"
+    }
+  ]
+}

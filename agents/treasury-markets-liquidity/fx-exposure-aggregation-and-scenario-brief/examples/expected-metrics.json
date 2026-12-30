@@ -1,0 +1,11 @@
+{
+  "fixture_status": "independently-authored-original-synthetic-oracle",
+  "metrics": {
+    "group_1_gross_positive": "1000.00",
+    "group_1_gross_negative": "0.00",
+    "group_1_net": "1000.00",
+    "group_1_base_translation": "850.00",
+    "group_1_scenario_1_translation": "935.00",
+    "group_1_scenario_1_change": "85.00"
+  }
+}

@@ -62,3 +62,9 @@ def capability_report(root: Path) -> dict[str, object]:
         "aws_agentcore": "integration-guide-only; unverified",
         "teams": "manual-sharing-guide; hosted-agent-unverified",
     }
+
+
+def implemented_ids(root: Path) -> list[str]:
+    return [
+        str(row["id"]) for row in workflow_inventory(root) if row["status"] == "deterministic-demo"
+    ]

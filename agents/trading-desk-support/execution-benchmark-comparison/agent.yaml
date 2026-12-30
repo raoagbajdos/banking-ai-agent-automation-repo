@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "id": "103",
+  "slug": "execution-benchmark-comparison",
+  "version": "0.3.0",
+  "business_definition_version": "original-synthetic-v1",
+  "department": "Trading & desk support",
+  "status": {
+    "implementation": "implemented",
+    "offline_validation": "pending",
+    "live_model_validation": "not-tested",
+    "domain_review": "pending",
+    "host_validation": {}
+  },
+  "contracts": {
+    "input": "input.schema.json",
+    "output": "output.schema.json"
+  },
+  "instructions": "instruction.md",
+  "skill": "SKILL.md",
+  "template": "assets/document-template.md",
+  "required_tools": [
+    "execution_comparison",
+    "render_outputs"
+  ],
+  "outputs": [
+    "xlsx",
+    "docx"
+  ],
+  "review": {
+    "required": true,
+    "owner": "An accountable desk reviewer confirms figures, exceptions and distribution. No trade booking, settlement or trading recommendation.",
+    "external_action_tools_included": false
+  },
+  "supported_hosts": [],
+  "execution_mode": "read-only-and-draft",
+  "native_templates": {
+    "xlsx": "assets/template.xlsx",
+    "docx": "assets/template.docx"
+  },
+  "field_dictionary": "assets/fields.md"
+}

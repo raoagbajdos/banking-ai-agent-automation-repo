@@ -18,7 +18,7 @@ uv run banking-agent list --implemented
 ```
 
 `doctor` reports dependencies and unverified integrations; it does not grant tenant permissions.
-`list` without `--implemented` includes all 100 catalogue entries.
+`list` without `--implemented` includes all 104 catalogue entries.
 
 ## 2. Run a credit memo
 
@@ -62,7 +62,7 @@ uv run banking-agent demo 031 --mode deterministic --output runs/spread-01
 uv run banking-agent demo 091 --mode deterministic --output runs/kyc-01
 ```
 
-The [directory](../agents/README.md) lists all ten implemented IDs and output formats.
+The [directory](../agents/README.md) lists all eighteen implemented IDs and output formats.
 Choose a new output directory on each run; an existing path is rejected to preserve prior work.
 
 ## 5. Use your own synthetic fixture
@@ -88,7 +88,7 @@ permission-controlled deployments require the work in the [extension guide](guid
 | uv not found | Follow the [uv installer](https://docs.astral.sh/uv/getting-started/installation/) |
 | Checkout/catalogue not found | Run in the checkout root, or put `--root /path/to/checkout` before the command |
 | Output directory already exists | Select a new `--output` path |
-| Catalogue-only workflow | Select one of the ten implemented IDs |
+| Catalogue-only workflow | Select one of the eighteen implemented IDs |
 | Conflicting financial evidence | Reconcile input, CSV, entity, period, currency and supplied terms |
 | Live mode unavailable | This release has no model adapter; use explicit deterministic mode |
 | Empty or stale procedure result | Supply one current, permitted, approved synthetic procedure |

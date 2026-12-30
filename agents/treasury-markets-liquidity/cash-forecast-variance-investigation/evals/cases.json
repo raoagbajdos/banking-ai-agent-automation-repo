@@ -1,0 +1,14 @@
+{
+  "normal": "examples/input.json",
+  "difficult": "examples/difficult-input.json",
+  "difficult_expected": "partial; full-period variance unavailable",
+  "independent_expected": "examples/expected-metrics.json",
+  "meaningful_cases": [
+    "actual minus forecast sign",
+    "mapped timing evidence",
+    "unmatched records",
+    "incomplete periods",
+    "duplicate mappings and currency mismatch"
+  ],
+  "domain_review": "pending"
+}

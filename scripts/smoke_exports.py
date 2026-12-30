@@ -4,6 +4,7 @@ Environment setup may download Python packages. The extracted skill itself never
 installs packages or uses the network. This is a local test, not a Copilot test.
 """
 
+import json
 import os
 import subprocess
 import tempfile
@@ -11,11 +12,12 @@ import zipfile
 from pathlib import Path
 
 from banking_agents.common import digest, read_json, write_json
+from banking_agents.discovery import implemented_ids
 from banking_agents.exporter import export_skill
 from banking_agents.registry import package
 
 ROOT = Path(__file__).resolve().parents[1]
-P0 = ["001", "008", "012", "021", "022", "027", "031", "032", "033", "091"]
+IMPLEMENTED = implemented_ids(ROOT)
 
 
 def main():
@@ -53,17 +55,26 @@ def main():
             env=environment,
         )
         results = []
-        for workflow_id in P0:
-            archive = work / f"{workflow_id}.zip"
-            export_skill(ROOT, workflow_id, archive)
-            pkg = work / workflow_id
+        cases = [(wid, None) for wid in IMPLEMENTED] + [
+            (wid, ROOT / "branding/fictional.json") for wid in ("081", "101")
+        ]
+        for workflow_id, brand_path in cases:
+            suffix = "-fictional" if brand_path else ""
+            archive = work / f"{workflow_id}{suffix}.zip"
+            export_skill(ROOT, workflow_id, archive, brand_path=brand_path)
+            pkg = work / (workflow_id + suffix)
             with zipfile.ZipFile(archive) as z:
-                assert "SKILL.md" in z.namelist()
+                assert {"SKILL.md", "LICENSE.txt", "NOTICE.txt", "branding/default.json"} <= set(
+                    z.namelist()
+                )
+                manifest = json.loads((package(ROOT, workflow_id) / "agent.yaml").read_text())
+                for asset in [*manifest["native_templates"].values(), manifest["field_dictionary"]]:
+                    assert asset in z.namelist()
                 assert all(
                     ".." not in Path(n).parts and not Path(n).is_absolute() for n in z.namelist()
                 )
                 z.extractall(pkg)
-            out = work / (workflow_id + "-output")
+            out = work / (workflow_id + suffix + "-output")
             # -I excludes inherited paths, current directory and editable checkout.
             bootstrap = "import runpy,sys; from pathlib import Path; p=Path(sys.argv[1]); sys.path.insert(0,str(p/'scripts')); sys.argv=[str(p/'scripts/run.py'),'--mode','deterministic','--output',sys.argv[2]]; runpy.run_path(str(p/'scripts/run.py'),run_name='__main__')"
             subprocess.run(
@@ -82,6 +93,7 @@ def main():
             results.append(
                 {
                     "workflow_id": workflow_id,
+                    "branding": "fictional" if brand_path else "default",
                     "status": "passed",
                     "output_status": result["status"],
                     "archive_sha256": digest(archive),
@@ -90,6 +102,30 @@ def main():
                     "monorepo_available": False,
                     "pydantic_available": False,
                     "jsonschema_available": False,
+                }
+            )
+        for workflow_id in ("081", "101"):
+            pkg = work / workflow_id
+            custom = work / (workflow_id + "-fictional") / "branding/default.json"
+            out = work / (workflow_id + "-override-output")
+            override_bootstrap = "import runpy,sys; from pathlib import Path; p=Path(sys.argv[1]); sys.path.insert(0,str(p/'scripts')); sys.argv=[str(p/'scripts/run.py'),'--mode','deterministic','--output',sys.argv[2],'--brand',sys.argv[3]]; runpy.run_path(str(p/'scripts/run.py'),run_name='__main__')"
+            subprocess.run(
+                [str(python), "-I", "-c", override_bootstrap, str(pkg), str(out), str(custom)],
+                check=True,
+                cwd=work,
+                env=environment,
+            )
+            default = read_json(work / (workflow_id + "-output") / "result.json")
+            overridden = read_json(out / "result.json")
+            assert overridden["metrics"] == default["metrics"]
+            assert overridden["status"] == default["status"]
+            results.append(
+                {
+                    "workflow_id": workflow_id,
+                    "branding": "explicit-fictional-override",
+                    "status": "passed",
+                    "host": "isolated-local-python",
+                    "monorepo_available": False,
                 }
             )
         write_json(
@@ -108,7 +144,7 @@ def main():
             },
         )
         print(
-            "10 standalone ZIPs passed in isolated local Python; Copilot installation unverified."
+            f"{len(results)} standalone ZIP/branding runs passed in isolated local Python; Copilot installation unverified."
         )
 
 

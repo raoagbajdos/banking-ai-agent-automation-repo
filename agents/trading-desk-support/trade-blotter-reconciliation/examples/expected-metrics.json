@@ -1,0 +1,10 @@
+{
+  "fixture_status": "independently-authored-original-synthetic-oracle",
+  "metrics": {
+    "exact_matches": "1.00",
+    "field_mismatches": "1.00",
+    "unmatched_records": "2.00",
+    "cancelled_both": "0.00",
+    "unresolved_duplicates": "0.00"
+  }
+}

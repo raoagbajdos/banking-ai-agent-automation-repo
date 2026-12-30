@@ -8,5 +8,16 @@
   },
   "visual_review": "partial; full pagination, workbook readability, slide overflow and font review pending",
   "domain_review": "pending",
-  "external_workbook_recalculation": "unverified"
+  "external_workbook_recalculation": "unverified",
+  "treasury_trading_0.3.0": {
+    "checked_date": "2026-12-30",
+    "masters": 33,
+    "implemented_workflows": 18,
+    "structural_validation": "DOCX/XLSX/PPTX reopened; guarded blank-master formulas, independent fixture caches, editable tables and charts, PPTX shape bounds checked",
+    "visual_review": "Local catalogue desktop/mobile and representative liquidity, P&L, custom branding and committee-slide HTML previews inspected; no visible clipping in reviewed images",
+    "native_rendering": "Credit DOCX first page captured with macOS Quick Look; new XLSX/PPTX images are explicitly labelled HTML approximations parsed from actual native files",
+    "external_workbook_recalculation": "unverified",
+    "full_native_office_layout": "pending",
+    "domain_review": "pending"
+  }
 }

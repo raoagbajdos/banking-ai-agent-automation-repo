@@ -11,6 +11,7 @@ from pathlib import Path
 
 from . import __version__
 from .artifacts import render_outputs
+from .branding import brand_signature, load_brand
 from .common import WorkflowError, digest, read_json, write_json
 from .contracts import Artifact, RunEvent, RunRecord
 from .credit import calculate_credit_metrics
@@ -27,12 +28,13 @@ MIMES = {
 }
 
 
-def run_portable(pkg, input_path, output, *, mode):
+def run_portable(pkg, input_path, output, *, mode, brand_path=None):
     if mode != "deterministic":
         raise WorkflowError("Standalone skill supports explicit deterministic synthetic mode only")
     if output.exists():
         raise WorkflowError("Output directory already exists; choose a new writable directory")
     manifest = json.loads((pkg / "agent.yaml").read_text())
+    brand = load_brand(brand_path, pkg)
     schema = read_json(pkg / "input.schema.json")
     check_supported(schema)
     data = read_json(input_path)
@@ -50,6 +52,7 @@ def run_portable(pkg, input_path, output, *, mode):
         started_at=datetime.now(timezone.utc).isoformat(),
         duration_seconds=0.0,
         versions={
+            "brand_sha256": brand_signature(brand),
             "code": __version__,
             "workflow": manifest["version"],
             "python": platform.python_version(),
@@ -90,7 +93,7 @@ def run_portable(pkg, input_path, output, *, mode):
                     "Requested PDF unavailable: no converter configured in this standalone script; DOCX and JSON available."
                 )
             if wid == "032":
-                render_credit_memo(result, data, template, stage / "credit-memo.docx")
+                render_credit_memo(result, data, template, stage / "credit-memo.docx", brand=brand)
                 inspect_docx(stage / "credit-memo.docx")
             else:
                 render_outputs(
@@ -100,6 +103,7 @@ def run_portable(pkg, input_path, output, *, mode):
                     manifest["slug"].replace("-", " ").title(),
                     manifest["outputs"],
                     stage,
+                    brand=brand,
                 )
             for path in stage.iterdir():
                 ext = path.suffix[1:]
@@ -141,6 +145,9 @@ def main(pkg):
     parser.add_argument("--mode", required=True, choices=["deterministic"])
     parser.add_argument("--input", type=Path, default=pkg / "examples/input.json")
     parser.add_argument(
+        "--brand", type=Path, help="Optional local branding JSON; bundled profile is the default"
+    )
+    parser.add_argument(
         "--output",
         type=Path,
         required=True,
@@ -148,7 +155,7 @@ def main(pkg):
     )
     args = parser.parse_args()
     try:
-        result = run_portable(pkg, args.input, args.output, mode=args.mode)
+        result = run_portable(pkg, args.input, args.output, mode=args.mode, brand_path=args.brand)
     except (ValueError, OSError, KeyError, ImportError) as exc:
         parser.exit(1, f"Standalone run failed: {exc}\n")
     print(f"SYNTHETIC • DETERMINISTIC • {result.status.upper()} • reviewer required: {args.output}")

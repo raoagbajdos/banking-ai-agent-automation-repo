@@ -1,0 +1,14 @@
+{
+  "normal": "examples/input.json",
+  "difficult": "examples/difficult-input.json",
+  "difficult_expected": "partial; unresolved duplicate",
+  "independent_expected": "examples/expected-metrics.json",
+  "meaningful_cases": [
+    "stable-key match and unmatched IDs",
+    "price/quantity tolerance boundaries",
+    "amendment selects highest revision",
+    "cancelled highest revision",
+    "duplicate and missing-versus-zero"
+  ],
+  "domain_review": "pending"
+}

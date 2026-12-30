@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "082",
+  "status": "draft",
+  "mode": "deterministic",
+  "synthetic": true,
+  "subject": "Northbridge Components Ltd (fictional)",
+  "metrics": [
+    {
+      "name": "period_forecast",
+      "value": "50.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "sum signed full-period forecast",
+      "source_ids": [
+        "INPUT:/forecast",
+        "INPUT:/period_start",
+        "INPUT:/period_end",
+        "INPUT:/forecast_version"
+      ],
+      "reason": null
+    },
+    {
+      "name": "reported_actual",
+      "value": "40.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "sum signed actual through complete_through",
+      "source_ids": [
+        "INPUT:/actual",
+        "INPUT:/period_start",
+        "INPUT:/complete_through"
+      ],
+      "reason": null
+    },
+    {
+      "name": "period_variance",
+      "value": "-10.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "actual - forecast; unavailable until full period is complete",
+      "source_ids": [
+        "INPUT:/forecast",
+        "INPUT:/actual",
+        "INPUT:/complete_through",
+        "INPUT:/period_end"
+      ],
+      "reason": null
+    }
+  ],
+  "checks": [],
+  "evidence": [
+    {
+      "source_id": "INPUT:/forecast/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/forecast/0",
+      "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/actual/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/actual/0",
+      "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/approved_mapping",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/approved_mapping",
+      "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/forecast_version",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/forecast_version",
+      "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/forecast/1",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/forecast/1",
+      "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/actual/1",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/actual/1",
+      "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/forecast",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/forecast",
+      "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/period_start",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/period_start",
+      "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/period_end",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/period_end",
+      "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/actual",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/actual",
+      "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/complete_through",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/complete_through",
+      "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+      "kind": "observed"
+    }
+  ],
+  "limitations": [
+    "Original synthetic deterministic demonstration; no live model evaluation.",
+    "Draft for accountable human review; no external action or approval tools.",
+    "Domain review pending; no host integration has been exercised.",
+    "Signed differences are not automatically favourable. Timing attribution uses only mapped IDs and supplied dates; no economic cause is inferred."
+  ],
+  "entries": [
+    {
+      "category": "Variance investigation",
+      "item": "F1",
+      "detail": "amount; actual minus forecast = -10.00; dates 2026-12-29 / 2026-12-29; owner Synthetic treasury analyst. No business cause inferred.",
+      "source_ids": [
+        "INPUT:/forecast/0",
+        "INPUT:/actual/0",
+        "INPUT:/approved_mapping",
+        "INPUT:/forecast_version"
+      ]
+    },
+    {
+      "category": "Variance investigation",
+      "item": "F2",
+      "detail": "timing; actual minus forecast = 0.00; dates 2026-12-29 / 2026-12-30; owner Synthetic treasury analyst. No business cause inferred.",
+      "source_ids": [
+        "INPUT:/forecast/1",
+        "INPUT:/actual/1",
+        "INPUT:/approved_mapping",
+        "INPUT:/forecast_version"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "name": "Variance",
+      "columns": [
+        "Forecast ID",
+        "Actual ID",
+        "Forecast",
+        "Actual",
+        "Signed variance",
+        "Classification",
+        "Owner",
+        "Dates / version"
+      ],
+      "numeric_columns": [
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        {
+          "values": [
+            "F1",
+            "R1",
+            "100.00",
+            "90.00",
+            "-10.00",
+            "amount",
+            "Synthetic treasury analyst",
+            "2026-12-29 / 2026-12-29 / ORIGINAL-SYNTHETIC-FORECAST-v1"
+          ],
+          "source_ids": [
+            "INPUT:/forecast/0",
+            "INPUT:/actual/0",
+            "INPUT:/approved_mapping",
+            "INPUT:/forecast_version"
+          ],
+          "formulas": {
+            "4": "=D2-C2"
+          }
+        },
+        {
+          "values": [
+            "F2",
+            "R2",
+            "-50.00",
+            "-50.00",
+            "0.00",
+            "timing",
+            "Synthetic treasury analyst",
+            "2026-12-29 / 2026-12-30 / ORIGINAL-SYNTHETIC-FORECAST-v1"
+          ],
+          "source_ids": [
+            "INPUT:/forecast/1",
+            "INPUT:/actual/1",
+            "INPUT:/approved_mapping",
+            "INPUT:/forecast_version"
+          ],
+          "formulas": {
+            "4": "=D3-C3"
+          }
+        }
+      ]
+    }
+  ],
+  "review_required": true,
+  "artifacts": [
+    {
+      "name": "draft.docx",
+      "format": "docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "542c7058bcedc0f1c85efbd9035543fed6ee55d3a86bcc240e704d094951d220"
+    },
+    {
+      "name": "draft.xlsx",
+      "format": "xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sha256": "10aae870a46771fd46f5d8f8cce623d1df6369384678b37a56cfaf6fe437ace2"
+    }
+  ]
+}

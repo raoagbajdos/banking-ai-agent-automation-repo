@@ -1,0 +1,61 @@
+{
+  "synthetic": true,
+  "entity": "Northbridge Components Ltd (fictional)",
+  "as_of": "2026-12-30",
+  "currency": "GBP",
+  "unit": "ones",
+  "reported_at": "2026-12-30T09:00:00Z",
+  "prepared_by": "Synthetic analyst",
+  "reviewer": "Pending accountable reviewer",
+  "reference_number": "SYNTHETIC-TRAINING",
+  "desk": "Synthetic cash equities",
+  "max_benchmark_age_seconds": 600,
+  "orders": [
+    {
+      "id": "B1",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "desk": "Synthetic cash equities",
+      "instrument": "cash-equity",
+      "multiplier": "1",
+      "side": "buy",
+      "currency": "GBP",
+      "order_quantity": "200",
+      "benchmark_price": "100",
+      "benchmark_definition": "Supplied synthetic arrival mid; not market VWAP",
+      "benchmark_at": "2026-12-30T08:58:00Z",
+      "fees": "2.00",
+      "fee_currency": "GBP",
+      "fills": [
+        {
+          "id": "F-B1",
+          "quantity": "100",
+          "price": "101",
+          "at": "2026-12-30T08:59:00Z"
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "desk": "Synthetic cash equities",
+      "instrument": "cash-equity",
+      "multiplier": "1",
+      "side": "sell",
+      "currency": "GBP",
+      "order_quantity": "100",
+      "benchmark_price": "100",
+      "benchmark_definition": "Supplied synthetic arrival mid; not market VWAP",
+      "benchmark_at": "2026-12-30T08:58:00Z",
+      "fees": "3.00",
+      "fee_currency": "GBP",
+      "fills": [
+        {
+          "id": "F-S1",
+          "quantity": "100",
+          "price": "99",
+          "at": "2026-12-30T08:59:00Z"
+        }
+      ]
+    }
+  ]
+}

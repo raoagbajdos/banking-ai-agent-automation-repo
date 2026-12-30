@@ -1,0 +1,14 @@
+{
+  "normal": "examples/input.json",
+  "difficult": "examples/difficult-input.json",
+  "difficult_expected": "reject incompatible snapshot currency",
+  "independent_expected": "examples/expected-metrics.json",
+  "meaningful_cases": [
+    "standalone snapshot lineage",
+    "incompatible period/currency",
+    "missing funding or risk",
+    "null snapshot values",
+    "actions retain owner and date"
+  ],
+  "domain_review": "pending"
+}

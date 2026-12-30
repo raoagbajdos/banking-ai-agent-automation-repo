@@ -1,0 +1,14 @@
+{
+  "normal": "examples/input.json",
+  "difficult": "examples/difficult-input.json",
+  "difficult_expected": "reject duplicate component ID",
+  "independent_expected": "examples/expected-metrics.json",
+  "meaningful_cases": [
+    "125 - (100+30-10) = 5; exceeds2",
+    "tolerance equality",
+    "currency/valuation-date mismatch",
+    "duplicate components",
+    "attributed notes and signed fees"
+  ],
+  "domain_review": "pending"
+}

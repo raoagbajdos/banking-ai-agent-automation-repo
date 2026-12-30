@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "104",
+  "status": "draft",
+  "mode": "deterministic",
+  "synthetic": true,
+  "subject": "Northbridge Components Ltd (fictional)",
+  "metrics": [
+    {
+      "name": "snapshot_P1",
+      "value": "125.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "Supplied synthetic pnl amount; no cross-metric aggregation",
+      "source_ids": [
+        "INPUT:/snapshots/0"
+      ],
+      "reason": null
+    },
+    {
+      "name": "snapshot_R1",
+      "value": "10.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "Supplied synthetic risk amount; no cross-metric aggregation",
+      "source_ids": [
+        "INPUT:/snapshots/1"
+      ],
+      "reason": null
+    },
+    {
+      "name": "observation_count",
+      "value": "1.00",
+      "unit": "count",
+      "status": "computed",
+      "formula": "supplied observations and explicit freshness rule",
+      "source_ids": [
+        "INPUT:/observations",
+        "INPUT:/max_observation_age_seconds",
+        "INPUT:/reported_at"
+      ],
+      "reason": null
+    },
+    {
+      "name": "stale_observation_count",
+      "value": "0.00",
+      "unit": "count",
+      "status": "computed",
+      "formula": "supplied observations and explicit freshness rule",
+      "source_ids": [
+        "INPUT:/observations",
+        "INPUT:/max_observation_age_seconds",
+        "INPUT:/reported_at"
+      ],
+      "reason": null
+    },
+    {
+      "name": "conflicting_topic_count",
+      "value": "0.00",
+      "unit": "count",
+      "status": "computed",
+      "formula": "supplied observations and explicit freshness rule",
+      "source_ids": [
+        "INPUT:/observations",
+        "INPUT:/max_observation_age_seconds",
+        "INPUT:/reported_at"
+      ],
+      "reason": null
+    }
+  ],
+  "checks": [],
+  "evidence": [
+    {
+      "source_id": "INPUT:/observations/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/observations/0",
+      "sha256": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/events/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/events/0",
+      "sha256": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/snapshots/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/snapshots/0",
+      "sha256": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/snapshots/1",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/snapshots/1",
+      "sha256": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/actions/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/actions/0",
+      "sha256": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/observations",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/observations",
+      "sha256": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/max_observation_age_seconds",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/max_observation_age_seconds",
+      "sha256": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/reported_at",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/reported_at",
+      "sha256": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc",
+      "kind": "observed"
+    }
+  ],
+  "limitations": [
+    "Original synthetic deterministic demonstration; no live model evaluation.",
+    "Draft for accountable human review; no external action or approval tools.",
+    "Domain review pending; no host integration has been exercised.",
+    "Supplied synthetic files only; no live news or market-data feed. Briefing preserves facts, attributed comments and unknowns. It performs no risk-limit calculation (workflow 088 remains distinct)."
+  ],
+  "entries": [
+    {
+      "category": "Observed facts",
+      "item": "O1",
+      "detail": "Fictional equity index: 1000 points (synthetic) as at 2026-12-30T08:55:00Z (current); source ORIGINAL-SYNTHETIC-OBS-1",
+      "source_ids": [
+        "INPUT:/observations/0"
+      ]
+    },
+    {
+      "category": "Attributed commentary",
+      "item": "O1",
+      "detail": "Supplied desk comment: review the scheduled event; no trading view provided — attributed to ORIGINAL-SYNTHETIC-OBS-1",
+      "source_ids": [
+        "INPUT:/observations/0"
+      ]
+    },
+    {
+      "category": "Event calendar",
+      "item": "EV1",
+      "detail": "Fictional market-data release; 2026-12-30T10:00:00-05:00 (America/New_York); ORIGINAL-SYNTHETIC-CALENDAR",
+      "source_ids": [
+        "INPUT:/events/0"
+      ]
+    },
+    {
+      "category": "Approved P&L",
+      "item": "P1",
+      "detail": "125.00 GBP ones; Supplied synthetic pnl amount; no cross-metric aggregation; source run SYNTHETIC-SNAPSHOT-P1 at Original local fixture /snapshots/P1",
+      "source_ids": [
+        "INPUT:/snapshots/0"
+      ]
+    },
+    {
+      "category": "Risk",
+      "item": "R1",
+      "detail": "10.00 GBP ones; Supplied synthetic risk amount; no cross-metric aggregation; source run SYNTHETIC-SNAPSHOT-R1 at Original local fixture /snapshots/R1",
+      "source_ids": [
+        "INPUT:/snapshots/1"
+      ]
+    },
+    {
+      "category": "Actions",
+      "item": "A1",
+      "detail": "Resolve source exceptions and record review decision; owner Fictional treasury reviewer; due 2026-12-31; open",
+      "source_ids": [
+        "INPUT:/actions/0"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "name": "Observations",
+      "columns": [
+        "Topic",
+        "Observed fact",
+        "Timestamp",
+        "Status",
+        "Attributed commentary",
+        "Source"
+      ],
+      "numeric_columns": [],
+      "rows": [
+        {
+          "values": [
+            "Fictional equity index",
+            "1000 points (synthetic)",
+            "2026-12-30T08:55:00Z",
+            "current",
+            "Supplied desk comment: review the scheduled event; no trading view provided",
+            "ORIGINAL-SYNTHETIC-OBS-1"
+          ],
+          "source_ids": [
+            "INPUT:/observations/0"
+          ],
+          "formulas": {}
+        }
+      ]
+    },
+    {
+      "name": "Snapshots",
+      "columns": [
+        "ID",
+        "Section",
+        "Value",
+        "Currency / units",
+        "Date / period",
+        "Definition",
+        "Source run / locator"
+      ],
+      "numeric_columns": [
+        2
+      ],
+      "rows": [
+        {
+          "values": [
+            "P1",
+            "pnl",
+            "125.00",
+            "GBP / ones",
+            "2026-12-30 / 2026-12-30",
+            "Supplied synthetic pnl amount; no cross-metric aggregation",
+            "SYNTHETIC-SNAPSHOT-P1 / Original local fixture /snapshots/P1"
+          ],
+          "source_ids": [
+            "INPUT:/snapshots/0"
+          ],
+          "formulas": {}
+        },
+        {
+          "values": [
+            "R1",
+            "risk",
+            "10.00",
+            "GBP / ones",
+            "2026-12-30 / 2026-12-30",
+            "Supplied synthetic risk amount; no cross-metric aggregation",
+            "SYNTHETIC-SNAPSHOT-R1 / Original local fixture /snapshots/R1"
+          ],
+          "source_ids": [
+            "INPUT:/snapshots/1"
+          ],
+          "formulas": {}
+        }
+      ]
+    }
+  ],
+  "review_required": true,
+  "artifacts": [
+    {
+      "name": "draft.pptx",
+      "format": "pptx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "sha256": "3d067d5c60cb43518f927c76811b35fd8bae20318eb7303572bc922faa97e96f"
+    },
+    {
+      "name": "draft.docx",
+      "format": "docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "53d449a0f10f7e63a6b645a38736a82f92dbf07257727e882c4fcfbf47b5c5f0"
+    }
+  ]
+}

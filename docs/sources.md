@@ -20,3 +20,14 @@ platform routes, not an installed integration. No cloud SDK/CLI version is claim
 The Foundry skill's dependency check stopped because `azd` is missing. No dependency installation,
 cloud command, account access, provision, publication or outbound Teams message followed that check.
 Recheck these official pages and record actual SDK/tool versions when implementing a host adapter.
+
+## Native templates and branding checked 2026-12-30
+
+The implementation retains locked python-docx 1.2.0, python-pptx 1.0.2 and XlsxWriter 3.3.7.
+Chart data and shape editing follow [python-pptx chart documentation](https://python-pptx.readthedocs.io/en/latest/user/charts.html).
+Workbook formulas use explicit checked fixture caches as described by
+[XlsxWriter formula documentation](https://xlsxwriter.readthedocs.io/working_with_formulas.html);
+external Excel/LibreOffice recalculation was not exercised.
+DOCX styling follows [python-docx style documentation](https://python-docx.readthedocs.io/en/latest/user/styles-using.html).
+The JSON branding and catalogue migration formats are repository contracts, not host standards.
+No platform route changed or received new tenant/cloud verification in this batch.

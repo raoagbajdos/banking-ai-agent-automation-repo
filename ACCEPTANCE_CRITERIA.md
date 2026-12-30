@@ -95,3 +95,17 @@ A new workflow PR should include a business description, definitions, source pro
 Release metrics should include catalogue count, runnable workflow count, live model evaluation count, verified target combinations, first-run completion, measured latency/cost where available, and known failures. Do not equate 100 folders, 100 manifests or 100 prompts with 100 verified workflows.
 
 Stop optional testing once the concrete acceptance gate is satisfied. Broaden testing only to resolve an identified risk or cover a newly supported integration.
+
+## Additive treasury/trading preview acceptance
+
+The original ordered catalogue core remains immutable; validated additions may extend it.
+Current 0.3.0 scope is 104 specifications, with 18 deterministic implementations. New IDs
+101–104 remain P1 and existing 090 remains P2; priority does not imply implementation status.
+Independent tests must protect original identities/order and the eight implemented additions.
+Native masters, completed examples, field dictionaries and source-linked financial oracles
+must agree. Test missing/stale data, source scope, amendments/cancellations, signed execution
+cost and tolerances independently. Branding must preserve financial results, evidence and
+review state. Export checks include treasury/trading outside the checkout under default and
+custom profiles. Label native-content HTML previews accurately and retain source hashes.
+External Office recalculation, human domain review and host integration cannot be inferred
+from these local engineering checks.

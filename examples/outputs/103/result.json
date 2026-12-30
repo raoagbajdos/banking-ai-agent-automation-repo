@@ -1,0 +1,368 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "103",
+  "status": "draft",
+  "mode": "deterministic",
+  "synthetic": true,
+  "subject": "Northbridge Components Ltd (fictional)",
+  "metrics": [
+    {
+      "name": "B1_execution_vwap",
+      "value": "101.000000",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "sum(fill quantity * price) / executed quantity",
+      "source_ids": [
+        "INPUT:/orders/0",
+        "INPUT:/max_benchmark_age_seconds"
+      ],
+      "reason": null
+    },
+    {
+      "name": "B1_adverse_bps",
+      "value": "100.00",
+      "unit": "bps",
+      "status": "computed",
+      "formula": "side_sign * (execution VWAP / benchmark - 1) * 10000",
+      "source_ids": [
+        "INPUT:/orders/0",
+        "INPUT:/max_benchmark_age_seconds"
+      ],
+      "reason": null
+    },
+    {
+      "name": "B1_adverse_amount",
+      "value": "100.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "side_sign * (execution VWAP - benchmark) * executed quantity",
+      "source_ids": [
+        "INPUT:/orders/0",
+        "INPUT:/max_benchmark_age_seconds"
+      ],
+      "reason": null
+    },
+    {
+      "name": "B1_fill_rate",
+      "value": "50.00",
+      "unit": "%",
+      "status": "computed",
+      "formula": "executed / supplied order quantity * 100",
+      "source_ids": [
+        "INPUT:/orders/0",
+        "INPUT:/max_benchmark_age_seconds"
+      ],
+      "reason": null
+    },
+    {
+      "name": "S1_execution_vwap",
+      "value": "99.000000",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "sum(fill quantity * price) / executed quantity",
+      "source_ids": [
+        "INPUT:/orders/1",
+        "INPUT:/max_benchmark_age_seconds"
+      ],
+      "reason": null
+    },
+    {
+      "name": "S1_adverse_bps",
+      "value": "100.00",
+      "unit": "bps",
+      "status": "computed",
+      "formula": "side_sign * (execution VWAP / benchmark - 1) * 10000",
+      "source_ids": [
+        "INPUT:/orders/1",
+        "INPUT:/max_benchmark_age_seconds"
+      ],
+      "reason": null
+    },
+    {
+      "name": "S1_adverse_amount",
+      "value": "100.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "side_sign * (execution VWAP - benchmark) * executed quantity",
+      "source_ids": [
+        "INPUT:/orders/1",
+        "INPUT:/max_benchmark_age_seconds"
+      ],
+      "reason": null
+    },
+    {
+      "name": "S1_fill_rate",
+      "value": "100.00",
+      "unit": "%",
+      "status": "computed",
+      "formula": "executed / supplied order quantity * 100",
+      "source_ids": [
+        "INPUT:/orders/1",
+        "INPUT:/max_benchmark_age_seconds"
+      ],
+      "reason": null
+    },
+    {
+      "name": "total_adverse_amount",
+      "value": "200.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "sum order adverse amounts",
+      "source_ids": [
+        "INPUT:/orders"
+      ],
+      "reason": null
+    },
+    {
+      "name": "total_fees",
+      "value": "5.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "sum positive execution fees",
+      "source_ids": [
+        "INPUT:/orders"
+      ],
+      "reason": null
+    },
+    {
+      "name": "all_in_adverse_cost",
+      "value": "205.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "adverse amount + separately identified fees",
+      "source_ids": [
+        "INPUT:/orders"
+      ],
+      "reason": null
+    },
+    {
+      "name": "benchmark_notional_weighted_bps",
+      "value": "100.00",
+      "unit": "bps",
+      "status": "computed",
+      "formula": "sum adverse amounts / sum(benchmark price * executed quantity) * 10000",
+      "source_ids": [
+        "INPUT:/orders"
+      ],
+      "reason": null
+    }
+  ],
+  "checks": [],
+  "evidence": [
+    {
+      "source_id": "INPUT:/orders/0/fills/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/orders/0/fills/0",
+      "sha256": "0c5acd049fb71cc8a91ff0f673a08106d4d6de8785227170735bb5944044b27c",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/orders/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/orders/0",
+      "sha256": "0c5acd049fb71cc8a91ff0f673a08106d4d6de8785227170735bb5944044b27c",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/max_benchmark_age_seconds",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/max_benchmark_age_seconds",
+      "sha256": "0c5acd049fb71cc8a91ff0f673a08106d4d6de8785227170735bb5944044b27c",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/orders/1/fills/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/orders/1/fills/0",
+      "sha256": "0c5acd049fb71cc8a91ff0f673a08106d4d6de8785227170735bb5944044b27c",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/orders/1",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/orders/1",
+      "sha256": "0c5acd049fb71cc8a91ff0f673a08106d4d6de8785227170735bb5944044b27c",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/orders",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/orders",
+      "sha256": "0c5acd049fb71cc8a91ff0f673a08106d4d6de8785227170735bb5944044b27c",
+      "kind": "observed"
+    }
+  ],
+  "limitations": [
+    "Original synthetic deterministic demonstration; no live model evaluation.",
+    "Draft for accountable human review; no external action or approval tools.",
+    "Domain review pending; no host integration has been exercised.",
+    "Positive adverse values mean worse against the supplied benchmark. This is not proven market impact, full implementation shortfall, hedge advice or best-execution certification. Unfilled opportunity cost excluded. Orders aggregate only within one currency; bps are benchmark-notional weighted. Execution VWAP is not market VWAP."
+  ],
+  "entries": [
+    {
+      "category": "Benchmark comparison",
+      "item": "B1",
+      "detail": "Execution VWAP 101.000000; supplied benchmark 100 (Supplied synthetic arrival mid; not market VWAP, 2026-12-30T08:58:00Z); adverse 100.00 bps; fees 2.00 separately",
+      "source_ids": [
+        "INPUT:/orders/0",
+        "INPUT:/max_benchmark_age_seconds"
+      ]
+    },
+    {
+      "category": "Benchmark comparison",
+      "item": "S1",
+      "detail": "Execution VWAP 99.000000; supplied benchmark 100 (Supplied synthetic arrival mid; not market VWAP, 2026-12-30T08:58:00Z); adverse 100.00 bps; fees 3.00 separately",
+      "source_ids": [
+        "INPUT:/orders/1",
+        "INPUT:/max_benchmark_age_seconds"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "name": "Execution",
+      "columns": [
+        "Order",
+        "Side",
+        "Executed quantity",
+        "Execution VWAP",
+        "Benchmark",
+        "Adverse bps",
+        "Adverse amount",
+        "Fees",
+        "All-in cost",
+        "Fill rate percent"
+      ],
+      "numeric_columns": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rows": [
+        {
+          "values": [
+            "B1",
+            "buy",
+            "100",
+            "101",
+            "100",
+            "100.00",
+            "100",
+            "2.00",
+            "102.00",
+            "50.0"
+          ],
+          "source_ids": [
+            "INPUT:/orders/0",
+            "INPUT:/max_benchmark_age_seconds"
+          ],
+          "formulas": {
+            "2": "=IF(COUNT(Fills!C2:C3)>0,SUMIF(Fills!A2:A3,A2,Fills!C2:C3),\"UNAVAILABLE\")",
+            "3": "=IF(ISNUMBER(C2),IF(C2>0,SUMIF(Fills!A2:A3,A2,Fills!E2:E3)/C2,\"UNAVAILABLE\"),\"UNAVAILABLE\")",
+            "5": "=IF(COUNT(D2,E2)=2,IF(B2=\"buy\",1,-1)*(D2/E2-1)*10000,\"UNAVAILABLE\")",
+            "6": "=IF(COUNT(C2,D2,E2)=3,IF(B2=\"buy\",1,-1)*(D2-E2)*C2,\"UNAVAILABLE\")",
+            "8": "=IF(COUNT(G2,H2)=2,G2+H2,\"UNAVAILABLE\")"
+          }
+        },
+        {
+          "values": [
+            "S1",
+            "sell",
+            "100",
+            "99",
+            "100",
+            "100.00",
+            "100",
+            "3.00",
+            "103.00",
+            "100"
+          ],
+          "source_ids": [
+            "INPUT:/orders/1",
+            "INPUT:/max_benchmark_age_seconds"
+          ],
+          "formulas": {
+            "2": "=IF(COUNT(Fills!C2:C3)>0,SUMIF(Fills!A2:A3,A3,Fills!C2:C3),\"UNAVAILABLE\")",
+            "3": "=IF(ISNUMBER(C3),IF(C3>0,SUMIF(Fills!A2:A3,A3,Fills!E2:E3)/C3,\"UNAVAILABLE\"),\"UNAVAILABLE\")",
+            "5": "=IF(COUNT(D3,E3)=2,IF(B3=\"buy\",1,-1)*(D3/E3-1)*10000,\"UNAVAILABLE\")",
+            "6": "=IF(COUNT(C3,D3,E3)=3,IF(B3=\"buy\",1,-1)*(D3-E3)*C3,\"UNAVAILABLE\")",
+            "8": "=IF(COUNT(G3,H3)=2,G3+H3,\"UNAVAILABLE\")"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fills",
+      "columns": [
+        "Order",
+        "Fill",
+        "Quantity",
+        "Price",
+        "Notional"
+      ],
+      "numeric_columns": [
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        {
+          "values": [
+            "B1",
+            "F-B1",
+            "100",
+            "101",
+            "10100"
+          ],
+          "source_ids": [
+            "INPUT:/orders/0/fills/0"
+          ],
+          "formulas": {
+            "4": "=C2*D2"
+          }
+        },
+        {
+          "values": [
+            "S1",
+            "F-S1",
+            "100",
+            "99",
+            "9900"
+          ],
+          "source_ids": [
+            "INPUT:/orders/1/fills/0"
+          ],
+          "formulas": {
+            "4": "=C3*D3"
+          }
+        }
+      ]
+    }
+  ],
+  "review_required": true,
+  "artifacts": [
+    {
+      "name": "draft.docx",
+      "format": "docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "78b3e3bb68cb913d5aedded2967dff46b2175a0e81d74560ae8049ae16da4f0a"
+    },
+    {
+      "name": "draft.xlsx",
+      "format": "xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sha256": "a11a1ef4945e44969eb6532184386cc563a5a9680addd4cc8a44d75d50e4e274"
+    }
+  ]
+}

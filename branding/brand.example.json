@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "display_name": "Your organisation",
+  "short_name": "Your organisation",
+  "logo": "assets/your-logo.png",
+  "colours": {
+    "primary": "#153C57",
+    "accent": "#187584",
+    "text": "#253747",
+    "background": "#F5F7F9"
+  },
+  "font_family": "Calibri",
+  "font_fallback": "Arial",
+  "footer": "Draft for accountable human review",
+  "website": "",
+  "contact": ""
+}

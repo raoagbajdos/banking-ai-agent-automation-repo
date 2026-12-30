@@ -2,22 +2,25 @@
 
 **Choose a banking task. Produce an editable draft. Inspect its evidence.**
 
-Ten original synthetic workflow demonstrations cover credit, corporate banking, operations,
-trade finance and KYC. They run locally without cloud keys and produce Word, Excel,
+Eighteen original synthetic workflow demonstrations cover treasury, trading, credit, corporate
+banking, operations, trade finance and KYC. They run locally without cloud keys and produce Word, Excel,
 PowerPoint or HTML drafts with calculation lineage and an evidence register.
 
-**Engineering preview:** 100 catalogue entries; 10 deterministic demos; 90 specifications.
+**Engineering preview:** 104 catalogue entries; 18 deterministic demos; 86 specifications.
 No live-model agent, cloud deployment or Copilot/Teams installation has been verified.
 An accountable banking professional reviews every output. [Current evidence and limits](STATUS.md).
 
-![Actual local Banking Agent Kit catalogue, with task search and filters](docs/screenshots/catalogue-desktop.png)
+![Actual treasury catalogue filtered to deterministic demonstrations](docs/screenshots/treasury-catalogue.png)
+
+[Treasury and trading walkthrough with exact commands](docs/guides/treasury-trading.md).
+Build this view with `uv run banking-agent build-site --output dist/catalogue`.
 
 ## Start here
 
 | You want to… | Follow this guide |
 | --- | --- |
 | Try an example or run a workflow | [Using the workflows](docs/quickstart.md) |
-| Choose among the ten implemented tasks | [Workflow directory](agents/README.md) |
+| Choose among the implemented tasks | [Workflow directory](agents/README.md) |
 | Change a fixture, add a workflow or connect a model | [Extension guide](docs/guides/extending.md) |
 | Install a personal skill in Microsoft 365 Copilot | [Copilot guide](docs/copilot.md) |
 | Adapt the Python code for Microsoft Foundry | [Foundry guide](docs/guides/foundry.md) |
@@ -60,6 +63,40 @@ uv run banking-agent build-site --output dist/catalogue
 Open `dist/catalogue/index.html`; search by task and filter department, input/output format,
 maturity and exercised local host. Each implemented page links its actual editable examples.
 See the [current screenshot walkthrough](docs/screenshots/README.md).
+
+## Treasury, trading and your branding
+
+Each preview below links a real editable synthetic output. Document images are **labelled HTML
+views parsed from native files**, rather than Excel or PowerPoint screenshots. Source hashes,
+capture tools and reproducible commands are in the [screenshot gallery](docs/screenshots/README.md).
+
+![Actual trading catalogue showing four implemented tasks](docs/screenshots/trading-catalogue.png)
+
+[Trading tasks and commands](docs/guides/treasury-trading.md); build with the catalogue command above.
+
+![HTML preview of the generated liquidity workbook, showing cash and buffer calculations](docs/screenshots/liquidity-preview.png)
+
+[Editable liquidity XLSX](examples/outputs/081/draft.xlsx):
+`uv run banking-agent demo 081 --mode deterministic --output runs/liquidity`.
+Available opening 100 + inflow 30 − outflow 50 = projected 80; restricted cash remains separate.
+
+![HTML preview of the generated desk P&L bridge](docs/screenshots/pnl-preview.png)
+
+[Editable P&L XLSX](examples/outputs/101/draft.xlsx):
+`uv run banking-agent demo 101 --mode deterministic --output runs/pnl`.
+Reported 125 minus explained 120 leaves residual 5 against supplied tolerance 2.
+
+![HTML preview of an editable treasury committee slide with table and native chart data](docs/screenshots/committee-preview.png)
+
+[Editable committee PPTX](examples/outputs/090/draft.pptx):
+`uv run banking-agent demo 090 --mode deterministic --output runs/committee`.
+
+![The same liquidity data in a fictional Harbour Example branding profile, HTML preview](docs/screenshots/liquidity-fictional-preview.png)
+
+[Editable branded XLSX](examples/branded/081-fictional/draft.xlsx):
+`uv run banking-agent demo 081 --mode deterministic --brand branding/fictional.json --output runs/branded-liquidity`.
+[Make this your organisation's kit](branding/README.md) or download [editable blank templates](templates/README.md).
+Editing a native master does not change future runs; the documented Python renderers control generation.
 
 ## How a demonstration runs
 

@@ -12,6 +12,9 @@ guides describe the integration work required; their existence does not establis
 - [Share through Microsoft Teams](guides/teams.md).
 - [Run the local Node / npx launcher](../packages/cli/README.md).
 
+- [Treasury and trading: inputs, exact commands and independent expected values](guides/treasury-trading.md).
+- [Editable template gallery](../templates/README.md) and [organisation branding](../branding/README.md).
+
 ## Extend
 
 - [Change inputs, add business logic, create a workflow or introduce a model](guides/extending.md).
@@ -22,6 +25,8 @@ guides describe the integration work required; their existence does not establis
 - [Capabilities and verification matrix](../adapters/README.md).
 - [Source links and checked dates](sources.md).
 
+- [Additive catalogue migration and preserved identities](../catalogue/README.md).
+
 ## Maintain
 
 - [Contribution process](../CONTRIBUTING.md), [security](../SECURITY.md) and [conduct](../CODE_OF_CONDUCT.md).
@@ -31,12 +36,12 @@ guides describe the integration work required; their existence does not establis
 
 | Route | Available in this checkout | Verification |
 | --- | --- | --- |
-| Python CLI | Ten demos, inventory, capability report, catalogue/export | Local tests; see STATUS |
+| Python CLI | Eighteen demos, inventory, capability report, catalogue/export | Local tests; see STATUS |
 | Copilot personal skill | Standalone ZIP builder and historical examples | Isolated local execution; tenant unverified |
 | Local npx | Private tarball launcher delegating to Python | Local smoke checks; no registry publication |
 | Teams documents / skills | Manual sharing instructions | No Teams upload performed |
 | Foundry / Bedrock AgentCore | Integration design and handoff checklist | No provider/runtime adapter or deployment |
 | Hosted Teams agent | Foundry / Copilot Studio paths documented | No hosted endpoint or Teams app built |
 
-Ninety catalogue entries still lack their own runnable implementation. Full Office
+Eighty-six catalogue entries still lack their own runnable implementation. Full Office
 layout/recalculation and domain review remain pending. Follow PLAN.md for implementation milestones.

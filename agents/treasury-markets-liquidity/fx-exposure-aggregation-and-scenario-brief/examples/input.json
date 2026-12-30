@@ -1,0 +1,46 @@
+{
+  "synthetic": true,
+  "entity": "Northbridge Components Ltd (fictional)",
+  "as_of": "2026-12-30",
+  "currency": "GBP",
+  "unit": "ones",
+  "reported_at": "2026-12-30T09:00:00Z",
+  "prepared_by": "Synthetic analyst",
+  "reviewer": "Pending accountable reviewer",
+  "reference_number": "SYNTHETIC-TRAINING",
+  "model": "linear-cash-flow",
+  "quotation": "reporting-currency-per-exposure-unit",
+  "aggregation_rule": "sum-within-permitted-entity-currency-bucket",
+  "permitted_scopes": [
+    {
+      "entity": "Northbridge Components Ltd (fictional)",
+      "currency": "EUR",
+      "bucket": "30d"
+    }
+  ],
+  "exposures": [
+    {
+      "id": "EUR-CF1",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "currency": "EUR",
+      "bucket": "30d",
+      "instrument": "cash-flow",
+      "amount": "1000.00"
+    }
+  ],
+  "rates": [
+    {
+      "currency": "EUR",
+      "at": "2026-12-30T08:55:00Z",
+      "reporting_per_unit": "0.85",
+      "source_ref": "ORIGINAL-SYNTHETIC-EURGBP"
+    }
+  ],
+  "max_rate_age_seconds": 3600,
+  "scenarios": [
+    {
+      "name": "Supplied +10% rate shock",
+      "rate_shock_fraction": "0.10"
+    }
+  ]
+}

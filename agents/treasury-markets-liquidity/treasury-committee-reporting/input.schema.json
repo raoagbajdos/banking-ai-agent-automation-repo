@@ -1,0 +1,254 @@
+{
+  "$defs": {
+    "Action": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "entity": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Entity",
+          "type": "string"
+        },
+        "task": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Task",
+          "type": "string"
+        },
+        "owner": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Owner",
+          "type": "string"
+        },
+        "due": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "title": "Due",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "closed"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "entity",
+        "task",
+        "owner",
+        "due",
+        "status"
+      ],
+      "title": "Action",
+      "type": "object"
+    },
+    "Snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "section": {
+          "enum": [
+            "liquidity",
+            "funding",
+            "risk",
+            "scenario",
+            "pnl"
+          ],
+          "title": "Section",
+          "type": "string"
+        },
+        "entity": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Entity",
+          "type": "string"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "unit": {
+          "const": "ones",
+          "title": "Unit",
+          "type": "string"
+        },
+        "period": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Period",
+          "type": "string"
+        },
+        "as_of": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "title": "As Of",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "pattern": "^-?[0-9]{1,13}(?:\\.[0-9]{1,2})?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "definition": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Definition",
+          "type": "string"
+        },
+        "source_run": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Source Run",
+          "type": "string"
+        },
+        "source_ref": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "section",
+        "entity",
+        "currency",
+        "unit",
+        "period",
+        "as_of",
+        "value",
+        "definition",
+        "source_run",
+        "source_ref"
+      ],
+      "title": "Snapshot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "synthetic": {
+      "const": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "entity": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Entity",
+      "type": "string"
+    },
+    "as_of": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "title": "As Of",
+      "type": "string"
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "type": "string"
+    },
+    "unit": {
+      "const": "ones",
+      "title": "Unit",
+      "type": "string"
+    },
+    "reported_at": {
+      "maxLength": 40,
+      "minLength": 20,
+      "pattern": "T.*(?:Z|[+-][0-9]{2}:[0-9]{2})$",
+      "title": "Reported At",
+      "type": "string"
+    },
+    "prepared_by": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Prepared By",
+      "type": "string"
+    },
+    "reviewer": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Reviewer",
+      "type": "string"
+    },
+    "reference_number": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Reference Number",
+      "type": "string"
+    },
+    "period": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Period",
+      "type": "string"
+    },
+    "snapshots": {
+      "items": {
+        "$ref": "#/$defs/Snapshot"
+      },
+      "maxItems": 50,
+      "title": "Snapshots",
+      "type": "array"
+    },
+    "decisions_for_review": {
+      "items": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Decisions For Review",
+      "type": "array"
+    },
+    "actions": {
+      "items": {
+        "$ref": "#/$defs/Action"
+      },
+      "maxItems": 50,
+      "title": "Actions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "synthetic",
+    "entity",
+    "as_of",
+    "currency",
+    "unit",
+    "reported_at",
+    "prepared_by",
+    "reviewer",
+    "reference_number",
+    "period",
+    "snapshots",
+    "decisions_for_review",
+    "actions"
+  ],
+  "title": "CommitteeReport",
+  "type": "object"
+}

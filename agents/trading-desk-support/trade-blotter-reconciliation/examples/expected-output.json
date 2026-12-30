@@ -1,0 +1,326 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "102",
+  "status": "draft",
+  "mode": "deterministic",
+  "synthetic": true,
+  "subject": "Northbridge Components Ltd (fictional)",
+  "metrics": [
+    {
+      "name": "exact_matches",
+      "value": "1.00",
+      "unit": "count",
+      "status": "computed",
+      "formula": "explicit stable trade IDs; highest-revision lifecycle rule",
+      "source_ids": [
+        "INPUT:/left",
+        "INPUT:/right",
+        "INPUT:/lifecycle_rule",
+        "INPUT:/quantity_tolerance",
+        "INPUT:/price_tolerance"
+      ],
+      "reason": null
+    },
+    {
+      "name": "field_mismatches",
+      "value": "1.00",
+      "unit": "count",
+      "status": "computed",
+      "formula": "explicit stable trade IDs; highest-revision lifecycle rule",
+      "source_ids": [
+        "INPUT:/left",
+        "INPUT:/right",
+        "INPUT:/lifecycle_rule",
+        "INPUT:/quantity_tolerance",
+        "INPUT:/price_tolerance"
+      ],
+      "reason": null
+    },
+    {
+      "name": "unmatched_records",
+      "value": "2.00",
+      "unit": "count",
+      "status": "computed",
+      "formula": "explicit stable trade IDs; highest-revision lifecycle rule",
+      "source_ids": [
+        "INPUT:/left",
+        "INPUT:/right",
+        "INPUT:/lifecycle_rule",
+        "INPUT:/quantity_tolerance",
+        "INPUT:/price_tolerance"
+      ],
+      "reason": null
+    },
+    {
+      "name": "cancelled_both",
+      "value": "0.00",
+      "unit": "count",
+      "status": "computed",
+      "formula": "explicit stable trade IDs; highest-revision lifecycle rule",
+      "source_ids": [
+        "INPUT:/left",
+        "INPUT:/right",
+        "INPUT:/lifecycle_rule",
+        "INPUT:/quantity_tolerance",
+        "INPUT:/price_tolerance"
+      ],
+      "reason": null
+    },
+    {
+      "name": "unresolved_duplicates",
+      "value": "0.00",
+      "unit": "count",
+      "status": "computed",
+      "formula": "explicit stable trade IDs; highest-revision lifecycle rule",
+      "source_ids": [
+        "INPUT:/left",
+        "INPUT:/right",
+        "INPUT:/lifecycle_rule",
+        "INPUT:/quantity_tolerance",
+        "INPUT:/price_tolerance"
+      ],
+      "reason": null
+    }
+  ],
+  "checks": [],
+  "evidence": [
+    {
+      "source_id": "INPUT:/left/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/left/0",
+      "sha256": "340824f58349c5e070d4196f9135a7e6fccc5e2552128e9a8241145e88818b3a",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/right/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/right/0",
+      "sha256": "340824f58349c5e070d4196f9135a7e6fccc5e2552128e9a8241145e88818b3a",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/lifecycle_rule",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/lifecycle_rule",
+      "sha256": "340824f58349c5e070d4196f9135a7e6fccc5e2552128e9a8241145e88818b3a",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/field_mapping",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/field_mapping",
+      "sha256": "340824f58349c5e070d4196f9135a7e6fccc5e2552128e9a8241145e88818b3a",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/left/1",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/left/1",
+      "sha256": "340824f58349c5e070d4196f9135a7e6fccc5e2552128e9a8241145e88818b3a",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/right/1",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/right/1",
+      "sha256": "340824f58349c5e070d4196f9135a7e6fccc5e2552128e9a8241145e88818b3a",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/left/2",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/left/2",
+      "sha256": "340824f58349c5e070d4196f9135a7e6fccc5e2552128e9a8241145e88818b3a",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/right/2",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/right/2",
+      "sha256": "340824f58349c5e070d4196f9135a7e6fccc5e2552128e9a8241145e88818b3a",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/left",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/left",
+      "sha256": "340824f58349c5e070d4196f9135a7e6fccc5e2552128e9a8241145e88818b3a",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/right",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/right",
+      "sha256": "340824f58349c5e070d4196f9135a7e6fccc5e2552128e9a8241145e88818b3a",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/quantity_tolerance",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/quantity_tolerance",
+      "sha256": "340824f58349c5e070d4196f9135a7e6fccc5e2552128e9a8241145e88818b3a",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/price_tolerance",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/price_tolerance",
+      "sha256": "340824f58349c5e070d4196f9135a7e6fccc5e2552128e9a8241145e88818b3a",
+      "kind": "observed"
+    }
+  ],
+  "limitations": [
+    "Original synthetic deterministic demonstration; no live model evaluation.",
+    "Draft for accountable human review; no external action or approval tools.",
+    "Domain review pending; no host integration has been exercised.",
+    "Snapshot lifecycle: highest integer revision wins, cancelled highest revision removes the active trade. Duplicate revisions remain unresolved. No fuzzy matching, booking, settlement or valuation."
+  ],
+  "entries": [
+    {
+      "category": "Reconciliation",
+      "item": "T1",
+      "detail": "exact_matches: Selected stable trade/revision keys and all mapped fields agree within supplied tolerances",
+      "source_ids": [
+        "INPUT:/left/0",
+        "INPUT:/right/0",
+        "INPUT:/lifecycle_rule",
+        "INPUT:/field_mapping"
+      ]
+    },
+    {
+      "category": "Reconciliation",
+      "item": "T2",
+      "detail": "field_mismatches: price outside tolerance",
+      "source_ids": [
+        "INPUT:/left/1",
+        "INPUT:/right/1",
+        "INPUT:/lifecycle_rule",
+        "INPUT:/field_mapping"
+      ]
+    },
+    {
+      "category": "Reconciliation",
+      "item": "T3",
+      "detail": "unmatched_records: Stable key absent from one export; no fuzzy match substituted",
+      "source_ids": [
+        "INPUT:/left/2",
+        "INPUT:/lifecycle_rule",
+        "INPUT:/field_mapping"
+      ]
+    },
+    {
+      "category": "Reconciliation",
+      "item": "T4",
+      "detail": "unmatched_records: Stable key absent from one export; no fuzzy match substituted",
+      "source_ids": [
+        "INPUT:/right/2",
+        "INPUT:/lifecycle_rule",
+        "INPUT:/field_mapping"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "name": "Reconciliation",
+      "columns": [
+        "Trade ID",
+        "Classification",
+        "Left record",
+        "Right record",
+        "Detail"
+      ],
+      "numeric_columns": [],
+      "rows": [
+        {
+          "values": [
+            "T1",
+            "exact_matches",
+            "L1",
+            "R1",
+            "Selected stable trade/revision keys and all mapped fields agree within supplied tolerances"
+          ],
+          "source_ids": [
+            "INPUT:/left/0",
+            "INPUT:/right/0",
+            "INPUT:/lifecycle_rule",
+            "INPUT:/field_mapping"
+          ],
+          "formulas": {}
+        },
+        {
+          "values": [
+            "T2",
+            "field_mismatches",
+            "L2",
+            "R2",
+            "price outside tolerance"
+          ],
+          "source_ids": [
+            "INPUT:/left/1",
+            "INPUT:/right/1",
+            "INPUT:/lifecycle_rule",
+            "INPUT:/field_mapping"
+          ],
+          "formulas": {}
+        },
+        {
+          "values": [
+            "T3",
+            "unmatched_records",
+            "L3",
+            null,
+            "Stable key absent from one export; no fuzzy match substituted"
+          ],
+          "source_ids": [
+            "INPUT:/left/2",
+            "INPUT:/lifecycle_rule",
+            "INPUT:/field_mapping"
+          ],
+          "formulas": {}
+        },
+        {
+          "values": [
+            "T4",
+            "unmatched_records",
+            null,
+            "R4",
+            "Stable key absent from one export; no fuzzy match substituted"
+          ],
+          "source_ids": [
+            "INPUT:/right/2",
+            "INPUT:/lifecycle_rule",
+            "INPUT:/field_mapping"
+          ],
+          "formulas": {}
+        }
+      ]
+    }
+  ],
+  "review_required": true,
+  "artifacts": [
+    {
+      "name": "draft.docx",
+      "format": "docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "0ffc7a1cf7c44ae02f9a6a25f880d96fe99e7e76c91f22260ffe23c9b9b350d9"
+    },
+    {
+      "name": "draft.xlsx",
+      "format": "xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sha256": "29b08b964ed98ea4bae23ff6599ce6a3e6dbbc222334d5b84dfde15550264230"
+    }
+  ]
+}

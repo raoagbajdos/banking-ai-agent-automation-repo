@@ -5,10 +5,11 @@ from pathlib import Path
 from docx import Document
 from docx.shared import Inches, Pt
 
+from .branding import apply_docx_brand
 from .contracts import Result
 
 
-def render_credit_memo(result: Result, data: dict, template: str, path: Path):
+def render_credit_memo(result: Result, data: dict, template: str, path: Path, brand=None):
     doc = Document()
     section = doc.sections[0]
     section.top_margin = section.bottom_margin = Inches(0.7)
@@ -82,6 +83,7 @@ def render_credit_memo(result: Result, data: dict, template: str, path: Path):
                 )
     doc.core_properties.title = "Synthetic draft credit memorandum"
     doc.core_properties.author = "Banking Agent Kit"
+    apply_docx_brand(doc, brand)
     doc.save(path)
 
 

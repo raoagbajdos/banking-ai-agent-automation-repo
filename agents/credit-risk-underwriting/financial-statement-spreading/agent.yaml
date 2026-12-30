@@ -33,5 +33,9 @@
     "external_action_tools_included": false
   },
   "supported_hosts": [],
-  "execution_mode": "read-only-and-draft"
+  "execution_mode": "read-only-and-draft",
+  "native_templates": {
+    "xlsx": "assets/template.xlsx"
+  },
+  "field_dictionary": "assets/fields.md"
 }

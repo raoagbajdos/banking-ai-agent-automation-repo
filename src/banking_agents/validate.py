@@ -9,7 +9,7 @@ import yaml
 
 from .common import WorkflowError, read_json
 from .registry import catalogue, package
-from .workflows import HANDLERS
+from .workflow_registry import ALL_HANDLERS
 
 REQUIRED = [
     "agent.yaml",
@@ -48,28 +48,33 @@ def validate(root: Path):
     jsonschema.validate(data, read_json(root / "schemas/catalogue.schema.json"))
     original = read_json(root / "docs/design/build-pack/catalogue.json")
     rows = data["use_cases"]
-    if [r["id"] for r in rows] != [r["id"] for r in original["use_cases"]] or len(
+    core = original["use_cases"]
+    if [r["id"] for r in rows[: len(core)]] != [r["id"] for r in core] or len(
         {r["id"] for r in rows}
-    ) != 100:
-        raise WorkflowError("Catalogue must preserve all 100 unique ordered IDs")
-    for actual, supplied in zip(rows, original["use_cases"], strict=True):
+    ) != len(rows):
+        raise WorkflowError(
+            "Catalogue must preserve the original ordered core and unique additive IDs"
+        )
+    if any(int(r["id"]) <= max(int(c["id"]) for c in core) for r in rows[len(core) :]):
+        raise WorkflowError("Additive IDs must follow the immutable original core")
+    for actual, supplied in zip(rows[: len(core)], core, strict=True):
         for key in ("slug", "department", "priority", "name"):
             if actual[key] != supplied[key]:
                 raise WorkflowError(f"Changed catalogue identity: {actual['id']}/{key}")
     counts = Counter(r["department"] for r in rows)
-    if len(counts) != 10 or set(counts.values()) != {10}:
-        raise WorkflowError("Expected ten departmental groups of ten")
     if {d["name"]: d["count"] for d in data["departments"]} != dict(counts):
         raise WorkflowError("Declared department groups do not match the catalogue rows")
-    if len({r["slug"] for r in rows}) != 100 or sum(r["priority"] == "P0" for r in rows) != 10:
-        raise WorkflowError("Expected unique slugs and exactly ten P0 workflows")
+    if len({d["name"] for d in data["departments"]}) != len(data["departments"]) or len(
+        {r["slug"] for r in rows}
+    ) != len(rows):
+        raise WorkflowError("Expected unique departmental names and workflow slugs")
     checked = 0
     manifest_schema = read_json(root / "schemas/manifest.schema.json")
     for manifest_path in sorted((root / "agents").glob("*/*/agent.yaml")):
         pkg = manifest_path.parent
         manifest = yaml.safe_load(manifest_path.read_text())
         jsonschema.validate(manifest, manifest_schema)
-        implemented_functions = {handler.__name__ for handler in HANDLERS.values()} | {
+        implemented_functions = {handler.__name__ for handler in ALL_HANDLERS.values()} | {
             "calculate_credit_metrics",
             "render_credit_memo",
             "render_outputs",
@@ -81,6 +86,10 @@ def validate(root: Path):
         for path in REQUIRED:
             safe_resource(pkg, path)
         safe_resource(pkg, manifest["template"])
+        for relative in manifest.get("native_templates", {}).values():
+            safe_resource(pkg, relative)
+        if manifest.get("field_dictionary"):
+            safe_resource(pkg, manifest["field_dictionary"])
         skill = (pkg / "SKILL.md").read_text()
         if not skill.startswith("---\n"):
             raise WorkflowError("SKILL.md requires YAML frontmatter")
@@ -105,4 +114,4 @@ def validate(root: Path):
             read_json(pkg / "examples/input.json"), read_json(pkg / "input.schema.json")
         )
         checked += 1
-    return f"Catalogue: 100 IDs / 10 departments; {checked} source package(s) validated. Host and domain validation remain separate."
+    return f"Catalogue: {len(rows)} IDs / {len(counts)} departments; {checked} source package(s) validated. Host and domain validation remain separate."

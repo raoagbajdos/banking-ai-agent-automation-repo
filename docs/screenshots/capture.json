@@ -1,54 +1,156 @@
 {
-  "captured_at": "2026-12-30T16:02:17.489662+00:00",
+  "captured_at": "2026-12-30T18:14:55.531158+00:00",
   "browser": "159.0.8154.113",
   "playwright": "1.66.1",
   "scope": "local original synthetic examples; no tenant/cloud screenshots",
   "captures": [
     {
       "image": "catalogue-desktop.png",
-      "image_sha256": "b0f4b7b44e723d531b0a3f71fb1dff298dc3ead70fc01a0f56935e8a5a6f5099",
+      "image_sha256": "2c39a4cf16be618a7a4043713b31647c86b1e3cbfed788848957115667f7ab8b",
       "source": "index.html",
-      "source_sha256": "c9f3780c846521d0309b5fe19ecb808bd05073cf384a9b09f72e161d4ee8bed9",
+      "source_sha256": "c51f9fa297b5fbe3b577d1f7e4892e81a231bbb1003e31868bfc50737ffedb93",
       "viewport": {
         "width": 1440,
         "height": 1100
-      }
+      },
+      "full_page": false
     },
     {
       "image": "catalogue-search.png",
-      "image_sha256": "7e440aa95be94db73435bf32298a496c40f9ef4304fb0122a480bfabd25d5583",
+      "image_sha256": "09f97e890701e7bb2ea40dc71d8584ff1e07c50fa414a27238d44e25560405d7",
       "source": "index.html",
-      "source_sha256": "c9f3780c846521d0309b5fe19ecb808bd05073cf384a9b09f72e161d4ee8bed9",
+      "source_sha256": "c51f9fa297b5fbe3b577d1f7e4892e81a231bbb1003e31868bfc50737ffedb93",
       "viewport": {
         "width": 1440,
         "height": 1100
-      }
+      },
+      "full_page": false
+    },
+    {
+      "image": "treasury-catalogue.png",
+      "image_sha256": "4cc6290830281d3e87bb39dd640407757374dd1c087decb6d08869bd6399c018",
+      "source": "index.html",
+      "source_sha256": "c51f9fa297b5fbe3b577d1f7e4892e81a231bbb1003e31868bfc50737ffedb93",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "full_page": true
+    },
+    {
+      "image": "trading-catalogue.png",
+      "image_sha256": "9b4cb7dad863c7f21446047a51b0588e822e85855469c1bacf840b746153a8c6",
+      "source": "index.html",
+      "source_sha256": "c51f9fa297b5fbe3b577d1f7e4892e81a231bbb1003e31868bfc50737ffedb93",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "full_page": true
     },
     {
       "image": "catalogue-mobile.png",
-      "image_sha256": "a3fd865a964a9994a67d5546faa6a82fe79cc0fa7d006e65fdf9f50d0ada1b88",
+      "image_sha256": "c91a9cf69398e412d731f4fa9535fb98b8eeb3851d01360c7035ad5b3f2d1d07",
       "source": "index.html",
-      "source_sha256": "c9f3780c846521d0309b5fe19ecb808bd05073cf384a9b09f72e161d4ee8bed9",
+      "source_sha256": "c51f9fa297b5fbe3b577d1f7e4892e81a231bbb1003e31868bfc50737ffedb93",
       "viewport": {
         "width": 390,
         "height": 844
-      }
+      },
+      "full_page": false
     },
     {
       "image": "credit-workflow.png",
-      "image_sha256": "425603058f0385e53b2df0d67fb3b988428b7e719d82b86c34bcd81791e0a8d6",
+      "image_sha256": "8b34bc8434aac1952565c08cb39f4cbf155e4540c77291b823fbc7e744e45d38",
       "source": "032.html",
-      "source_sha256": "b52718d7270c364ec853a631e298813b9c9645ef20a638243af296cc7bcd3014",
+      "source_sha256": "e069668ad09321e47cc9202937a0775dac64f05f08d9339737051cfddeab61c0",
       "viewport": {
         "width": 1440,
         "height": 1100
+      },
+      "full_page": false
+    },
+    {
+      "image": "liquidity-preview.png",
+      "image_sha256": "0535410377c0fe61a0b3546fbd71d3b799012048f6953d58be03906557020805",
+      "source": "examples/previews/081.html",
+      "source_sha256": "ad2ab0ae7ec63045d0b7dbaa2f3e7c772f0c74368fa8aff4ff8ad7d389255f11",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "full_page": false,
+      "native_content": {
+        "source_path": "examples/outputs/081/draft.xlsx",
+        "source_sha256": "7f21647cbb28670d7f91fe182bf249d75e3943cde2896c24bef908d58a6cde97",
+        "preview_kind": "HTML approximation of actual native contents; no Office pagination claim",
+        "slide_number": null,
+        "tool": "native file parser → explicitly labelled HTML preview",
+        "parser_version": "3.1.5"
+      }
+    },
+    {
+      "image": "pnl-preview.png",
+      "image_sha256": "9ea67f11bcd3b101f8b7c3ef5032188374622ebaa39f9a2dfd591e7c32ec50a4",
+      "source": "examples/previews/101.html",
+      "source_sha256": "2588939d8ad4062f70e5d622f86ed21046d90bf4a15d3779b625a8772b03724e",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "full_page": false,
+      "native_content": {
+        "source_path": "examples/outputs/101/draft.xlsx",
+        "source_sha256": "9f1f09ae92c39f1af93b2a62142ee11101b369f2057c5f32dd3e6ce63cf0a054",
+        "preview_kind": "HTML approximation of actual native contents; no Office pagination claim",
+        "slide_number": null,
+        "tool": "native file parser → explicitly labelled HTML preview",
+        "parser_version": "3.1.5"
+      }
+    },
+    {
+      "image": "committee-preview.png",
+      "image_sha256": "f69549247057515c36371c7737351da2499e916899bd3819cfcf1db238ad8f2c",
+      "source": "examples/previews/090.html",
+      "source_sha256": "8ca2fa8e982280f07f86f543d11cc09235fabc1e3e2f47d658816c1a9b82d8f6",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "full_page": false,
+      "native_content": {
+        "source_path": "examples/outputs/090/draft.pptx",
+        "source_sha256": "31207dc194a1c57ff2d48b2a999b087dfe1950443ef3f5c954a8a254239ecd94",
+        "preview_kind": "HTML approximation of actual native contents; no Office pagination claim",
+        "slide_number": 14,
+        "tool": "native file parser → explicitly labelled HTML preview",
+        "parser_version": "1.0.2"
+      }
+    },
+    {
+      "image": "liquidity-fictional-preview.png",
+      "image_sha256": "8cf01909d6fc0fa024aa5571b5cb365e04e01a3b4cda5710ffbf86c6a896e7d1",
+      "source": "examples/previews/081-fictional.html",
+      "source_sha256": "48a655bbf4b52733648b369d30996ddf99c99c1e748eeed19f7b042964c9302d",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "full_page": false,
+      "native_content": {
+        "source_path": "examples/branded/081-fictional/draft.xlsx",
+        "source_sha256": "f224c2ad293c0a31cec69eb8b0f227a2bef5e29febc44abce17d515c20006be6",
+        "preview_kind": "HTML approximation of actual native contents; no Office pagination claim",
+        "slide_number": null,
+        "tool": "native file parser → explicitly labelled HTML preview",
+        "parser_version": "3.1.5"
       }
     },
     {
       "image": "credit-memo.png",
-      "image_sha256": "54cde041b34d9b5bc16644ba76dce45584d23f8c2d73c8afd44234e978461a35",
+      "image_sha256": "e6ebdecac0529a0dff974be7a757b1c3580d8b9bc3dee9295f161e0d9f91927f",
       "source": "examples/outputs/032/credit-memo.docx",
-      "source_sha256": "a6ebc422d21240ac0c7fa45cf13b687eda6f8bd9e25e8f6cdcb7bcb858e4da22",
+      "source_sha256": "3027651edffcadbb7f601e854e5407cf93e9f1bb32a0cdc4368579dc216dcd47",
       "tool": "macOS Quick Look; first page only"
     }
   ]

@@ -212,6 +212,82 @@
       ],
       "title": "Metric",
       "type": "object"
+    },
+    "Table": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "numeric_columns": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Numeric Columns",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/TableRow"
+          },
+          "title": "Rows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "columns",
+        "numeric_columns"
+      ],
+      "title": "Table",
+      "type": "object"
+    },
+    "TableRow": {
+      "additionalProperties": false,
+      "properties": {
+        "values": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Values",
+          "type": "array"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "formulas": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Formulas",
+          "type": "object"
+        }
+      },
+      "required": [
+        "values",
+        "source_ids"
+      ],
+      "title": "TableRow",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -283,6 +359,13 @@
         "$ref": "#/$defs/Entry"
       },
       "title": "Entries",
+      "type": "array"
+    },
+    "tables": {
+      "items": {
+        "$ref": "#/$defs/Table"
+      },
+      "title": "Tables",
       "type": "array"
     },
     "review_required": {

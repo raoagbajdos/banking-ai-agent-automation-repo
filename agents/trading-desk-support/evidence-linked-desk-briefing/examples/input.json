@@ -1,0 +1,71 @@
+{
+  "synthetic": true,
+  "entity": "Northbridge Components Ltd (fictional)",
+  "as_of": "2026-12-30",
+  "currency": "GBP",
+  "unit": "ones",
+  "reported_at": "2026-12-30T09:00:00Z",
+  "prepared_by": "Synthetic analyst",
+  "reviewer": "Pending accountable reviewer",
+  "reference_number": "SYNTHETIC-TRAINING",
+  "desk": "Synthetic cash equities",
+  "period": "2026-12-30",
+  "max_observation_age_seconds": 3600,
+  "observations": [
+    {
+      "id": "O1",
+      "topic": "Fictional equity index",
+      "observed_value": "1000 points (synthetic)",
+      "at": "2026-12-30T08:55:00Z",
+      "source_ref": "ORIGINAL-SYNTHETIC-OBS-1",
+      "commentary": "Supplied desk comment: review the scheduled event; no trading view provided"
+    }
+  ],
+  "events": [
+    {
+      "id": "EV1",
+      "name": "Fictional market-data release",
+      "at": "2026-12-30T10:00:00-05:00",
+      "time_zone": "America/New_York",
+      "source_ref": "ORIGINAL-SYNTHETIC-CALENDAR"
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "P1",
+      "section": "pnl",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "currency": "GBP",
+      "unit": "ones",
+      "period": "2026-12-30",
+      "as_of": "2026-12-30",
+      "value": "125.00",
+      "definition": "Supplied synthetic pnl amount; no cross-metric aggregation",
+      "source_run": "SYNTHETIC-SNAPSHOT-P1",
+      "source_ref": "Original local fixture /snapshots/P1"
+    },
+    {
+      "id": "R1",
+      "section": "risk",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "currency": "GBP",
+      "unit": "ones",
+      "period": "2026-12-30",
+      "as_of": "2026-12-30",
+      "value": "10.00",
+      "definition": "Supplied synthetic risk amount; no cross-metric aggregation",
+      "source_run": "SYNTHETIC-SNAPSHOT-R1",
+      "source_ref": "Original local fixture /snapshots/R1"
+    }
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "task": "Resolve source exceptions and record review decision",
+      "owner": "Fictional treasury reviewer",
+      "due": "2026-12-31",
+      "status": "open"
+    }
+  ]
+}

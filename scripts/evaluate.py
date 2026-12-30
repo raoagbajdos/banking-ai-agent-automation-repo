@@ -4,17 +4,18 @@ import tempfile
 from pathlib import Path
 
 from banking_agents.common import digest, read_json, write_json
+from banking_agents.discovery import implemented_ids
 from banking_agents.registry import package
 from banking_agents.runner import run
 
 ROOT = Path(__file__).resolve().parents[1]
-P0 = ["001", "008", "012", "021", "022", "027", "031", "032", "033", "091"]
+IMPLEMENTED = implemented_ids(ROOT)
 
 
 def main():
     observations = []
     with tempfile.TemporaryDirectory(prefix="banking-eval-") as temporary:
-        for workflow_id in P0:
+        for workflow_id in IMPLEMENTED:
             pkg = package(ROOT, workflow_id)
             out = Path(temporary) / workflow_id
             result = run(ROOT, workflow_id, pkg / "examples/input.json", out, mode="deterministic")
@@ -57,7 +58,7 @@ def main():
         },
     )
     print(
-        "10 independent normal-fixture evaluations passed; no live model, host or domain acceptance implied."
+        f"{len(IMPLEMENTED)} independent normal-fixture evaluations passed; no live model, host or domain acceptance implied."
     )
 
 

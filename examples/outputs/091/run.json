@@ -1,13 +1,14 @@
 {
   "schema_version": "1.0",
-  "run_id": "12a8b7a5-2b16-4c0b-9397-35df18615ca1",
+  "run_id": "5ec36cf1-b009-40f1-b568-da279dc2e649",
   "workflow_id": "091",
   "mode": "deterministic",
   "status": "draft",
-  "started_at": "2026-12-30T15:39:21.144998+00:00",
-  "duration_seconds": 0.13534095510840416,
+  "started_at": "2026-12-30T18:14:13.766614+00:00",
+  "duration_seconds": 0.18156224791891873,
   "versions": {
-    "code": "0.1.0",
+    "brand_sha256": "d9480f373e4639beb964fdc67a52ff337461168d8a174b4b4fb2348c3f770324",
+    "code": "0.3.0",
     "workflow": "0.1.0",
     "business_definition": "fictional-kyc-document-completeness-review-v1",
     "python-docx": "1.2.0",

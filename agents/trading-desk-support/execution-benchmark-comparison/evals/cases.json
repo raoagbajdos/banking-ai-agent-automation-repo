@@ -1,0 +1,15 @@
+{
+  "normal": "examples/input.json",
+  "difficult": "examples/difficult-input.json",
+  "difficult_expected": "reject non-positive fill quantity",
+  "independent_expected": "examples/expected-metrics.json",
+  "meaningful_cases": [
+    "buy100@101 vs100 gives100bps/100cost",
+    "sell100@99 vs100 same adverse100",
+    "partial fills and weighted VWAP",
+    "freshness/zero benchmark",
+    "unsupported convention/mixed currency",
+    "notional-weighted aggregation and fees"
+  ],
+  "domain_review": "pending"
+}

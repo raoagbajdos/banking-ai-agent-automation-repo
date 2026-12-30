@@ -3,7 +3,10 @@
   "browser": "159.0.8154.113",
   "playwright": "1.66.1",
   "checks": [
-    "100 cards",
+    "104 cards",
+    "18 deterministic demo cards",
+    "treasury and trading department views",
+    "four labelled native-content HTML previews with verified source hashes",
     "task search",
     "department filter",
     "input filter",

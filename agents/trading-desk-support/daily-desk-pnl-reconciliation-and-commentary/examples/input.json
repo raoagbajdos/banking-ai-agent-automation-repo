@@ -1,0 +1,52 @@
+{
+  "synthetic": true,
+  "entity": "Northbridge Components Ltd (fictional)",
+  "as_of": "2026-12-30",
+  "currency": "GBP",
+  "unit": "ones",
+  "reported_at": "2026-12-30T09:00:00Z",
+  "prepared_by": "Synthetic analyst",
+  "reviewer": "Pending accountable reviewer",
+  "reference_number": "SYNTHETIC-TRAINING",
+  "desk": "Synthetic cash equities",
+  "valuation_date": "2026-12-30",
+  "sign_definition": "positive-is-profit",
+  "reported_pnl": "125.00",
+  "reported_source_ref": "ORIGINAL-SYNTHETIC-DESK-REPORT",
+  "residual_tolerance": "2.00",
+  "components": [
+    {
+      "id": "C1",
+      "category": "trading",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "desk": "Synthetic cash equities",
+      "currency": "GBP",
+      "valuation_date": "2026-12-30",
+      "amount": "100.00",
+      "note": "Original supplied explanation for C1",
+      "source_ref": "SYNTHETIC-PNL-C1"
+    },
+    {
+      "id": "C2",
+      "category": "other",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "desk": "Synthetic cash equities",
+      "currency": "GBP",
+      "valuation_date": "2026-12-30",
+      "amount": "30.00",
+      "note": "Original supplied explanation for C2",
+      "source_ref": "SYNTHETIC-PNL-C2"
+    },
+    {
+      "id": "C3",
+      "category": "fees",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "desk": "Synthetic cash equities",
+      "currency": "GBP",
+      "valuation_date": "2026-12-30",
+      "amount": "-10.00",
+      "note": "Original supplied explanation for C3",
+      "source_ref": "SYNTHETIC-PNL-C3"
+    }
+  ]
+}

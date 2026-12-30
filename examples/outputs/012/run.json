@@ -1,13 +1,14 @@
 {
   "schema_version": "1.0",
-  "run_id": "77a817fa-6143-4cff-bfca-05011340eeb4",
+  "run_id": "3f44fc9b-f4ba-400b-99ce-f1185bb354f1",
   "workflow_id": "012",
   "mode": "deterministic",
   "status": "draft",
-  "started_at": "2026-12-30T15:39:19.666554+00:00",
-  "duration_seconds": 0.18321942701004446,
+  "started_at": "2026-12-30T18:14:10.662862+00:00",
+  "duration_seconds": 0.24382967385463417,
   "versions": {
-    "code": "0.1.0",
+    "brand_sha256": "d9480f373e4639beb964fdc67a52ff337461168d8a174b4b4fb2348c3f770324",
+    "code": "0.3.0",
     "workflow": "0.1.0",
     "business_definition": "fictional-letter-of-credit-discrepancy-review-v1",
     "python-docx": "1.2.0",

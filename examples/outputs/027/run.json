@@ -1,13 +1,14 @@
 {
   "schema_version": "1.0",
-  "run_id": "0d7ec159-1f11-4014-9ddd-670039a5f3e2",
+  "run_id": "6ac1d8b3-dfe2-4d09-a8cf-5905228474f3",
   "workflow_id": "027",
   "mode": "deterministic",
   "status": "draft",
-  "started_at": "2026-12-30T15:39:20.420393+00:00",
-  "duration_seconds": 0.26420352701097727,
+  "started_at": "2026-12-30T18:14:11.676518+00:00",
+  "duration_seconds": 0.2490517229307443,
   "versions": {
-    "code": "0.1.0",
+    "brand_sha256": "d9480f373e4639beb964fdc67a52ff337461168d8a174b4b4fb2348c3f770324",
+    "code": "0.3.0",
     "workflow": "0.1.0",
     "business_definition": "fictional-weekly-relationship-portfolio-summary-v1",
     "python-docx": "1.2.0",

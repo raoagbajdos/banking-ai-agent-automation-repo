@@ -1,13 +1,14 @@
 {
   "schema_version": "1.0",
-  "run_id": "77c5c4ff-03ed-42ae-98ae-e4ddd43ca453",
+  "run_id": "47183c33-1a41-489b-9a56-2a154325c1f9",
   "workflow_id": "033",
   "mode": "deterministic",
   "status": "draft",
-  "started_at": "2026-12-30T15:39:20.951295+00:00",
-  "duration_seconds": 0.16394552122801542,
+  "started_at": "2026-12-30T18:14:12.207082+00:00",
+  "duration_seconds": 0.21700732107274234,
   "versions": {
-    "code": "0.1.0",
+    "brand_sha256": "d9480f373e4639beb964fdc67a52ff337461168d8a174b4b4fb2348c3f770324",
+    "code": "0.3.0",
     "workflow": "0.1.0",
     "business_definition": "fictional-covenant-monitoring-and-certificate-checks-v1",
     "python-docx": "1.2.0",

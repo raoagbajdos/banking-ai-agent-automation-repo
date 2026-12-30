@@ -1,13 +1,14 @@
 {
   "schema_version": "1.0",
-  "run_id": "d1053545-9cad-4d17-8b66-f6e32163f4d6",
+  "run_id": "b2145a79-effb-43a0-9ee8-bc6497eaa4e7",
   "workflow_id": "032",
   "mode": "deterministic",
   "status": "partial",
-  "started_at": "2026-12-30T15:39:20.801457+00:00",
-  "duration_seconds": 0.11954534309916198,
+  "started_at": "2026-12-30T18:14:12.033820+00:00",
+  "duration_seconds": 0.1543273578863591,
   "versions": {
-    "code": "0.1.0",
+    "brand_sha256": "d9480f373e4639beb964fdc67a52ff337461168d8a174b4b4fb2348c3f770324",
+    "code": "0.3.0",
     "workflow": "0.1.0",
     "business_definition": "fictional-industrial-v1",
     "python-docx": "1.2.0",

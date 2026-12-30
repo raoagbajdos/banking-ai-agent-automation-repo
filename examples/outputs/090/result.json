@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "090",
+  "status": "draft",
+  "mode": "deterministic",
+  "synthetic": true,
+  "subject": "Northbridge Components Ltd (fictional)",
+  "metrics": [
+    {
+      "name": "snapshot_L1",
+      "value": "80.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "Supplied synthetic liquidity amount; no cross-metric aggregation",
+      "source_ids": [
+        "INPUT:/snapshots/0"
+      ],
+      "reason": null
+    },
+    {
+      "name": "snapshot_F1",
+      "value": "40.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "Supplied synthetic funding amount; no cross-metric aggregation",
+      "source_ids": [
+        "INPUT:/snapshots/1"
+      ],
+      "reason": null
+    },
+    {
+      "name": "snapshot_R1",
+      "value": "10.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "Supplied synthetic risk amount; no cross-metric aggregation",
+      "source_ids": [
+        "INPUT:/snapshots/2"
+      ],
+      "reason": null
+    },
+    {
+      "name": "snapshot_S1",
+      "value": "85.00",
+      "unit": "GBP",
+      "status": "computed",
+      "formula": "Supplied synthetic scenario amount; no cross-metric aggregation",
+      "source_ids": [
+        "INPUT:/snapshots/3"
+      ],
+      "reason": null
+    }
+  ],
+  "checks": [],
+  "evidence": [
+    {
+      "source_id": "INPUT:/snapshots/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/snapshots/0",
+      "sha256": "1e1d6f597e4c8cfef10e68ecc9dc70c665bccd4a49bfdcfc31fe26e8a8c37620",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/snapshots/1",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/snapshots/1",
+      "sha256": "1e1d6f597e4c8cfef10e68ecc9dc70c665bccd4a49bfdcfc31fe26e8a8c37620",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/snapshots/2",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/snapshots/2",
+      "sha256": "1e1d6f597e4c8cfef10e68ecc9dc70c665bccd4a49bfdcfc31fe26e8a8c37620",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/snapshots/3",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/snapshots/3",
+      "sha256": "1e1d6f597e4c8cfef10e68ecc9dc70c665bccd4a49bfdcfc31fe26e8a8c37620",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/entity",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/entity",
+      "sha256": "1e1d6f597e4c8cfef10e68ecc9dc70c665bccd4a49bfdcfc31fe26e8a8c37620",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/period",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/period",
+      "sha256": "1e1d6f597e4c8cfef10e68ecc9dc70c665bccd4a49bfdcfc31fe26e8a8c37620",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/currency",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/currency",
+      "sha256": "1e1d6f597e4c8cfef10e68ecc9dc70c665bccd4a49bfdcfc31fe26e8a8c37620",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/snapshots",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/snapshots",
+      "sha256": "1e1d6f597e4c8cfef10e68ecc9dc70c665bccd4a49bfdcfc31fe26e8a8c37620",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/decisions_for_review/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/decisions_for_review/0",
+      "sha256": "1e1d6f597e4c8cfef10e68ecc9dc70c665bccd4a49bfdcfc31fe26e8a8c37620",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/reviewer",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/reviewer",
+      "sha256": "1e1d6f597e4c8cfef10e68ecc9dc70c665bccd4a49bfdcfc31fe26e8a8c37620",
+      "kind": "observed"
+    },
+    {
+      "source_id": "INPUT:/actions/0",
+      "document": "input.json",
+      "version": "synthetic-v1",
+      "locator": "/actions/0",
+      "sha256": "1e1d6f597e4c8cfef10e68ecc9dc70c665bccd4a49bfdcfc31fe26e8a8c37620",
+      "kind": "observed"
+    }
+  ],
+  "limitations": [
+    "Original synthetic deterministic demonstration; no live model evaluation.",
+    "Draft for accountable human review; no external action or approval tools.",
+    "Domain review pending; no host integration has been exercised."
+  ],
+  "entries": [
+    {
+      "category": "Liquidity",
+      "item": "L1",
+      "detail": "80.00 GBP ones; Supplied synthetic liquidity amount; no cross-metric aggregation; source run SYNTHETIC-SNAPSHOT-L1 at Original local fixture /snapshots/L1",
+      "source_ids": [
+        "INPUT:/snapshots/0"
+      ]
+    },
+    {
+      "category": "Funding",
+      "item": "F1",
+      "detail": "40.00 GBP ones; Supplied synthetic funding amount; no cross-metric aggregation; source run SYNTHETIC-SNAPSHOT-F1 at Original local fixture /snapshots/F1",
+      "source_ids": [
+        "INPUT:/snapshots/1"
+      ]
+    },
+    {
+      "category": "Risk",
+      "item": "R1",
+      "detail": "10.00 GBP ones; Supplied synthetic risk amount; no cross-metric aggregation; source run SYNTHETIC-SNAPSHOT-R1 at Original local fixture /snapshots/R1",
+      "source_ids": [
+        "INPUT:/snapshots/2"
+      ]
+    },
+    {
+      "category": "Scenarios",
+      "item": "S1",
+      "detail": "85.00 GBP ones; Supplied synthetic scenario amount; no cross-metric aggregation; source run SYNTHETIC-SNAPSHOT-S1 at Original local fixture /snapshots/S1",
+      "source_ids": [
+        "INPUT:/snapshots/3"
+      ]
+    },
+    {
+      "category": "Executive summary",
+      "item": "Scope",
+      "detail": "Northbridge Components Ltd (fictional) / 2026-12-30 / GBP; supplied snapshots only; decisions pending reviewer",
+      "source_ids": [
+        "INPUT:/entity",
+        "INPUT:/period",
+        "INPUT:/currency",
+        "INPUT:/snapshots"
+      ]
+    },
+    {
+      "category": "Decisions for review",
+      "item": "Review 1",
+      "detail": "Review supplied liquidity headroom and identify any follow-up; no funding action authorised",
+      "source_ids": [
+        "INPUT:/decisions_for_review/0"
+      ]
+    },
+    {
+      "category": "Exceptions",
+      "item": "Review status",
+      "detail": "All sections remain drafts; no funding, investment or risk decision executed",
+      "source_ids": [
+        "INPUT:/reviewer"
+      ]
+    },
+    {
+      "category": "Actions",
+      "item": "A1",
+      "detail": "Resolve source exceptions and record review decision; owner Fictional treasury reviewer; due 2026-12-31; open",
+      "source_ids": [
+        "INPUT:/actions/0"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "name": "Snapshots",
+      "columns": [
+        "ID",
+        "Section",
+        "Value",
+        "Currency / units",
+        "Date / period",
+        "Definition",
+        "Source run / locator"
+      ],
+      "numeric_columns": [
+        2
+      ],
+      "rows": [
+        {
+          "values": [
+            "L1",
+            "liquidity",
+            "80.00",
+            "GBP / ones",
+            "2026-12-30 / 2026-12-30",
+            "Supplied synthetic liquidity amount; no cross-metric aggregation",
+            "SYNTHETIC-SNAPSHOT-L1 / Original local fixture /snapshots/L1"
+          ],
+          "source_ids": [
+            "INPUT:/snapshots/0"
+          ],
+          "formulas": {}
+        },
+        {
+          "values": [
+            "F1",
+            "funding",
+            "40.00",
+            "GBP / ones",
+            "2026-12-30 / 2026-12-30",
+            "Supplied synthetic funding amount; no cross-metric aggregation",
+            "SYNTHETIC-SNAPSHOT-F1 / Original local fixture /snapshots/F1"
+          ],
+          "source_ids": [
+            "INPUT:/snapshots/1"
+          ],
+          "formulas": {}
+        },
+        {
+          "values": [
+            "R1",
+            "risk",
+            "10.00",
+            "GBP / ones",
+            "2026-12-30 / 2026-12-30",
+            "Supplied synthetic risk amount; no cross-metric aggregation",
+            "SYNTHETIC-SNAPSHOT-R1 / Original local fixture /snapshots/R1"
+          ],
+          "source_ids": [
+            "INPUT:/snapshots/2"
+          ],
+          "formulas": {}
+        },
+        {
+          "values": [
+            "S1",
+            "scenario",
+            "85.00",
+            "GBP / ones",
+            "2026-12-30 / 2026-12-30",
+            "Supplied synthetic scenario amount; no cross-metric aggregation",
+            "SYNTHETIC-SNAPSHOT-S1 / Original local fixture /snapshots/S1"
+          ],
+          "source_ids": [
+            "INPUT:/snapshots/3"
+          ],
+          "formulas": {}
+        }
+      ]
+    }
+  ],
+  "review_required": true,
+  "artifacts": [
+    {
+      "name": "draft.pptx",
+      "format": "pptx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "sha256": "31207dc194a1c57ff2d48b2a999b087dfe1950443ef3f5c954a8a254239ecd94"
+    },
+    {
+      "name": "draft.xlsx",
+      "format": "xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sha256": "6238f4b3241b8b099886085cd888bb86083a2414d20c624c3f537fedab836fc2"
+    }
+  ]
+}

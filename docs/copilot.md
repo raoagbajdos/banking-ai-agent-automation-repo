@@ -49,7 +49,7 @@ runtime-requirements.json      Preinstalled libraries and runtime limits
 export-provenance.json         Source file paths and hashes
 ```
 
-The smoke test extracts each of ten ZIPs outside the checkout and runs with only Python 3.10
+The smoke test extracts each implemented workflow ZIP outside the checkout and runs with only Python 3.10
 and the documented preinstalled Office libraries. Pydantic, jsonschema and the editable repository
 package are absent. It compares actual results against independent expected metrics.
 This is local execution evidence, not Microsoft installation or workflow verification.

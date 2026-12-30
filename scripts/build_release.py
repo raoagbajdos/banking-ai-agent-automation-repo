@@ -15,7 +15,9 @@ from banking_agents.site import build_site
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = __version__
-P0 = [r for r in catalogue(ROOT)["use_cases"] if r["priority"] == "P0"]
+IMPLEMENTED = [
+    r for r in catalogue(ROOT)["use_cases"] if r["implementation_status"] == "deterministic-demo"
+]
 
 
 def archive_files(destination, files):
@@ -36,7 +38,7 @@ def main():
             "Versioned export directory exists; choose a new release version rather than overwrite"
         )
     destination.mkdir(parents=True)
-    for row in P0:
+    for row in IMPLEMENTED:
         export_skill(ROOT, row["id"], destination / "skills" / f"{row['id']}-{row['slug']}.zip")
     site = ROOT / "dist" / f"site-{VERSION}"
     build_site(ROOT, site)
@@ -62,13 +64,13 @@ def main():
     write_json(
         destination / "coverage.json",
         {
-            "catalogue_specifications": 100,
-            "deterministic_p0_demos": 10,
+            "catalogue_specifications": len(catalogue(ROOT)["use_cases"]),
+            "deterministic_demos": len(IMPLEMENTED),
             "live_model_evaluations": 0,
             "verified_host_integrations": 0,
             "domain_review": "pending",
             "full_artifact_layout_review": "pending",
-            "remaining_specifications": 90,
+            "remaining_specifications": len(catalogue(ROOT)["use_cases"]) - len(IMPLEMENTED),
             "public_publication": "not-authorised",
         },
     )

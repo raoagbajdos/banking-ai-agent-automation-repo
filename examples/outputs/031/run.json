@@ -1,13 +1,14 @@
 {
   "schema_version": "1.0",
-  "run_id": "dd642364-2cd1-4d32-90ca-a55c01be3cff",
+  "run_id": "9ede2a96-1ad3-452c-af7d-48a8f45ee3c5",
   "workflow_id": "031",
   "mode": "deterministic",
   "status": "draft",
-  "started_at": "2026-12-30T15:39:20.713040+00:00",
-  "duration_seconds": 0.06574302213266492,
+  "started_at": "2026-12-30T18:14:11.945227+00:00",
+  "duration_seconds": 0.06822334509342909,
   "versions": {
-    "code": "0.1.0",
+    "brand_sha256": "d9480f373e4639beb964fdc67a52ff337461168d8a174b4b4fb2348c3f770324",
+    "code": "0.3.0",
     "workflow": "0.1.0",
     "business_definition": "fictional-financial-statement-spreading-v1",
     "python-docx": "1.2.0",

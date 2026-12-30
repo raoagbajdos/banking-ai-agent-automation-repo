@@ -1,0 +1,202 @@
+{
+  "$defs": {
+    "CashMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "forecast_id": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Forecast Id",
+          "type": "string"
+        },
+        "actual_id": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Actual Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "forecast_id",
+        "actual_id"
+      ],
+      "title": "CashMapping",
+      "type": "object"
+    },
+    "CashRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "entity": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Entity",
+          "type": "string"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "date": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "title": "Date",
+          "type": "string"
+        },
+        "amount": {
+          "pattern": "^-?[0-9]{1,13}(?:\\.[0-9]{1,2})?$",
+          "title": "Amount",
+          "type": "string"
+        },
+        "owner": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Owner",
+          "type": "string"
+        },
+        "source_ref": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "entity",
+        "currency",
+        "date",
+        "amount",
+        "owner",
+        "source_ref"
+      ],
+      "title": "CashRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "synthetic": {
+      "const": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "entity": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Entity",
+      "type": "string"
+    },
+    "as_of": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "title": "As Of",
+      "type": "string"
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "type": "string"
+    },
+    "unit": {
+      "const": "ones",
+      "title": "Unit",
+      "type": "string"
+    },
+    "reported_at": {
+      "maxLength": 40,
+      "minLength": 20,
+      "pattern": "T.*(?:Z|[+-][0-9]{2}:[0-9]{2})$",
+      "title": "Reported At",
+      "type": "string"
+    },
+    "prepared_by": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Prepared By",
+      "type": "string"
+    },
+    "reviewer": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Reviewer",
+      "type": "string"
+    },
+    "reference_number": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Reference Number",
+      "type": "string"
+    },
+    "forecast_version": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Forecast Version",
+      "type": "string"
+    },
+    "period_start": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "title": "Period Start",
+      "type": "string"
+    },
+    "period_end": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "title": "Period End",
+      "type": "string"
+    },
+    "complete_through": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "title": "Complete Through",
+      "type": "string"
+    },
+    "forecast": {
+      "items": {
+        "$ref": "#/$defs/CashRecord"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Forecast",
+      "type": "array"
+    },
+    "actual": {
+      "items": {
+        "$ref": "#/$defs/CashRecord"
+      },
+      "maxItems": 100,
+      "title": "Actual",
+      "type": "array"
+    },
+    "approved_mapping": {
+      "items": {
+        "$ref": "#/$defs/CashMapping"
+      },
+      "maxItems": 100,
+      "title": "Approved Mapping",
+      "type": "array"
+    }
+  },
+  "required": [
+    "synthetic",
+    "entity",
+    "as_of",
+    "currency",
+    "unit",
+    "reported_at",
+    "prepared_by",
+    "reviewer",
+    "reference_number",
+    "forecast_version",
+    "period_start",
+    "period_end",
+    "complete_through",
+    "forecast",
+    "actual",
+    "approved_mapping"
+  ],
+  "title": "ForecastVariance",
+  "type": "object"
+}

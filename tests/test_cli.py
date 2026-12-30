@@ -7,7 +7,8 @@ import pytest
 
 from banking_agents import __version__
 from banking_agents.cli import main
-from banking_agents.discovery import capability_report
+from banking_agents.discovery import capability_report, implemented_ids
+from banking_agents.registry import catalogue
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,8 +17,10 @@ def test_inventory_distinguishes_implemented_from_specifications(monkeypatch, ca
     monkeypatch.setattr(sys, "argv", ["banking-agent", "--root", str(ROOT), "list", "--json"])
     main()
     rows = json.loads(capsys.readouterr().out)
-    assert len(rows) == 100
-    assert sum(row["status"] == "deterministic-demo" for row in rows) == 10
+    assert len(rows) == len(catalogue(ROOT)["use_cases"])
+    assert {r["id"] for r in rows if r["status"] == "deterministic-demo"} == set(
+        implemented_ids(ROOT)
+    )
     assert next(row for row in rows if row["id"] == "100")["status"] == "catalogue-only"
 
 
@@ -27,7 +30,7 @@ def test_doctor_reports_capabilities_without_claiming_cloud_readiness(monkeypatc
     main()
     output = capsys.readouterr().out
     report = json.loads(output)
-    assert report["deterministic_demos"] == 10
+    assert report["deterministic_demos"] == len(implemented_ids(ROOT))
     assert report["live_model_adapter"] == "not-implemented"
     assert "unverified" in report["foundry"] and "unverified" in report["aws_agentcore"]
     assert "private-test-value" not in output

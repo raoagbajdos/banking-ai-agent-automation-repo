@@ -1,0 +1,1 @@
+Bounded shared implementation: src/banking_agents/treasury.py or trading.py. No package-local shell, arbitrary code or external action connector. Exporter bundles the exact permitted dependency closure.

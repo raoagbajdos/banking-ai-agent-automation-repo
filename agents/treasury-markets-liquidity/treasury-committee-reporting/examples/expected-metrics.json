@@ -1,0 +1,9 @@
+{
+  "fixture_status": "independently-authored-original-synthetic-oracle",
+  "metrics": {
+    "snapshot_L1": "80.00",
+    "snapshot_F1": "40.00",
+    "snapshot_R1": "10.00",
+    "snapshot_S1": "85.00"
+  }
+}

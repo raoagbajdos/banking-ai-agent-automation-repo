@@ -1,12 +1,23 @@
 {
   "name": "banking-agent-kit-local-cli",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Local-only Node launcher for the Banking Agent Kit Python checkout",
   "type": "module",
   "license": "Apache-2.0",
-  "engines": {"node": ">=20"},
-  "bin": {"banking-agent": "bin/banking-agent.mjs"},
-  "files": ["bin/", "launcher.mjs", "README.md", "LICENSE"],
-  "scripts": {"test": "node --test test/*.test.mjs"}
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "banking-agent": "bin/banking-agent.mjs"
+  },
+  "files": [
+    "bin/",
+    "launcher.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
 }

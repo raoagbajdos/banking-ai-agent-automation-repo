@@ -1,0 +1,14 @@
+{
+  "normal": "examples/input.json",
+  "difficult": "examples/difficult-input.json",
+  "difficult_expected": "reject unsupported instrument",
+  "independent_expected": "examples/expected-metrics.json",
+  "meaningful_cases": [
+    "EUR 1000 * GBP .85/EUR = 850; shock .10 -> 935, change85",
+    "gross positive/negative before net",
+    "stale/missing rate",
+    "derivative notional rejection",
+    "scope and scenario bounds"
+  ],
+  "domain_review": "pending"
+}

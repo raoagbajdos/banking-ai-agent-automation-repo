@@ -9,6 +9,7 @@ from pathlib import Path
 
 from banking_agents import __version__
 from banking_agents.common import digest, read_json, write_json
+from banking_agents.discovery import implemented_ids
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -86,7 +87,7 @@ def main() -> None:
             env=environment,
             text=True,
         )
-        assert len(json.loads(output)) == 10
+        assert {row["id"] for row in json.loads(output)} == set(implemented_ids(ROOT))
         subprocess.run(
             [
                 str(python),
@@ -123,7 +124,7 @@ def main() -> None:
                 "resources": "explicit --root points to checkout; resources are not bundled in wheel",
                 "checks": [
                     "python -I module entrypoint",
-                    "10 implemented workflows",
+                    f"{len(implemented_ids(ROOT))} implemented workflows",
                     "actual credit DOCX and expected metrics",
                 ],
                 "status": "passed",

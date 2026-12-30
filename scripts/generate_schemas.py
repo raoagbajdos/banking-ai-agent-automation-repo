@@ -7,7 +7,7 @@ from pathlib import Path
 from pydantic import TypeAdapter
 
 from banking_agents.contracts import Evidence, Result, RunEvent, RunRecord
-from banking_agents.inputs import INPUTS
+from banking_agents.input_registry import ALL_INPUTS
 from banking_agents.registry import package
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,7 +23,7 @@ def generated_schemas(root: Path) -> dict[Path, dict]:
             ("run-event", RunEvent),
         ]
     }
-    for workflow_id, model in INPUTS.items():
+    for workflow_id, model in ALL_INPUTS.items():
         schemas[package(root, workflow_id) / "input.schema.json"] = model.model_json_schema()
     for manifest in (root / "agents").glob("*/*/agent.yaml"):
         schemas[manifest.parent / "output.schema.json"] = schemas[

@@ -1,0 +1,65 @@
+{
+  "synthetic": true,
+  "entity": "Northbridge Components Ltd (fictional)",
+  "as_of": "2026-12-30",
+  "currency": "GBP",
+  "unit": "ones",
+  "reported_at": "2026-12-30T09:00:00Z",
+  "prepared_by": "Synthetic analyst",
+  "reviewer": "Pending accountable reviewer",
+  "reference_number": "SYNTHETIC-TRAINING",
+  "forecast_version": "ORIGINAL-SYNTHETIC-FORECAST-v1",
+  "period_start": "2026-12-01",
+  "period_end": "2026-12-30",
+  "complete_through": "2026-12-30",
+  "forecast": [
+    {
+      "id": "F1",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "currency": "GBP",
+      "date": "2026-12-29",
+      "amount": "100.00",
+      "owner": "Synthetic treasury analyst",
+      "source_ref": "Original synthetic cash register F1"
+    },
+    {
+      "id": "F2",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "currency": "GBP",
+      "date": "2026-12-29",
+      "amount": "-50.00",
+      "owner": "Synthetic treasury analyst",
+      "source_ref": "Original synthetic cash register F2"
+    }
+  ],
+  "actual": [
+    {
+      "id": "R1",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "currency": "GBP",
+      "date": "2026-12-29",
+      "amount": "90.00",
+      "owner": "Synthetic treasury analyst",
+      "source_ref": "Original synthetic cash register R1"
+    },
+    {
+      "id": "R2",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "currency": "GBP",
+      "date": "2026-12-30",
+      "amount": "-50.00",
+      "owner": "Synthetic treasury analyst",
+      "source_ref": "Original synthetic cash register R2"
+    }
+  ],
+  "approved_mapping": [
+    {
+      "forecast_id": "F1",
+      "actual_id": "R1"
+    },
+    {
+      "forecast_id": "F2",
+      "actual_id": "R2"
+    }
+  ]
+}

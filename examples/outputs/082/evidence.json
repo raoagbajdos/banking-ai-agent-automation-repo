@@ -1,0 +1,90 @@
+[
+  {
+    "source_id": "INPUT:/forecast/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/forecast/0",
+    "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/actual/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/actual/0",
+    "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/approved_mapping",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/approved_mapping",
+    "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/forecast_version",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/forecast_version",
+    "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/forecast/1",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/forecast/1",
+    "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/actual/1",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/actual/1",
+    "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/forecast",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/forecast",
+    "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/period_start",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/period_start",
+    "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/period_end",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/period_end",
+    "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/actual",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/actual",
+    "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/complete_through",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/complete_through",
+    "sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+    "kind": "observed"
+  }
+]

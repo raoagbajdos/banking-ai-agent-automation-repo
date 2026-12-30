@@ -1,0 +1,244 @@
+{
+  "$defs": {
+    "ExecutionOrder": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "entity": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Entity",
+          "type": "string"
+        },
+        "desk": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Desk",
+          "type": "string"
+        },
+        "instrument": {
+          "const": "cash-equity",
+          "title": "Instrument",
+          "type": "string"
+        },
+        "multiplier": {
+          "const": "1",
+          "title": "Multiplier",
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "buy",
+            "sell"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "order_quantity": {
+          "anyOf": [
+            {
+              "pattern": "^-?[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Order Quantity"
+        },
+        "benchmark_price": {
+          "pattern": "^-?[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+          "title": "Benchmark Price",
+          "type": "string"
+        },
+        "benchmark_definition": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Benchmark Definition",
+          "type": "string"
+        },
+        "benchmark_at": {
+          "maxLength": 40,
+          "minLength": 20,
+          "pattern": "T.*(?:Z|[+-][0-9]{2}:[0-9]{2})$",
+          "title": "Benchmark At",
+          "type": "string"
+        },
+        "fees": {
+          "pattern": "^-?[0-9]{1,13}(?:\\.[0-9]{1,2})?$",
+          "title": "Fees",
+          "type": "string"
+        },
+        "fee_currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Fee Currency",
+          "type": "string"
+        },
+        "fills": {
+          "items": {
+            "$ref": "#/$defs/Fill"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Fills",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "entity",
+        "desk",
+        "instrument",
+        "multiplier",
+        "side",
+        "currency",
+        "order_quantity",
+        "benchmark_price",
+        "benchmark_definition",
+        "benchmark_at",
+        "fees",
+        "fee_currency",
+        "fills"
+      ],
+      "title": "ExecutionOrder",
+      "type": "object"
+    },
+    "Fill": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "quantity": {
+          "pattern": "^-?[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+          "title": "Quantity",
+          "type": "string"
+        },
+        "price": {
+          "pattern": "^-?[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+          "title": "Price",
+          "type": "string"
+        },
+        "at": {
+          "maxLength": 40,
+          "minLength": 20,
+          "pattern": "T.*(?:Z|[+-][0-9]{2}:[0-9]{2})$",
+          "title": "At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "quantity",
+        "price",
+        "at"
+      ],
+      "title": "Fill",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "synthetic": {
+      "const": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "entity": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Entity",
+      "type": "string"
+    },
+    "as_of": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "title": "As Of",
+      "type": "string"
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "type": "string"
+    },
+    "unit": {
+      "const": "ones",
+      "title": "Unit",
+      "type": "string"
+    },
+    "reported_at": {
+      "maxLength": 40,
+      "minLength": 20,
+      "pattern": "T.*(?:Z|[+-][0-9]{2}:[0-9]{2})$",
+      "title": "Reported At",
+      "type": "string"
+    },
+    "prepared_by": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Prepared By",
+      "type": "string"
+    },
+    "reviewer": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Reviewer",
+      "type": "string"
+    },
+    "reference_number": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Reference Number",
+      "type": "string"
+    },
+    "desk": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Desk",
+      "type": "string"
+    },
+    "max_benchmark_age_seconds": {
+      "maximum": 86400,
+      "minimum": 0,
+      "title": "Max Benchmark Age Seconds",
+      "type": "integer"
+    },
+    "orders": {
+      "items": {
+        "$ref": "#/$defs/ExecutionOrder"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "title": "Orders",
+      "type": "array"
+    }
+  },
+  "required": [
+    "synthetic",
+    "entity",
+    "as_of",
+    "currency",
+    "unit",
+    "reported_at",
+    "prepared_by",
+    "reviewer",
+    "reference_number",
+    "desk",
+    "max_benchmark_age_seconds",
+    "orders"
+  ],
+  "title": "ExecutionComparison",
+  "type": "object"
+}

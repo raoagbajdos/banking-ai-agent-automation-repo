@@ -1,0 +1,17 @@
+{
+  "fixture_status": "independently-authored-original-synthetic-oracle",
+  "metrics": {
+    "B1_execution_vwap": "101.000000",
+    "B1_adverse_bps": "100.00",
+    "B1_adverse_amount": "100.00",
+    "B1_fill_rate": "50.00",
+    "S1_execution_vwap": "99.000000",
+    "S1_adverse_bps": "100.00",
+    "S1_adverse_amount": "100.00",
+    "S1_fill_rate": "100.00",
+    "total_adverse_amount": "200.00",
+    "total_fees": "5.00",
+    "all_in_adverse_cost": "205.00",
+    "benchmark_notional_weighted_bps": "100.00"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "normal": "examples/input.json",
+  "difficult": "examples/difficult-input.json",
+  "difficult_expected": "partial; missing balance, not zero",
+  "independent_expected": "examples/expected-metrics.json",
+  "meaningful_cases": [
+    "100 + 30 - 50 = 80; restricted 30 separate",
+    "already-included flow exclusion",
+    "missing/stale/future balance",
+    "unmapped account and duplicates",
+    "cutoff and buffer boundary"
+  ],
+  "domain_review": "pending"
+}

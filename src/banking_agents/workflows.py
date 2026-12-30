@@ -6,7 +6,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from .common import WorkflowError, digest
-from .contracts import Check, Entry, Evidence, Metric, Result
+from .contracts import Check, Entry, Evidence, Metric, Result, Table, TableRow
 from .credit import rounded
 
 
@@ -87,6 +87,7 @@ class Builder:
         if reason:
             self.result.status = "partial"
             self.result.limitations.append(reason)
+            self.check(name + " unavailable", False, reason, *pointers)
 
     def check(self, name, okay, detail, *pointers):
         self.result.checks.append(
@@ -95,6 +96,22 @@ class Builder:
                 status="pass" if okay else "warning",
                 detail=detail,
                 source_ids=self.sources(*pointers),
+            )
+        )
+
+    def table(self, name, columns, numeric_columns):
+        table = Table(name=name, columns=columns, numeric_columns=numeric_columns)
+        self.result.tables.append(table)
+        return table
+
+    def row(self, table, values, pointers, formulas=None):
+        if len(values) != len(table.columns):
+            raise WorkflowError("Schedule column/value count mismatch")
+        table.rows.append(
+            TableRow(
+                values=[str(v) if v is not None else None for v in values],
+                source_ids=self.sources(*pointers),
+                formulas=formulas or {},
             )
         )
 
@@ -705,6 +722,13 @@ HANDLERS = {
 def execute(workflow_id, data, input_path: Path):
     # The calling runner validates the workflow-specific JSON schema first.
     day(data["as_of"])
+    if "reported_at" in data:
+        from .treasury import timestamp
+
+        if timestamp(data["reported_at"]).date() != day(data["as_of"]):
+            raise WorkflowError("Report timestamp and as-of date mismatch")
     b = Builder(workflow_id, data, input_path)
-    HANDLERS[workflow_id](b)
+    from .workflow_registry import ALL_HANDLERS
+
+    ALL_HANDLERS[workflow_id](b)
     return b.result

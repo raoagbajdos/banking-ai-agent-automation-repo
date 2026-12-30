@@ -28,7 +28,7 @@ function displayCatalogue() {
     card.append(category, title, maturity, outputs, link);
     cards.append(card);
   }
-  document.getElementById("count").textContent = `${matches.length} of 100 workflows`;
+  document.getElementById("count").textContent = `${matches.length} of ${workflows.length} workflows`;
 }
 for (const key of controls) document.getElementById(key).addEventListener("input", displayCatalogue);
 displayCatalogue();

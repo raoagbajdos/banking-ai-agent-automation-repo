@@ -3,24 +3,31 @@
   "mode": "deterministic",
   "scope": "normal fixture arithmetic, evidence and structurally reopened artifacts; difficult cases separately in pytest",
   "code_sha256": {
-    "__init__.py": "8cca1220d7dd74e5c42ed7cf71577847b7fe7c25647816ee28342b9d7741bf35",
+    "__init__.py": "9faea749aa88d5e8397f4c77fca9c2840de41dc4fddabc7fae83cd90dd914304",
     "__main__.py": "355c57f0c92d96c6f2eea0d7a77f928ff47cbdeb616189a4489c0c125b921b72",
-    "artifacts.py": "95e4d3dd73918a69df064bb4d68aee328f62305bb6f8db039e2a1fb2fbcda81e",
-    "cli.py": "ddcaf4d30aaa1a90790ebd80e4aef121ed6b0c68808f6c4fe3be18a775440924",
+    "artifacts.py": "24df401b5569240152d5e959947c677387c3e55160c675672ec12163e88dc81a",
+    "branding.py": "31ca12a4a632218f021f5d464a125b8c67a99311213934399be65146f9699947",
+    "cli.py": "d2fe8dc3d975271deb453b7ee939d7c8d239378b6d589a937bc5eda508ec36d3",
     "common.py": "4bb2ba1117d3d13f17b87840918f19e01cb9d0c548ad457f9902d849707ec733",
-    "contracts.py": "b48d2a0332354d858d727784d883ef9e383a2d0c9ac3f232eb61bbf0b19899f1",
+    "contracts.py": "e6375add152e317e62e324f03e0a88272f616fa43bcabc8f2221c22a1642051a",
     "credit.py": "fdcd28574bdbd1014a85469707a5a5293171189924b1b476e04a8a73c913268f",
-    "discovery.py": "e1837f805d0bf1d16b6d9bb1e32230cc7b530888dee47ee6eecf7184f387ba62",
-    "exporter.py": "d98742d3739e4824ecabf542881dd56cd095d98619d16de8a521072571e34cce",
+    "discovery.py": "d30e30e7d29c17697f61401aa19a815657c05a4ad25a2522f011382abb129b34",
+    "exporter.py": "1dd0bdde77651ee7138f65f178b71cb5e217db776a8661b640c21b62af315aa0",
+    "input_registry.py": "abc9fab80566bc160a061e6e7b360fff2b3265711fbd6cd071e1d4d8a6d17df1",
     "inputs.py": "62fee0c83bfe659620a3cdeb9c4cdb4bc38ea52276836bf436aa13f1cd2e9515",
-    "portable.py": "e0579455db109cee71f0be4abd295b669faee6a530dd223f5330ddf99ce0ff37",
+    "market_inputs.py": "798c2da9507ada77ee3c4de043c8597fdead1c5d21e1e5bfe2fdc48a3a7d0dbc",
+    "portable.py": "d4da22bd00c7e89bc627f17fd54adadda28a3f00a2149daae4b490f626a36fb1",
+    "previews.py": "22cdf46514589aa9ca7d3a4c63f98ce16d00641319c42dfa06e8fa23b9b10e4a",
     "registry.py": "cea94b1f07b4aa7f16acc1557cb2b22f2974ada2e8e54aef48870f4aa24dfd8f",
-    "render.py": "56a8c99ae1fa515b9ca0d7d185b79449fec372280cba8c9f794681fe0215a5f4",
-    "runner.py": "0c1a624ee00d5764833189cd2d4fa29a5537094d438d6409ebbd0af4f703d153",
+    "render.py": "fc192d202bc889e23039ca19501b87f818e06d6eeb43e463226b17d5e6343592",
+    "runner.py": "184d936cd594d401086e6f0f6c5c0ac8e1e94e349a36f5802d141c925975808e",
     "schema_subset.py": "aaf6cf386cb08f32df8894c3ca361d824ef7f5c02a1e6b82c4626de0e3679611",
-    "site.py": "4dbd53c880e66228062583b6ff84350bbd92a807b3bddf0fb6d2f03e4562537f",
-    "validate.py": "a9d49edb8171ec81324dcd264cf348e6f2d98110b694628c7771ca1fd66312c6",
-    "workflows.py": "25cd293cc4dab20b82946e4ac105e78dcd91a3b648bceecf1940586b71cb721c"
+    "site.py": "4a241ca4bd058d7c9c070640237dbb787d151dea2e3b644cfd99af3eab2676a5",
+    "trading.py": "2490900c94c83d1b4a251b79fc44675e5fc8e948789dc124927092f30faca2cb",
+    "treasury.py": "a2bf891a6620bdbaf3408c665135101d8e0e9e0c8143d349f2d62a01c4b109af",
+    "validate.py": "ed5248c84909e9b912701fc25777704f90921502abc93858b7d19ceb8b6ca33d",
+    "workflow_registry.py": "1973a341b98886794aa775222f8967a891b161db87bfface50746ba8bef7b239",
+    "workflows.py": "bb690792b86c6a46c28f309b74c38df7b7a02a32d1b28f0030edae305d00ab9a"
   },
   "results": [
     {
@@ -40,7 +47,7 @@
         "docx",
         "xlsx"
       ],
-      "duration_seconds": 0.12862329185009003,
+      "duration_seconds": 0.20407592691481113,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -62,7 +69,7 @@
         "docx",
         "html"
       ],
-      "duration_seconds": 0.09437967999838293,
+      "duration_seconds": 0.12689359416253865,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -84,7 +91,7 @@
         "docx",
         "xlsx"
       ],
-      "duration_seconds": 0.15826361812651157,
+      "duration_seconds": 0.20488204201683402,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -106,7 +113,7 @@
         "pptx",
         "docx"
       ],
-      "duration_seconds": 0.22458586003631353,
+      "duration_seconds": 0.3091014970559627,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -134,7 +141,7 @@
         "pptx",
         "docx"
       ],
-      "duration_seconds": 0.22492615296505392,
+      "duration_seconds": 0.31913474504835904,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -160,7 +167,7 @@
         "pptx",
         "xlsx"
       ],
-      "duration_seconds": 0.1740534990094602,
+      "duration_seconds": 0.21913313516415656,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -193,7 +200,7 @@
       "artifact_formats": [
         "xlsx"
       ],
-      "duration_seconds": 0.04557930096052587,
+      "duration_seconds": 0.054472017800435424,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -220,7 +227,7 @@
       "artifact_formats": [
         "docx"
       ],
-      "duration_seconds": 0.10857989802025259,
+      "duration_seconds": 0.1320894779637456,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -248,7 +255,125 @@
         "docx",
         "xlsx"
       ],
-      "duration_seconds": 0.15050037088803947,
+      "duration_seconds": 0.16611854988150299,
+      "provider": "none",
+      "model": "none",
+      "model_cost": null,
+      "domain_review": "pending",
+      "host_validation": "unverified"
+    },
+    {
+      "workflow_id": "081",
+      "fixture_sha256": "89a13aba8e892dbdf3be7b8d7bc92b7d0c226ac8cfd4471915265936789adfcc",
+      "expected_metrics": {
+        "A1_opening_available": "100.00",
+        "A1_restricted_cash": "30.00",
+        "A1_inflows": "30.00",
+        "A1_outflows": "50.00",
+        "A1_projected_cash": "80.00",
+        "A1_buffer_headroom": "-10.00"
+      },
+      "observed_metrics": {
+        "A1_opening_available": "100.00",
+        "A1_restricted_cash": "30.00",
+        "A1_inflows": "30.00",
+        "A1_outflows": "50.00",
+        "A1_projected_cash": "80.00",
+        "A1_buffer_headroom": "-10.00"
+      },
+      "status": "passed",
+      "output_status": "draft",
+      "artifact_formats": [
+        "docx",
+        "xlsx"
+      ],
+      "duration_seconds": 0.19671033089980483,
+      "provider": "none",
+      "model": "none",
+      "model_cost": null,
+      "domain_review": "pending",
+      "host_validation": "unverified"
+    },
+    {
+      "workflow_id": "082",
+      "fixture_sha256": "50ade5964c90e518da7003676b22cb5628e63d13f73bcba4ee0b77c36b8cc57c",
+      "expected_metrics": {
+        "period_forecast": "50.00",
+        "reported_actual": "40.00",
+        "period_variance": "-10.00"
+      },
+      "observed_metrics": {
+        "period_forecast": "50.00",
+        "reported_actual": "40.00",
+        "period_variance": "-10.00"
+      },
+      "status": "passed",
+      "output_status": "draft",
+      "artifact_formats": [
+        "docx",
+        "xlsx"
+      ],
+      "duration_seconds": 0.1810559518635273,
+      "provider": "none",
+      "model": "none",
+      "model_cost": null,
+      "domain_review": "pending",
+      "host_validation": "unverified"
+    },
+    {
+      "workflow_id": "085",
+      "fixture_sha256": "5683deba781666972b8d53784688cc1cd50d8999e1075942571a0a6b5d25fa56",
+      "expected_metrics": {
+        "group_1_gross_positive": "1000.00",
+        "group_1_gross_negative": "0.00",
+        "group_1_net": "1000.00",
+        "group_1_base_translation": "850.00",
+        "group_1_scenario_1_translation": "935.00",
+        "group_1_scenario_1_change": "85.00"
+      },
+      "observed_metrics": {
+        "group_1_gross_positive": "1000.00",
+        "group_1_gross_negative": "0.00",
+        "group_1_net": "1000.00",
+        "group_1_base_translation": "850.00",
+        "group_1_scenario_1_translation": "935.00",
+        "group_1_scenario_1_change": "85.00"
+      },
+      "status": "passed",
+      "output_status": "draft",
+      "artifact_formats": [
+        "pptx",
+        "xlsx"
+      ],
+      "duration_seconds": 0.25456816190853715,
+      "provider": "none",
+      "model": "none",
+      "model_cost": null,
+      "domain_review": "pending",
+      "host_validation": "unverified"
+    },
+    {
+      "workflow_id": "090",
+      "fixture_sha256": "1e1d6f597e4c8cfef10e68ecc9dc70c665bccd4a49bfdcfc31fe26e8a8c37620",
+      "expected_metrics": {
+        "snapshot_L1": "80.00",
+        "snapshot_F1": "40.00",
+        "snapshot_R1": "10.00",
+        "snapshot_S1": "85.00"
+      },
+      "observed_metrics": {
+        "snapshot_L1": "80.00",
+        "snapshot_F1": "40.00",
+        "snapshot_R1": "10.00",
+        "snapshot_S1": "85.00"
+      },
+      "status": "passed",
+      "output_status": "draft",
+      "artifact_formats": [
+        "pptx",
+        "xlsx"
+      ],
+      "duration_seconds": 0.36289778584614396,
       "provider": "none",
       "model": "none",
       "model_cost": null,
@@ -270,7 +395,139 @@
         "docx",
         "xlsx"
       ],
-      "duration_seconds": 0.17463123286142945,
+      "duration_seconds": 0.17525430908426642,
+      "provider": "none",
+      "model": "none",
+      "model_cost": null,
+      "domain_review": "pending",
+      "host_validation": "unverified"
+    },
+    {
+      "workflow_id": "101",
+      "fixture_sha256": "7f2d1fa0560ce08d75286e4da9de165025586f30480a03a337883c2b2f05f7ea",
+      "expected_metrics": {
+        "reported_pnl": "125.00",
+        "component_sum": "120.00",
+        "fees": "-10.00",
+        "unexplained_residual": "5.00"
+      },
+      "observed_metrics": {
+        "reported_pnl": "125.00",
+        "component_sum": "120.00",
+        "fees": "-10.00",
+        "unexplained_residual": "5.00"
+      },
+      "status": "passed",
+      "output_status": "draft",
+      "artifact_formats": [
+        "docx",
+        "xlsx"
+      ],
+      "duration_seconds": 0.1767506308387965,
+      "provider": "none",
+      "model": "none",
+      "model_cost": null,
+      "domain_review": "pending",
+      "host_validation": "unverified"
+    },
+    {
+      "workflow_id": "102",
+      "fixture_sha256": "340824f58349c5e070d4196f9135a7e6fccc5e2552128e9a8241145e88818b3a",
+      "expected_metrics": {
+        "exact_matches": "1.00",
+        "field_mismatches": "1.00",
+        "unmatched_records": "2.00",
+        "cancelled_both": "0.00",
+        "unresolved_duplicates": "0.00"
+      },
+      "observed_metrics": {
+        "exact_matches": "1.00",
+        "field_mismatches": "1.00",
+        "unmatched_records": "2.00",
+        "cancelled_both": "0.00",
+        "unresolved_duplicates": "0.00"
+      },
+      "status": "passed",
+      "output_status": "draft",
+      "artifact_formats": [
+        "docx",
+        "xlsx"
+      ],
+      "duration_seconds": 0.3741240999661386,
+      "provider": "none",
+      "model": "none",
+      "model_cost": null,
+      "domain_review": "pending",
+      "host_validation": "unverified"
+    },
+    {
+      "workflow_id": "103",
+      "fixture_sha256": "0c5acd049fb71cc8a91ff0f673a08106d4d6de8785227170735bb5944044b27c",
+      "expected_metrics": {
+        "B1_execution_vwap": "101.000000",
+        "B1_adverse_bps": "100.00",
+        "B1_adverse_amount": "100.00",
+        "B1_fill_rate": "50.00",
+        "S1_execution_vwap": "99.000000",
+        "S1_adverse_bps": "100.00",
+        "S1_adverse_amount": "100.00",
+        "S1_fill_rate": "100.00",
+        "total_adverse_amount": "200.00",
+        "total_fees": "5.00",
+        "all_in_adverse_cost": "205.00",
+        "benchmark_notional_weighted_bps": "100.00"
+      },
+      "observed_metrics": {
+        "B1_execution_vwap": "101.000000",
+        "B1_adverse_bps": "100.00",
+        "B1_adverse_amount": "100.00",
+        "B1_fill_rate": "50.00",
+        "S1_execution_vwap": "99.000000",
+        "S1_adverse_bps": "100.00",
+        "S1_adverse_amount": "100.00",
+        "S1_fill_rate": "100.00",
+        "total_adverse_amount": "200.00",
+        "total_fees": "5.00",
+        "all_in_adverse_cost": "205.00",
+        "benchmark_notional_weighted_bps": "100.00"
+      },
+      "status": "passed",
+      "output_status": "draft",
+      "artifact_formats": [
+        "docx",
+        "xlsx"
+      ],
+      "duration_seconds": 0.22965733404271305,
+      "provider": "none",
+      "model": "none",
+      "model_cost": null,
+      "domain_review": "pending",
+      "host_validation": "unverified"
+    },
+    {
+      "workflow_id": "104",
+      "fixture_sha256": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc",
+      "expected_metrics": {
+        "snapshot_P1": "125.00",
+        "snapshot_R1": "10.00",
+        "observation_count": "1.00",
+        "stale_observation_count": "0.00",
+        "conflicting_topic_count": "0.00"
+      },
+      "observed_metrics": {
+        "snapshot_P1": "125.00",
+        "snapshot_R1": "10.00",
+        "observation_count": "1.00",
+        "stale_observation_count": "0.00",
+        "conflicting_topic_count": "0.00"
+      },
+      "status": "passed",
+      "output_status": "draft",
+      "artifact_formats": [
+        "pptx",
+        "docx"
+      ],
+      "duration_seconds": 0.38192929700016975,
       "provider": "none",
       "model": "none",
       "model_cost": null,

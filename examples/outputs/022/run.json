@@ -1,13 +1,14 @@
 {
   "schema_version": "1.0",
-  "run_id": "75045fd3-2edf-485b-9e60-09c8bfda9a47",
+  "run_id": "c58c2e87-32f7-42a0-8500-fc2a78b3f8f3",
   "workflow_id": "022",
   "mode": "deterministic",
   "status": "draft",
-  "started_at": "2026-12-30T15:39:20.151294+00:00",
-  "duration_seconds": 0.24723772215656936,
+  "started_at": "2026-12-30T18:14:11.327219+00:00",
+  "duration_seconds": 0.33024325291626155,
   "versions": {
-    "code": "0.1.0",
+    "brand_sha256": "d9480f373e4639beb964fdc67a52ff337461168d8a174b4b4fb2348c3f770324",
+    "code": "0.3.0",
     "workflow": "0.1.0",
     "business_definition": "fictional-annual-relationship-review-v1",
     "python-docx": "1.2.0",

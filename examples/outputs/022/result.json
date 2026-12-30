@@ -114,19 +114,20 @@
       ]
     }
   ],
+  "tables": [],
   "review_required": true,
   "artifacts": [
     {
       "name": "draft.pptx",
       "format": "pptx",
       "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-      "sha256": "fdbea92edb671f6b01873b1709b411ec8cc1e5512768bf9ecae1a515ef4954eb"
+      "sha256": "e39c3456c65e45e56ec265fa040b43e31fe55c39f978b19dd464c8ab4921e070"
     },
     {
       "name": "draft.docx",
       "format": "docx",
       "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-      "sha256": "eb6c4531d73194bffdbe76846a1ae899bc21511eaa442bf50267437f109aca8b"
+      "sha256": "f61de15cc06b2dbbde9b3de7f7d07b89c96d0396df9ea91e82b1ea5b91dbf140"
     }
   ]
 }

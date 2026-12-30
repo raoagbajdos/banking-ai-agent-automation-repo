@@ -1,0 +1,58 @@
+[
+  {
+    "source_id": "INPUT:/flows/2",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/flows/2",
+    "sha256": "89a13aba8e892dbdf3be7b8d7bc92b7d0c226ac8cfd4471915265936789adfcc",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/balances/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/balances/0",
+    "sha256": "89a13aba8e892dbdf3be7b8d7bc92b7d0c226ac8cfd4471915265936789adfcc",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/cutoff",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/cutoff",
+    "sha256": "89a13aba8e892dbdf3be7b8d7bc92b7d0c226ac8cfd4471915265936789adfcc",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/accounts/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/accounts/0",
+    "sha256": "89a13aba8e892dbdf3be7b8d7bc92b7d0c226ac8cfd4471915265936789adfcc",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/reported_at",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/reported_at",
+    "sha256": "89a13aba8e892dbdf3be7b8d7bc92b7d0c226ac8cfd4471915265936789adfcc",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/flows/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/flows/0",
+    "sha256": "89a13aba8e892dbdf3be7b8d7bc92b7d0c226ac8cfd4471915265936789adfcc",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/flows/1",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/flows/1",
+    "sha256": "89a13aba8e892dbdf3be7b8d7bc92b7d0c226ac8cfd4471915265936789adfcc",
+    "kind": "observed"
+  }
+]

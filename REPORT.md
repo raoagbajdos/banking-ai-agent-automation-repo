@@ -1,5 +1,46 @@
 # Engineering report
 
+## 0.3.0 treasury/trading, templates and branding — 2026-12-30
+
+The original ordered catalogue remains an immutable baseline. Schema version 2.0 permits
+validated additive entries and truthful department counts. The new Trading & desk support
+collection uses previously unused 101–104 at P1; 081/082/085/090 retain original identities,
+department and priorities. Observed coverage is 104 specifications, 18 deterministic demos,
+86 specifications without implementations, zero live evaluations and zero host installations.
+
+Typed `market_inputs.py` contracts feed shared result/evidence contracts and bounded standard-library
+`treasury.py`/`trading.py` functions. Decimal arithmetic owns the calculations. Liquidity excludes
+already included flows and facilities; FX is linear cash-flow translation only; trading reconciles
+approved components and explicitly defined revisions. Execution costs use side signs, quantity
+weighted VWAP, benchmark-notional weighted aggregation and separately reported fees. Unsupported
+instruments, mismatched scope and missing/stale inputs fail or remain explicit exceptions.
+
+All 18 implementations now have native blank masters, useful sections/schedules and field
+dictionaries (33 DOCX/XLSX/PPTX masters total). The completed examples are actual runner outputs.
+The Python renderer and bundled Markdown remain canonical: editing an Office master is a manual
+customization and does not change later generated documents. Formula caches were independently
+checked; Excel/LibreOffice recalculation and full native layout review remain unverified.
+
+Branding is a strict local JSON contract with bounded local PNGs, colour/text validation and
+font fallback. It is applied in shared renderers, separate credit rendering, HTML/site and
+portable execution. No runtime model/schema library was added to the exported closure. ZIPs
+bundle selected branding/logo, native masters, field dictionaries, runtime modules, LICENSE and
+NOTICE. Branding changes preserve metrics/evidence/review state, with profile identity recorded
+in observable run versions. No private chain-of-thought is stored.
+
+Actual native-file contents are parsed into explicitly labelled HTML previews when native Office
+rendering is unavailable. New capture metadata records source hashes, parser/tool versions,
+viewport and slide number. The Word first page uses native macOS Quick Look. Representative
+images were visually inspected; these are not invented cloud/tenant screenshots.
+
+Sources: official python-pptx chart, XlsxWriter formula and python-docx style documentation,
+checked 2026-12-30 and linked in [sources](docs/sources.md). Locked runtime versions remain
+python-pptx 1.0.2, XlsxWriter 3.3.7, python-docx 1.2.0 and openpyxl 3.1.5. No cloud API changed.
+Remaining gaps: human domain review, live model/host execution, full Office layout/recalculation,
+PDF converter, observed non-engineer onboarding and the remaining 86 distinct implementations.
+The feature branch is for engineering review, not a claim of production approval.
+
+
 ## Provenance and decisions
 
 2026-12-30: the workspace contained the original design/build pack and no Git repository or application.

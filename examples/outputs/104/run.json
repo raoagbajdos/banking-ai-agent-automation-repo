@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "run_id": "06ed9300-86e0-48ea-ab1a-7d9425670488",
+  "workflow_id": "104",
+  "mode": "deterministic",
+  "status": "draft",
+  "started_at": "2026-12-30T18:14:14.735012+00:00",
+  "duration_seconds": 0.3940464479383081,
+  "versions": {
+    "brand_sha256": "d9480f373e4639beb964fdc67a52ff337461168d8a174b4b4fb2348c3f770324",
+    "code": "0.3.0",
+    "workflow": "0.3.0",
+    "business_definition": "original-synthetic-v1",
+    "python-docx": "1.2.0",
+    "pydantic": "2.14.4"
+  },
+  "input_sha256": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc",
+  "instruction_sha256": "3380995869473a33707477c982165cc1340e6546ef5250c017c5e6cb6d9fc17b",
+  "template_sha256": "58d24b566e4d5dda78ce262f7412a1f1ce6928672d44ead560ab799c3ed3d9a3",
+  "source_sha256": {
+    "input.json": "bf7c710ac3397806df5ba4f27b38f4a704c8b6a23d2b5553cdd9e7421c9fa2bc"
+  },
+  "events": [
+    {
+      "stage": "validate",
+      "status": "pass",
+      "detail": "Input schema and canonical instruction loaded"
+    },
+    {
+      "stage": "calculate",
+      "status": "pass",
+      "detail": "Source reconciliation and Decimal calculations complete"
+    },
+    {
+      "stage": "render",
+      "status": "pass",
+      "detail": "Editable artifact reopened and structured result validated; visual review separate"
+    },
+    {
+      "stage": "complete",
+      "status": "pass",
+      "detail": "Synthetic draft requires an accountable reviewer"
+    }
+  ],
+  "reviewer_decisions": [],
+  "provider": "none",
+  "model": "none",
+  "model_cost": null,
+  "error": null
+}

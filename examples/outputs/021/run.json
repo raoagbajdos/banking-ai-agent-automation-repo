@@ -1,13 +1,14 @@
 {
   "schema_version": "1.0",
-  "run_id": "b50347f0-7274-4279-a65f-58548573a35c",
+  "run_id": "baf7d2c6-8aec-48a9-a967-168b569f7416",
   "workflow_id": "021",
   "mode": "deterministic",
   "status": "draft",
-  "started_at": "2026-12-30T15:39:19.875494+00:00",
-  "duration_seconds": 0.2565204920247197,
+  "started_at": "2026-12-30T18:14:10.947209+00:00",
+  "duration_seconds": 0.36163917393423617,
   "versions": {
-    "code": "0.1.0",
+    "brand_sha256": "d9480f373e4639beb964fdc67a52ff337461168d8a174b4b4fb2348c3f770324",
+    "code": "0.3.0",
     "workflow": "0.1.0",
     "business_definition": "fictional-client-meeting-preparation-v1",
     "python-docx": "1.2.0",

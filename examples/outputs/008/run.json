@@ -1,13 +1,14 @@
 {
   "schema_version": "1.0",
-  "run_id": "5a63fbbf-ccf8-48e5-ad36-312713587e00",
+  "run_id": "f50ae520-d3d9-4fec-b1cd-10bc7d353add",
   "workflow_id": "008",
   "mode": "deterministic",
   "status": "draft",
-  "started_at": "2026-12-30T15:39:19.532545+00:00",
-  "duration_seconds": 0.1063170419074595,
+  "started_at": "2026-12-30T18:14:10.416542+00:00",
+  "duration_seconds": 0.22726363013498485,
   "versions": {
-    "code": "0.1.0",
+    "brand_sha256": "d9480f373e4639beb964fdc67a52ff337461168d8a174b4b4fb2348c3f770324",
+    "code": "0.3.0",
     "workflow": "0.1.0",
     "business_definition": "fictional-operations-sop-assistant-v1",
     "python-docx": "1.2.0",

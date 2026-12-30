@@ -10,7 +10,7 @@ import pytest
 from banking_agents.common import WorkflowError, read_json
 from banking_agents.exporter import export_skill
 from banking_agents.inputs import INPUTS
-from banking_agents.registry import package
+from banking_agents.registry import catalogue, package
 from banking_agents.schema_subset import check_supported, validate_contract
 from banking_agents.site import build_site
 from banking_agents.validate import validate
@@ -114,7 +114,7 @@ class Links(HTMLParser):
 def test_static_catalogue_has_100_pages_and_resolving_downloads(tmp_path):
     site = tmp_path / "site"
     index = build_site(ROOT, site)
-    assert len(list(site.glob("[0-9][0-9][0-9].html"))) == 100
+    assert len(list(site.glob("[0-9][0-9][0-9].html"))) == len(catalogue(ROOT)["use_cases"])
     assert "0 live models evaluated" in index.read_text()
     assert "No installation route" in (site / "100.html").read_text()
     for page in site.glob("*.html"):

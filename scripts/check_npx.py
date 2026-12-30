@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from banking_agents.common import digest, read_json, write_json
+from banking_agents.discovery import implemented_ids
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -59,7 +60,7 @@ def main() -> None:
             text=True,
         )
         rows = json.loads(inventory.stdout)
-        assert len(rows) == 10 and all(row["status"] == "deterministic-demo" for row in rows)
+        assert {row["id"] for row in rows} == set(implemented_ids(ROOT))
         subprocess.run(
             prefix + ["demo", "032", "--mode", "deterministic", "--output", "draft output"],
             cwd=work,
@@ -87,7 +88,7 @@ def main() -> None:
                     "private package",
                     "safe tarball paths",
                     "outside-checkout invocation",
-                    "10 implemented entries",
+                    f"{len(implemented_ids(ROOT))} implemented entries",
                     "path containing spaces",
                     "actual DOCX",
                     "four independent credit metrics",

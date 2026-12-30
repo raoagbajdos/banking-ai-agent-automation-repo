@@ -1,0 +1,79 @@
+{
+  "synthetic": true,
+  "entity": "Northbridge Components Ltd (fictional)",
+  "as_of": "2026-12-30",
+  "currency": "GBP",
+  "unit": "ones",
+  "reported_at": "2026-12-30T09:00:00Z",
+  "prepared_by": "Synthetic analyst",
+  "reviewer": "Pending accountable reviewer",
+  "reference_number": "SYNTHETIC-TRAINING",
+  "period": "2026-12-30",
+  "snapshots": [
+    {
+      "id": "L1",
+      "section": "liquidity",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "currency": "USD",
+      "unit": "ones",
+      "period": "2026-12-30",
+      "as_of": "2026-12-30",
+      "value": "80.00",
+      "definition": "Supplied synthetic liquidity amount; no cross-metric aggregation",
+      "source_run": "SYNTHETIC-SNAPSHOT-L1",
+      "source_ref": "Original local fixture /snapshots/L1"
+    },
+    {
+      "id": "F1",
+      "section": "funding",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "currency": "GBP",
+      "unit": "ones",
+      "period": "2026-12-30",
+      "as_of": "2026-12-30",
+      "value": "40.00",
+      "definition": "Supplied synthetic funding amount; no cross-metric aggregation",
+      "source_run": "SYNTHETIC-SNAPSHOT-F1",
+      "source_ref": "Original local fixture /snapshots/F1"
+    },
+    {
+      "id": "R1",
+      "section": "risk",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "currency": "GBP",
+      "unit": "ones",
+      "period": "2026-12-30",
+      "as_of": "2026-12-30",
+      "value": "10.00",
+      "definition": "Supplied synthetic risk amount; no cross-metric aggregation",
+      "source_run": "SYNTHETIC-SNAPSHOT-R1",
+      "source_ref": "Original local fixture /snapshots/R1"
+    },
+    {
+      "id": "S1",
+      "section": "scenario",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "currency": "GBP",
+      "unit": "ones",
+      "period": "2026-12-30",
+      "as_of": "2026-12-30",
+      "value": "85.00",
+      "definition": "Supplied synthetic scenario amount; no cross-metric aggregation",
+      "source_run": "SYNTHETIC-SNAPSHOT-S1",
+      "source_ref": "Original local fixture /snapshots/S1"
+    }
+  ],
+  "decisions_for_review": [
+    "Review supplied liquidity headroom and identify any follow-up; no funding action authorised"
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "entity": "Northbridge Components Ltd (fictional)",
+      "task": "Resolve source exceptions and record review decision",
+      "owner": "Fictional treasury reviewer",
+      "due": "2026-12-31",
+      "status": "open"
+    }
+  ]
+}

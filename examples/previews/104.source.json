@@ -1,0 +1,8 @@
+{
+  "source_path": "examples/outputs/104/draft.pptx",
+  "source_sha256": "3d067d5c60cb43518f927c76811b35fd8bae20318eb7303572bc922faa97e96f",
+  "preview_kind": "HTML approximation of actual native contents; no Office pagination claim",
+  "slide_number": 12,
+  "tool": "native file parser → explicitly labelled HTML preview",
+  "parser_version": "1.0.2"
+}

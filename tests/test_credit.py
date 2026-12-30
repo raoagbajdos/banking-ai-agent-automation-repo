@@ -170,4 +170,4 @@ def test_unsafe_id_and_catalogue_only_rejected():
 
 
 def test_catalogue_and_package_validation():
-    assert "100 IDs" in validate(ROOT)
+    assert "IDs" in validate(ROOT)

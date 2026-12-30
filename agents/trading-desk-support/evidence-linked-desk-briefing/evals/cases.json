@@ -1,0 +1,15 @@
+{
+  "normal": "examples/input.json",
+  "difficult": "examples/difficult-input.json",
+  "difficult_expected": "partial; conflicting observations",
+  "independent_expected": "examples/expected-metrics.json",
+  "meaningful_cases": [
+    "facts versus attributed commentary",
+    "same-instant source conflict",
+    "stale/future observation",
+    "event zone/offset preservation",
+    "missing approved section",
+    "snapshot scope and actions"
+  ],
+  "domain_review": "pending"
+}

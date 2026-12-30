@@ -1,0 +1,42 @@
+[
+  {
+    "source_id": "INPUT:/permitted_scopes/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/permitted_scopes/0",
+    "sha256": "5683deba781666972b8d53784688cc1cd50d8999e1075942571a0a6b5d25fa56",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/rates/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/rates/0",
+    "sha256": "5683deba781666972b8d53784688cc1cd50d8999e1075942571a0a6b5d25fa56",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/quotation",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/quotation",
+    "sha256": "5683deba781666972b8d53784688cc1cd50d8999e1075942571a0a6b5d25fa56",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/exposures/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/exposures/0",
+    "sha256": "5683deba781666972b8d53784688cc1cd50d8999e1075942571a0a6b5d25fa56",
+    "kind": "observed"
+  },
+  {
+    "source_id": "INPUT:/scenarios/0",
+    "document": "input.json",
+    "version": "synthetic-v1",
+    "locator": "/scenarios/0",
+    "sha256": "5683deba781666972b8d53784688cc1cd50d8999e1075942571a0a6b5d25fa56",
+    "kind": "observed"
+  }
+]

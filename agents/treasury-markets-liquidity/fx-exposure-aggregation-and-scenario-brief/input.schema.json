@@ -1,0 +1,271 @@
+{
+  "$defs": {
+    "Exposure": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "entity": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Entity",
+          "type": "string"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "bucket": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Bucket",
+          "type": "string"
+        },
+        "instrument": {
+          "const": "cash-flow",
+          "title": "Instrument",
+          "type": "string"
+        },
+        "amount": {
+          "pattern": "^-?[0-9]{1,13}(?:\\.[0-9]{1,2})?$",
+          "title": "Amount",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "entity",
+        "currency",
+        "bucket",
+        "instrument",
+        "amount"
+      ],
+      "title": "Exposure",
+      "type": "object"
+    },
+    "ExposureScope": {
+      "additionalProperties": false,
+      "properties": {
+        "entity": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Entity",
+          "type": "string"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "bucket": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Bucket",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entity",
+        "currency",
+        "bucket"
+      ],
+      "title": "ExposureScope",
+      "type": "object"
+    },
+    "FXRate": {
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "at": {
+          "maxLength": 40,
+          "minLength": 20,
+          "pattern": "T.*(?:Z|[+-][0-9]{2}:[0-9]{2})$",
+          "title": "At",
+          "type": "string"
+        },
+        "reporting_per_unit": {
+          "pattern": "^-?[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+          "title": "Reporting Per Unit",
+          "type": "string"
+        },
+        "source_ref": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "currency",
+        "at",
+        "reporting_per_unit",
+        "source_ref"
+      ],
+      "title": "FXRate",
+      "type": "object"
+    },
+    "Scenario": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "rate_shock_fraction": {
+          "pattern": "^-?[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+          "title": "Rate Shock Fraction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "rate_shock_fraction"
+      ],
+      "title": "Scenario",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "synthetic": {
+      "const": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "entity": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Entity",
+      "type": "string"
+    },
+    "as_of": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "title": "As Of",
+      "type": "string"
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "type": "string"
+    },
+    "unit": {
+      "const": "ones",
+      "title": "Unit",
+      "type": "string"
+    },
+    "reported_at": {
+      "maxLength": 40,
+      "minLength": 20,
+      "pattern": "T.*(?:Z|[+-][0-9]{2}:[0-9]{2})$",
+      "title": "Reported At",
+      "type": "string"
+    },
+    "prepared_by": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Prepared By",
+      "type": "string"
+    },
+    "reviewer": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Reviewer",
+      "type": "string"
+    },
+    "reference_number": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Reference Number",
+      "type": "string"
+    },
+    "model": {
+      "const": "linear-cash-flow",
+      "title": "Model",
+      "type": "string"
+    },
+    "quotation": {
+      "const": "reporting-currency-per-exposure-unit",
+      "title": "Quotation",
+      "type": "string"
+    },
+    "aggregation_rule": {
+      "const": "sum-within-permitted-entity-currency-bucket",
+      "title": "Aggregation Rule",
+      "type": "string"
+    },
+    "permitted_scopes": {
+      "items": {
+        "$ref": "#/$defs/ExposureScope"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Permitted Scopes",
+      "type": "array"
+    },
+    "exposures": {
+      "items": {
+        "$ref": "#/$defs/Exposure"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Exposures",
+      "type": "array"
+    },
+    "rates": {
+      "items": {
+        "$ref": "#/$defs/FXRate"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Rates",
+      "type": "array"
+    },
+    "max_rate_age_seconds": {
+      "maximum": 86400,
+      "minimum": 0,
+      "title": "Max Rate Age Seconds",
+      "type": "integer"
+    },
+    "scenarios": {
+      "items": {
+        "$ref": "#/$defs/Scenario"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Scenarios",
+      "type": "array"
+    }
+  },
+  "required": [
+    "synthetic",
+    "entity",
+    "as_of",
+    "currency",
+    "unit",
+    "reported_at",
+    "prepared_by",
+    "reviewer",
+    "reference_number",
+    "model",
+    "quotation",
+    "aggregation_rule",
+    "permitted_scopes",
+    "exposures",
+    "rates",
+    "max_rate_age_seconds",
+    "scenarios"
+  ],
+  "title": "FXExposure",
+  "type": "object"
+}
